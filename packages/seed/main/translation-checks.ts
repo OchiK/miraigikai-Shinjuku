@@ -3,6 +3,7 @@ import {
   TRANSLATION_QUOTATION_EXEMPTIONS,
   TRANSLATION_HEADINGS,
   TRANSLATION_RESULTS,
+  TRANSLATION_ERAS,
 } from "./translation-terms";
 
 type TextFields = { title: string; summary: string; content: string };
@@ -20,13 +21,67 @@ const MONTHS = [
   "November",
   "December",
 ];
-const ERA_BASES: Record<string, number> = {
-  令和: 2018,
-  平成: 1988,
-  昭和: 1925,
-  大正: 1911,
-  明治: 1867,
-};
+const JAPANESE_ERAS = TRANSLATION_ERAS.map((era) => era.japanese).join("|");
+const ENGLISH_ERAS = TRANSLATION_ERAS.map((era) => era.english).join("|");
+const ERA_YEAR = "(元|\\d+)";
+const ERA_RANGE = new RegExp(
+  `(${JAPANESE_ERAS})${ERA_YEAR}(?:年度?)?(?:[〜～]|から)` +
+    `(?:(${JAPANESE_ERAS}))?${ERA_YEAR}(?:年度|年(?!間))`,
+  "g"
+);
+
+const NEGATED_POSITIVE_RESULT =
+  /\b(?:not|never)\s+(?:been\s+)?(?:passed\b|certified\b(?!\s+as\b))|\b(?:passed|certified(?!\s+as\b))\s+neither\b/i;
+const NEGATED_REJECTION_RESULT =
+  /\b(?:not|never)\s+(?:been\s+)?rejected\b/i;
+
+function eraYear(value: string): number {
+  return value === "元" ? 1 : Number(value);
+}
+
+function eraByJapanese(japanese: string) {
+  const era = TRANSLATION_ERAS.find((era) => era.japanese === japanese);
+  if (!era) throw new Error(`Unknown era: ${japanese}`);
+  return era;
+}
+
+function westernYear(japanese: string, year: number): number {
+  return eraByJapanese(japanese).base + year;
+}
+
+function eraRanges(source: string) {
+  return [...source.matchAll(ERA_RANGE)].map((match) => ({
+    firstEra: match[1],
+    firstYear: eraYear(match[2]),
+    lastEra: match[3] ?? match[1],
+    lastYear: eraYear(match[4]),
+  }));
+}
+
+/** Validate against the remaining field; consume each matched English span once. */
+function translatedTimes(source: string, translated: string) {
+  const problems: string[] = [];
+  let remainingTarget = translated;
+  const remainingSource = source.replace(
+    /(?<![\d])(?<!午前)(?<!午後)(1[3-9]|2[0-3])時(?:(\d+)分)?(?![\d分間])/g,
+    (token, hour: string, minute: string | undefined) => {
+      const minutes = minute === undefined ? "" : `:${minute.padStart(2, "0")}`;
+      const expected = new RegExp(
+        String.raw`\b${Number(hour) - 12}${minutes} p\.m\.`,
+        "i"
+      );
+      const match = remainingTarget.match(expected);
+      if (!match) {
+        problems.push(`Missing translated time: ${token}`);
+        return token;
+      }
+      remainingTarget = remainingTarget.replace(match[0], "");
+      return "";
+    }
+  );
+  return { source: remainingSource, translated: remainingTarget, problems };
+}
+
 const MONEY = /(?:約\s*)?\d[\d,]*(?:[億万千](?:\d[\d,]*)?)*円/g;
 const NUMBER = /\d[\d,]*(?:\.\d+)?/g;
 
@@ -90,20 +145,43 @@ function roundedYen(amount: EnglishMoney, yen: bigint): boolean {
   return rounded === amount.coefficient;
 }
 
-/** Same-field checks, including reverse provenance of numbers and optional approximations. */
+function normalizeYenRanges(source: string): string {
+  // Japanese can share 円 across a range: both endpoints are monetary amounts.
+  return source.replace(/([\d,]+)([〜～])(?=[\d,]+円)/g, "$1円$2");
+}
+
+function translationMoney(source: string, translated: string) {
+  return {
+    sourceMoney: [...source.matchAll(MONEY)].map((match) => ({
+      text: match[0],
+      yen: japaneseYen(match[0]),
+      approximate: match[0].startsWith("約"),
+    })),
+    targetMoney: englishMoney(translated),
+  };
+}
+
+/** Same-field numeric checks; each sub-check is also independently callable. */
 export function checkTranslationNumbers(
   source: string,
   translated: string
 ): string[] {
-  // Japanese can share 円 across a range: both endpoints are monetary amounts.
-  source = source.replace(/([\d,]+)([〜～])(?=[\d,]+円)/g, "$1円$2");
+  return [
+    ...checkTranslationAmounts(source, translated),
+    ...checkTranslationGeneralNumbers(source, translated),
+    ...checkTranslationDates(source, translated),
+    ...checkTranslationTimes(source, translated),
+    ...checkTranslationTableOrder(source, translated),
+  ];
+}
+
+export function checkTranslationAmounts(
+  source: string,
+  translated: string
+): string[] {
+  source = normalizeYenRanges(source);
   const problems: string[] = [];
-  const sourceMoney = [...source.matchAll(MONEY)].map((match) => ({
-    text: match[0],
-    yen: japaneseYen(match[0]),
-    approximate: match[0].startsWith("約"),
-  }));
-  const targetMoney = englishMoney(translated);
+  const { sourceMoney, targetMoney } = translationMoney(source, translated);
   for (const amount of sourceMoney.filter((amount) => !amount.approximate)) {
     if (!targetMoney.some((target) => exactYen(target, amount.yen))) {
       problems.push(`Missing exact amount: ${amount.text}`);
@@ -121,12 +199,20 @@ export function checkTranslationNumbers(
     }
   }
 
+  return problems;
+}
+
+export function checkTranslationGeneralNumbers(
+  source: string,
+  translated: string
+): string[] {
+  source = normalizeYenRanges(source);
+  const problems: string[] = [];
+  const { sourceMoney, targetMoney } = translationMoney(source, translated);
   const allowed = new Set<string>();
-  for (const match of source.matchAll(
-    /(令和|平成|昭和|大正|明治)(\d+)[〜～](\d+)年度?/g
-  )) {
-    allowed.add(String(ERA_BASES[match[1]] + Number(match[2])));
-    allowed.add(String(ERA_BASES[match[1]] + Number(match[3])));
+  for (const range of eraRanges(source)) {
+    allowed.add(String(westernYear(range.firstEra, range.firstYear)));
+    allowed.add(String(westernYear(range.lastEra, range.lastYear)));
   }
   for (const amount of sourceMoney) {
     allowed.add(amount.yen.toString());
@@ -135,26 +221,22 @@ export function checkTranslationNumbers(
     if (thousand) allowed.add(digits(thousand[1]));
   }
   for (const match of source.matchAll(
-    /(令和|平成|昭和|大正|明治)(元|\d+)年/g
+    new RegExp(String.raw`(${JAPANESE_ERAS})(元|\d+)年`, "g")
   )) {
     allowed.add(
-      String(ERA_BASES[match[1]] + (match[2] === "元" ? 1 : Number(match[2])))
+      String(westernYear(match[1], eraYear(match[2])))
     );
     if (match[2] !== "元") allowed.add(match[2]);
   }
-  // A 24-hour Japanese time may use a narrowly matched 12-hour English time.
-  const timeSource = source.replace(/(?<!\d)17時/g, (text) => {
-    const expected = "5 p\\.m\\.";
-    if (!new RegExp(`\\b${expected}`, "i").test(translated)) {
-      problems.push(`Missing translated time: ${text}`);
-      return text;
-    }
-    return "";
-  });
-  const nonMoneySource = timeSource.replace(MONEY, "");
+  const times = translatedTimes(source, translated);
+  const nonMoneySource = times.source.replace(MONEY, "");
   const required = [
     ...nonMoneySource
-      .replace(/(?:令和|平成|昭和|大正|明治)(?:元|\d+)年(?:度)?/g, "")
+      .replace(ERA_RANGE, (range) => range.includes("から") ? "" : range)
+      .replace(
+        new RegExp(String.raw`(?:${JAPANESE_ERAS})(?:元|\d+)年(?:度)?`, "g"),
+        ""
+      )
       .replace(/\d+月/g, "")
       .matchAll(NUMBER),
   ]
@@ -164,7 +246,7 @@ export function checkTranslationNumbers(
     allowed.add(digits(match[0]));
   const nonMoneyTarget = targetMoney.reduce(
     (text, amount) => text.replace(amount.text, ""),
-    translated
+    times.translated
   );
   const targetNumbers = [...nonMoneyTarget.matchAll(NUMBER)].map((match) =>
     digits(match[0])
@@ -190,12 +272,23 @@ export function checkTranslationNumbers(
   if (/[−▲△]\s*\d/.test(translated))
     problems.push("Use ASCII - for negative numbers");
 
-  const dates =
-    /(?:(令和|平成|昭和|大正|明治)(元|\d+)年|(\d{4})年（(?:令和|平成|昭和|大正|明治)(?:元|\d+)年）)(\d+)月(\d+)日/g;
+  return problems;
+}
+
+export function checkTranslationDates(
+  source: string,
+  translated: string
+): string[] {
+  const problems: string[] = [];
+  const dates = new RegExp(
+    String.raw`(?:(${JAPANESE_ERAS})(元|\d+)年|` +
+      String.raw`(\d{4})年（(?:${JAPANESE_ERAS})(?:元|\d+)年）)(\d+)月(\d+)日`,
+    "g"
+  );
   for (const match of source.matchAll(dates)) {
     const year = match[3]
       ? Number(match[3])
-      : ERA_BASES[match[1]] + (match[2] === "元" ? 1 : Number(match[2]));
+      : westernYear(match[1], eraYear(match[2]));
     const expected = `${MONTHS[Number(match[4]) - 1]} ${Number(match[5])}, ${year}`;
     if (!translated.includes(expected))
       problems.push(`Missing translated date: ${expected}`);
@@ -205,45 +298,46 @@ export function checkTranslationNumbers(
     if (!translated.includes(expected))
       problems.push(`Missing translated period: ${expected}`);
   }
-  // Range endpoints form a pair: an unrelated year elsewhere cannot validate one.
-  for (const match of source.matchAll(
-    /(令和|平成|昭和|大正|明治)(\d+)年度?(?:[〜～]|から)(?:(令和|平成|昭和|大正|明治))?(\d+)年度?/g
-  )) {
-    const first = ERA_BASES[match[1]] + Number(match[2]);
-    const last = ERA_BASES[match[3] ?? match[1]] + Number(match[4]);
+  // Both annotations, when present, belong to their own endpoint.
+  for (const range of eraRanges(source)) {
+    const first = westernYear(range.firstEra, range.firstYear);
+    const last = westernYear(range.lastEra, range.lastYear);
+    const annotation = (japanese: string, year: number) => {
+      const english = eraByJapanese(japanese).english;
+      return String.raw`(?: \(${english} ${year}\))?`;
+    };
     const pair = new RegExp(
-      `${first}(?: \\(Reiwa ${match[2]}\\))?\\s*(?:[–—〜～-]|through|to)\\s*${last}\\b`,
-      "i"
-    );
-    if (!pair.test(translated))
-      problems.push(`Missing ordered era range: ${first}–${last}`);
-  }
-  // Compact source notation omits 年/年度 after its first endpoint.
-  for (const match of source.matchAll(
-    /(令和|平成|昭和|大正|明治)(\d+)[〜～](\d+)年度?/g
-  )) {
-    const first = ERA_BASES[match[1]] + Number(match[2]);
-    const last = ERA_BASES[match[1]] + Number(match[3]);
-    const pair = new RegExp(
-      `${first}(?: \\(Reiwa ${match[2]}\\))?\\s*(?:[–—〜～-]|through|to)\\s*${last}\\b`,
+      `${first}${annotation(range.firstEra, range.firstYear)}` +
+        String.raw`\s*(?:[–—〜～-]|through|to)\s*(?:fiscal\s+)?${last}\b` +
+        annotation(range.lastEra, range.lastYear),
       "i"
     );
     if (!pair.test(translated))
       problems.push(`Missing ordered era range: ${first}–${last}`);
   }
   for (const match of translated.matchAll(
-    /(\d{4}) \((Reiwa|Heisei|Showa|Taisho|Meiji) (\d+)\)/g
+    new RegExp(String.raw`(\d{4}) \((${ENGLISH_ERAS}) (\d+)\)`, "g")
   )) {
-    const base = {
-      Reiwa: 2018,
-      Heisei: 1988,
-      Showa: 1925,
-      Taisho: 1911,
-      Meiji: 1867,
-    }[match[2]];
+    const base = TRANSLATION_ERAS.find((era) => era.english === match[2])?.base;
     if (Number(match[1]) !== (base ?? 0) + Number(match[3]))
       problems.push(`Mismatched era year: ${match[0]}`);
   }
+  return problems;
+}
+
+export function checkTranslationTimes(
+  source: string,
+  translated: string
+): string[] {
+  return translatedTimes(source, translated).problems;
+}
+
+export function checkTranslationTableOrder(
+  source: string,
+  translated: string
+): string[] {
+  source = normalizeYenRanges(source);
+  const problems: string[] = [];
   // Preserve current → revised amounts and range endpoints in each table cell.
   const sourceRows = source.match(/^\s*\|.*\|\s*$/gm) ?? [];
   const targetRows = translated.match(/^\s*\|.*\|\s*$/gm) ?? [];
@@ -347,7 +441,7 @@ export function checkTranslationQuotations(text: string): string[] {
       .startsWith(" (our translation");
     return (
       (words.length >= 5 || hasMarker) &&
-      !TRANSLATION_QUOTATION_EXEMPTIONS.some((exempt) => exempt === span)
+      !TRANSLATION_QUOTATION_EXEMPTIONS.some((exempt) => exempt.english === span)
     );
   });
   const markers = [
@@ -383,33 +477,58 @@ function groupsInOrder(text: string): string[] {
     .map(({ name }) => name);
 }
 
-/** Canonical result labels, bilingual parliamentary groups, stance membership, and forbidden institutions. */
+/** Institution names, council outcomes and parliamentary groups. */
 export function checkTranslationTerminology(
   source: string,
   translated: string
 ): string[] {
+  return [
+    ...(/ward assembly|ward council|ward office/i.test(translated)
+      ? ["Forbidden institution name"]
+      : []),
+    ...checkTranslationResults(source, translated),
+    ...checkTranslationGroups(source, translated),
+  ];
+}
+
+export function checkTranslationResults(
+  source: string,
+  translated: string
+): string[] {
   const problems: string[] = [];
-  if (/ward assembly|ward council|ward office/i.test(translated))
-    problems.push("Forbidden institution name");
-  if (/不認定|否決|修正可決/.test(source)) {
+  if (/不認定|修正可決/.test(source)) {
     problems.push(
       "Unsupported result word: add an explicit result mapping before translation"
     );
   }
   const resultSource = source.replace(
-    /決算の認定|認定を求める|認定するかどうか|要介護認定/g,
+    /決算の認定|認定を求める|認定するかどうか/g,
     ""
   );
+  const certification = new RegExp(
+    "(?<![とに])(?<!として)認定(?:されました|された(?=。)|した|しました)|" +
+      String.raw`「認定」|(?:^|[\s|：:])認定(?=$|[\s|。])|(?<![\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}])認定(?=。)`,
+    "u"
+  ).test(resultSource);
+  // Consume compound labels first, so their 可決 suffix is never a plain result.
+  const resultWords: string[] =
+    resultSource.match(/原案可決|修正可決|可決(?!」?ではなく|されず|されなかった|しなかった)|否決/g) ?? [];
+  const hasResult = (japanese: string) =>
+    japanese === "認定" ? certification : resultWords.includes(japanese);
   for (const [japanese, english] of Object.entries(TRANSLATION_RESULTS)) {
-    if (resultSource.includes(japanese) && !translated.includes(english))
+    if (hasResult(japanese) && !translated.includes(english))
       problems.push(`Missing result term: ${english}`);
-    if (!resultSource.includes(japanese) && translated.includes(english))
+    if (!hasResult(japanese) && translated.includes(english))
       problems.push(`Unexpected result term: ${english}`);
   }
+  const positive =
+    certification ||
+    resultWords.some((word) => word === "原案可決" || word === "可決");
+  const negativeContext = !positive && /否決|継続審査/.test(resultSource);
   if (
-    /\b(?:not|never)\s+(?:been\s+)?(?:passed|certified)\b|\b(?:passed|certified)\s+neither\b/i.test(
-      translated
-    )
+    (!negativeContext && NEGATED_POSITIVE_RESULT.test(translated)) ||
+    (resultWords.includes("否決") &&
+      NEGATED_REJECTION_RESULT.test(translated))
   )
     problems.push("Negated result conflicts with the source result");
   const requests = [
@@ -441,20 +560,28 @@ export function checkTranslationTerminology(
   }
   // Without an actual certification in Japanese, unlabelled granted-result claims are forbidden too.
   if (
-    !resultSource.includes("認定") &&
-    /\b(?:was|has|is|were|had)\s+(?:been\s+)?certified\b|\b(?:granted|approved)\s+certification\b/i.test(
+    !certification &&
+    /\b(?:was|has|is|were|had)\s+(?:been\s+)?certified\b(?!\s+as\b)|\b(?:granted|approved)\s+certification\b/i.test(
       translated
     )
   )
     problems.push("Unexpected completed certification claim");
   if (
-    /\b(?:was|has|is|were|had)\s+(?:been\s+)?certified\b(?!\s*\(認定\))|\b(?:granted|approved)\s+certification\b/i.test(
+    /\b(?:was|has|is|were|had)\s+(?:been\s+)?certified\b(?!\s+as\b)(?!\s*\(認定\))|\b(?:granted|approved)\s+certification\b/i.test(
       translated
     )
   )
     problems.push(
       "Completed certification must use the canonical result label"
     );
+  return problems;
+}
+
+export function checkTranslationGroups(
+  source: string,
+  translated: string
+): string[] {
+  const problems: string[] = [];
   for (const [japanese, english] of Object.entries(
     TRANSLATION_PARLIAMENTARY_GROUPS
   )) {
