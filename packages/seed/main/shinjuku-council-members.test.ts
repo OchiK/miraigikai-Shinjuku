@@ -21,6 +21,8 @@ const insertedMembers = councilMembers.map((m, i) => ({
 }));
 
 const activeMembers = councilMembers.filter((member) => member.isActive ?? true);
+const memberByName = (name: string) =>
+  councilMembers.find((member) => member.name === name);
 
 describe("議員名簿 seed", () => {
   it("定数38名を重複なく持つ", () => {
@@ -109,7 +111,47 @@ describe("議員名簿 seed", () => {
     });
   });
 
-  // 委員会名簿ページ（2026年11月9日更新）の現員数
+  it("11月26日の議会運営委員会の委員と役職を反映する", () => {
+    expect(
+      Object.fromEntries(
+        activeMembers.flatMap((member) =>
+          member.committees.議会運営委員会
+            ? [[member.name, member.committees.議会運営委員会]]
+            : []
+        )
+      )
+    ).toEqual({
+      "ひやま 真一": "委員長",
+      "のづ ケン": "副委員長",
+      "時光 じゅん子": "委員",
+      "高阪 まさし": "委員",
+      "井下田 栄一": "委員",
+      "渡辺 みちたか": "委員",
+      "小野 裕次郎": "委員",
+      "鈴木 ひろみ": "委員",
+      "佐藤 佳一": "委員",
+      "豊島 あつし": "委員",
+      "高月 まな": "委員",
+      "川村 のりあき": "委員",
+    });
+    expect(memberByName("高月 まな")?.committees).toEqual({
+      環境建設委員会: "副委員長",
+      議会運営委員会: "委員",
+      文化観光産業等特別委員会: "委員",
+    });
+    expect(memberByName("古畑 まさのり")?.committees).toEqual({
+      総務区民委員会: "委員",
+      防災等安全対策特別委員会: "委員",
+    });
+  });
+
+  it("かなくぼ なな子のウェブサイトURLが公式名簿と一致する", () => {
+    expect(memberByName("かなくぼ なな子")?.websiteUrl).toBe(
+      "https://nanako-kanakubo.com"
+    );
+  });
+
+  // 委員会名簿ページ（2026年11月26日更新）の現員数
   it("委員会ごとの人数が公式の現員数と一致し、委員長・副委員長が1名ずつ", () => {
     const expectedSize: Record<string, number> = {
       総務区民委員会: 10,
