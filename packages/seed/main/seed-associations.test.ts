@@ -4,9 +4,11 @@ import {
   billContentsWithBillSlug,
   createBillContents,
 } from "./bill-contents-data";
+import { r8_3BillTranslationsWithBillSlug } from "./bill-translations-r8-3-data";
 import {
   billSessionSlugByBillSlug,
   bills,
+  councilSessions,
   createBillsTags,
   createFactionStances,
   createInterviewConfig,
@@ -23,6 +25,10 @@ import {
   buildR8_3ItemKey,
   r8ThirdSessionItems,
 } from "./shinjuku-r8-3-inventory";
+import {
+  buildR8_4ItemKey,
+  r8FourthSessionItems,
+} from "./shinjuku-r8-4-inventory";
 
 /** DB投入後に返ってくる { id, name, slug } を再現する */
 const insertedBills: SeededBillRef[] = bills.map((b, i) => ({
@@ -66,12 +72,13 @@ const BILL_SLUGS_WITH_CONTENT = [
 ];
 
 describe("bills seed", () => {
-  it("R8-1の48件・R8-2の27件・R8-3の30件を公式インベントリから投入する", () => {
-    expect(bills).toHaveLength(105);
+  it("R8-1の48件・R8-2の27件・R8-3の30件・R8-4の19件を公式インベントリから投入する", () => {
+    expect(bills).toHaveLength(124);
     expect(bills.map((b) => b.slug)).toEqual([
       ...r8FirstSessionItems.map(buildR8_1ItemKey),
       ...r8SecondSessionItems.map(buildItemKey),
       ...r8ThirdSessionItems.map(buildR8_3ItemKey),
+      ...r8FourthSessionItems.map(buildR8_4ItemKey),
     ]);
   });
 
@@ -89,6 +96,57 @@ describe("bills seed", () => {
         R8_3_SESSION.slug
       );
     }
+  });
+
+  it("4会期を新しい順に持ち、アクティブはR8-3だけ", () => {
+    expect(councilSessions).toHaveLength(4);
+    expect(councilSessions.map((session) => session.slug)).toEqual([
+      "r8-4",
+      "r8-3",
+      "r8-2",
+      "r8-1",
+    ]);
+    expect(
+      councilSessions
+        .filter((session) => session.is_active)
+        .map((session) => session.slug)
+    ).toEqual(["r8-3"]);
+  });
+
+  it(
+    "全議案の会期紐付けがあり、R8-4の19件がフォールバックしない",
+    () => {
+      expect(new Set(bills.map((bill) => bill.slug)).size).toBe(124);
+      for (const bill of bills) {
+        expect(bill.slug).toBeTruthy();
+        expect(
+          Object.hasOwn(billSessionSlugByBillSlug, bill.slug ?? "")
+        ).toBe(true);
+      }
+      expect(r8FourthSessionItems).toHaveLength(19);
+      for (const item of r8FourthSessionItems) {
+        expect(billSessionSlugByBillSlug[buildR8_4ItemKey(item)]).toBe("r8-4");
+      }
+    }
+  );
+
+  it("R8-4にはタグ・解説・翻訳を付けない", () => {
+    const ids = new Set(
+      r8FourthSessionItems.map((item) => billBySlug(buildR8_4ItemKey(item)).id)
+    );
+    expect(
+      createBillsTags(insertedBills, insertedTags).filter((row) =>
+        ids.has(row.bill_id)
+      )
+    ).toEqual([]);
+    expect(
+      createBillContents(insertedBills).filter((row) => ids.has(row.bill_id))
+    ).toEqual([]);
+    expect(
+      r8_3BillTranslationsWithBillSlug.every((row) =>
+        row.bill_slug.startsWith("shinjuku-2026-r3-")
+      )
+    ).toBe(true);
   });
 
   it("件名が重複する承認案件も slug で一意に区別される", () => {
@@ -118,7 +176,7 @@ describe("公開状態と解説の整合", () => {
     expect(publishedWithoutContent).toEqual([]);
   });
 
-  it("R8-1の21件・R8-2の27件・R8-3の26件を published にし、R8-1の残り27件とR8-3の同意・諮問4件だけを coming_soon にする", () => {
+  it("R8-1の48件・R8-2の27件・R8-3の26件を published にし、R8-3の同意・諮問4件・R8-4の19件を coming_soon にする", () => {
     expect(
       bills
         .filter((b) => b.publish_status === "published")
@@ -136,6 +194,7 @@ describe("公開状態と解説の整合", () => {
       "shinjuku-2026-r3-shimon-1",
       "shinjuku-2026-r3-shimon-2",
       "shinjuku-2026-r3-shimon-3",
+      ...r8FourthSessionItems.map(buildR8_4ItemKey),
     ]);
   });
 
@@ -409,6 +468,10 @@ describe("createFactionStances", () => {
     // R8-1: 48件×8会派=384件 + R8-2: 27件×8会派=216件
     // + R8-3: 区長提出22件＋議員提出4件、26件×9会派=234件
     expect(stances).toHaveLength(384 + 216 + 234);
+    const r84Ids = new Set(
+      r8FourthSessionItems.map((item) => billBySlug(buildR8_4ItemKey(item)).id)
+    );
+    expect(stances.filter((row) => r84Ids.has(row.bill_id))).toEqual([]);
   });
 
   it("採決後に結成された会派には賛否を付けない（アップデート新宿は R8-3 から）", () => {
