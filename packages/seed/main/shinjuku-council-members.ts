@@ -2,12 +2,12 @@ import type { Database } from "@mirai-gikai/supabase";
 
 // 新宿区議会議員の名簿（第20期、令和5年5月1日～令和9年4月30日）
 //
-// 出典（いずれも 2026年11月9日 更新時点の公式ページ）:
-// - 議員名簿（議席番号順・当選期数・所属会派・ウェブサイト）
+// 出典（2026年12月1日確認、各公式ページの更新日は以下のとおり）:
+// - 議員名簿（2026年11月26日更新、議席番号順・当選期数・所属会派・ウェブサイト）
 //   https://www.city.shinjuku.lg.jp/kusei/gikai01_000112.html
-// - 会派構成（会派ごとの所属議員と会派内役職）
+// - 会派構成（2026年11月9日更新、会派ごとの所属議員と会派内役職）
 //   https://www.city.shinjuku.lg.jp/kusei/file08_00003.html
-// - 委員会名簿（委員会ごとの委員長・副委員長・委員）
+// - 委員会名簿（2026年11月26日更新、委員会ごとの委員長・副委員長・委員）
 //   https://www.city.shinjuku.lg.jp/kusei/file08_01_00013.html
 //
 // 顔写真は使わない。公式名簿にある住所・電話番号・メールアドレスは持たない。
@@ -105,7 +105,7 @@ export const councilMembers: SeedCouncilMember[] = [
     faction: "shinjuku-mirai",
     factionRole: null,
     terms: 1,
-    websiteUrl: null,
+    websiteUrl: "https://nanako-kanakubo.com",
     xUrl: "https://x.com/Naxako75",
     committees: {
       環境建設委員会: "委員",
@@ -148,6 +148,7 @@ export const councilMembers: SeedCouncilMember[] = [
     xUrl: null,
     committees: {
       環境建設委員会: "副委員長",
+      議会運営委員会: "委員",
       文化観光産業等特別委員会: "委員",
     },
   },
@@ -412,7 +413,6 @@ export const councilMembers: SeedCouncilMember[] = [
     xUrl: "https://x.com/Furuhata_SJK",
     committees: {
       総務区民委員会: "委員",
-      議会運営委員会: "委員",
       防災等安全対策特別委員会: "委員",
     },
   },
