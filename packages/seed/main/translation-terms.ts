@@ -53,11 +53,26 @@ export const TRANSLATION_PARLIAMENTARY_GROUPS = {
 
 export const TRANSLATION_RESULTS = {
   原案可決: "passed as originally proposed (原案可決)",
+  可決: "passed (可決)",
+  否決: "rejected (否決)",
   認定: "certified (認定)",
 } as const;
 
 /** Document titles and reference labels, not quotations of document wording. */
 export const TRANSLATION_QUOTATION_EXEMPTIONS = [
-  "Bill Summaries and Deliberation Results",
-  "Detailed",
+  {
+    english: "Bill Summaries and Deliberation Results",
+    japanese: "議案の概要と審議結果",
+    kind: "document-title",
+  },
+  { english: "Detailed", japanese: "くわしく", kind: "ui-label" },
+] as const;
+
+/** Era names and Western-year offsets, in newest-first order. */
+export const TRANSLATION_ERAS = [
+  { japanese: "令和", english: "Reiwa", base: 2018 },
+  { japanese: "平成", english: "Heisei", base: 1988 },
+  { japanese: "昭和", english: "Showa", base: 1925 },
+  { japanese: "大正", english: "Taisho", base: 1911 },
+  { japanese: "明治", english: "Meiji", base: 1867 },
 ] as const;

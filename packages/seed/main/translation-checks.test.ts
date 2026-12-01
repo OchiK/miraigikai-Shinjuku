@@ -1,6 +1,13 @@
 import { describe, expect, it } from "vitest";
 import {
   checkTranslation,
+  checkTranslationAmounts,
+  checkTranslationGeneralNumbers,
+  checkTranslationDates,
+  checkTranslationTimes,
+  checkTranslationTableOrder,
+  checkTranslationResults,
+  checkTranslationGroups,
   checkTranslationNumbers,
   checkTranslationQuotations,
   checkTranslationStructure,
@@ -22,6 +29,320 @@ function realPair(slug: string) {
     throw new Error(`Missing real translation: ${slug}`);
   return { source, translated };
 }
+
+describe("分割した検査の単独実行", () => {
+  it.each([
+    ["金額", checkTranslationAmounts, "33万円", "¥330,000", "¥33,000"],
+    ["一般数値", checkTranslationGeneralNumbers, "△17", "-17", "17"],
+    [
+      "日付", checkTranslationDates, "令和8年10月15日",
+      "October 15, 2026", "October 15, 2025",
+    ],
+    ["時刻", checkTranslationTimes, "18時", "6 p.m.", "8 p.m."],
+    [
+      "表内順序", checkTranslationTableOrder, "| 100円→200円 |",
+      "| ¥100→¥200 |", "| ¥200→¥100 |",
+    ],
+    [
+      "議決結果", checkTranslationResults, "原案可決",
+      "passed as originally proposed (原案可決)", "passed (可決)",
+    ],
+    [
+      "会派", checkTranslationGroups, "新宿未来の会",
+      "Shinjuku Mirai no Kai (新宿未来の会)", "a group",
+    ],
+  ] as const)(
+    "%s の正訳を通し誤訳を検出する",
+    (_name, check, source, correct, wrong) => {
+      expect(check(source, correct)).toEqual([]);
+      expect(check(source, wrong)).not.toEqual([]);
+    }
+  );
+});
+
+describe("元号期間と期間ではない年数", () => {
+  it.each(["〜", "～"])("%s 形式の第2年の数字を引き続き要求する", (separator) => {
+    expect(
+      checkTranslationNumbers(`令和9${separator}14年度`, "fiscal 2027–2032")
+    ).toEqual(["Missing source number: 14"]);
+  });
+  it.each([73, 74, 75])("第%i号の元号注記の第2年の変異を検出する", (number) => {
+    const { source, translated } = realPair(r8_3GianKey(number));
+    const summary = translated.summary.replace("(Reiwa 9–14)", "(Reiwa 9–15)");
+    expect(summary).not.toBe(translated.summary);
+    expect(checkTranslationNumbers(source.summary, summary)).toEqual([
+      "Missing source number: 14",
+    ]);
+    expect(checkTranslation(source, { ...translated, summary })).toEqual([
+      "summary: Missing source number: 14",
+    ]);
+  });
+  it.each([
+    ["令和9年度から令和14年度", "from fiscal 2027 to fiscal 2032"],
+    ["令和9〜14年度", "fiscal 2027–2032 (Reiwa 9–14)"],
+    ["平成30年度から令和2年度", "2018 (Heisei 30) through 2020 (Reiwa 2)"],
+    ["平成30年度から令和元年度", "2018 (Heisei 30) through 2019 (Reiwa 1)"],
+    ["令和元〜3年度", "fiscal 2019–2021"],
+    ["昭和63年から平成2年", "1988 (Showa 63) through 1990 (Heisei 2)"],
+    ["令和8年度から3年間", "for 3 years from fiscal 2026"],
+    ["令和8年度から10年度", "fiscal 2026–2028"],
+    ["令和8年から10年", "2026–2028"],
+    ["大正元年から明治45年", "1912 (Taisho 1) to 1912 (Meiji 45)"],
+  ])("%s の正しい期間を通す", (source, target) => {
+    expect(checkTranslationNumbers(source, target)).toEqual([]);
+  });
+  it.each([
+    ["平成30年度から令和2年度", "2020 (Reiwa 2) through 2018 (Heisei 30)", "2018–2020"],
+    ["平成30年度から令和2年度", "2018 (Heisei 30) through 2021 (Reiwa 2)", "2018–2020"],
+    ["令和9年度から令和14年度", "from fiscal 2032 to fiscal 2027", "2027–2032"],
+    ["令和8年度から10年度", "fiscal 2026–2027", "2026–2028"],
+    ["令和8年から10年", "2026–2027", "2026–2028"],
+  ])("%s の誤った期間を検出する", (source, target, range) => {
+    expect(checkTranslationNumbers(source, target)).toContain(
+      `Missing ordered era range: ${range}`
+    );
+  });
+  it.each([
+    ["平成30年", "2018 (Reiwa 30)", "2018 (Reiwa 30)"],
+    ["平成30年度から令和2年度", "2018 (Heisei 30) through 2021 (Reiwa 2)", "2021 (Reiwa 2)"],
+  ])("%s と西暦の不一致を検出する", (source, target, annotation) => {
+    expect(checkTranslationNumbers(source, target)).toContain(
+      `Mismatched era year: ${annotation}`
+    );
+  });
+  it("年間を年度範囲として要求しない", () => {
+    expect(
+      checkTranslationNumbers("令和8年度から3年間", "unrelated English").some(
+        (message) => message.startsWith("Missing ordered era range")
+      )
+    ).toBe(false);
+  });
+});
+
+describe("午後の時刻と分の検査", () => {
+  it.each([
+    ["18時", "6 p.m."],
+    ["22時", "10 p.m."],
+    ["17時30分", "5:30 p.m."],
+    ["17時5分", "5:05 p.m."],
+    ["17時0分", "5:00 p.m."],
+    ["9時〜17時", "9 a.m. to 5 p.m."],
+    ["3時間", "3 hours"],
+    ["17時間", "17 hours"],
+    ["30分間", "30 minutes"],
+    ["午前17時", "17 o'clock"],
+    ["午後17時", "17 o'clock"],
+    ["12時", "12 o'clock"],
+  ])("%s の正しい表記を通す", (source, target) => {
+    expect(checkTranslationNumbers(source, target)).toEqual([]);
+  });
+  it.each([
+    ["18時", "8 p.m."],
+    ["17時30分", "5 p.m."],
+    ["17時30分", "5:45 p.m."],
+    ["17時5分", "5:50 p.m."],
+    ["22時", "22 o'clock"],
+  ])("%s の時刻の誤りを検出する", (source, target) => {
+    expect(checkTranslationNumbers(source, target)).toContain(
+      `Missing translated time: ${source}`
+    );
+  });
+  it.each(Array.from({ length: 11 }, (_, i) => i + 13))(
+    "%i時を12時間表記で検査する",
+    (hour) => {
+      expect(checkTranslationNumbers(`${hour}時`, `${hour - 12} p.m.`))
+        .toEqual([]);
+      expect(checkTranslationNumbers(`${hour}時`, `${hour} o'clock`))
+        .toContain(`Missing translated time: ${hour}時`);
+    }
+  );
+  it("重複する時刻には出現回数分の英訳を要求する", () => {
+    expect(checkTranslationTimes("18時、18時", "6 p.m.")).toEqual([
+      "Missing translated time: 18時",
+    ]);
+    expect(checkTranslationNumbers("18時、18時", "6 p.m.")).toContain(
+      "Missing translated time: 18時"
+    );
+  });
+  it("重複する時刻の英訳を一つずつ消費する", () => {
+    expect(checkTranslationTimes("18時、18時", "6 p.m. … 6 p.m."))
+      .toEqual([]);
+    expect(checkTranslationNumbers("18時、18時", "6 p.m. … 6 p.m."))
+      .toEqual([]);
+  });
+  it("時刻の英数字を一度だけ消費する", () => {
+    expect(checkTranslationGeneralNumbers("17時5分", "5:05 p.m. and 5:05 p.m."))
+      .toContain("Unmatched English number: 05");
+    expect(checkTranslationNumbers("17時5分、100件", "5:05 p.m., 99 cases"))
+      .toContain("Missing source number: 100");
+  });
+});
+
+describe("議決の認定と行政上の認定", () => {
+  it.each([
+    "認定こども園", "認定マンション", "要支援認定", "認定調査",
+    "要除却等認定マンション", "要介護・要支援認定者数", "介護認定調査の実施",
+    "認定第1号", "支給認定証", "出入国管理及び難民認定法",
+  ])("行政用語 %s に議決のラベルを要求しない", (source) => {
+    expect(checkTranslationTerminology(source, "An administrative term."))
+      .toEqual([]);
+    expect(
+      checkTranslationTerminology(source, "They were not certified as needing care.")
+    ).toEqual([]);
+    expect(checkTranslationTerminology(source, "The settlement was certified."))
+      .toContain("Unexpected completed certification claim");
+  });
+  it.each([
+    "要支援と認定されました。", "施設として認定した。", "支援対象に認定しました。",
+  ])("行政上の動詞 %s を議決とみなさない", (source) => {
+    expect(
+      checkTranslationTerminology(source, "They were certified as needing support.")
+    ).toEqual([]);
+  });
+  it.each([
+    "議会で認定されました。", "提出され、認定された。", "提出され、認定されました。",
+    "議会は認定した。", "議会が認定しました。", "「認定」", "認定。",
+  ])("議決の %s はラベルを要求する", (source) => {
+    expect(checkTranslationTerminology(source, "It was certified (認定)."))
+      .toEqual([]);
+    expect(checkTranslationTerminology(source, "It seeks certification."))
+      .toContain("Missing result term: certified (認定)");
+  });
+  it.each([
+    "提出され、認定。", "（議決結果）認定。", "結果」認定。",
+  ])("句読点・括弧の後の %s も議決ラベルを要求する", (source) => {
+    expect(checkTranslationTerminology(source, "It was certified (認定)."))
+      .toEqual([]);
+    expect(checkTranslationTerminology(source, "It was approved."))
+      .toEqual(["Missing result term: certified (認定)"]);
+  });
+  it.each([
+    "認定", "| 議決結果 | 認定 |", "議決結果：認定", "議決結果:認定",
+    " 認定 ", "認定。", "認定\n", "|認定|",
+  ])("単独の %s を議決結果として検査する", (source) => {
+    expect(checkTranslationTerminology(source, "It was certified (認定)."))
+      .toEqual([]);
+    expect(checkTranslationTerminology(source, "It seeks certification."))
+      .toEqual(["Missing result term: certified (認定)"]);
+  });
+  it.each([
+    "認定された決算です。", "区長が認定された事業者", "認定第1号",
+    "要支援認定。", "認定：", "認定:その他",
+  ])("単独でない %s には議決ラベルを要求しない", (source) => {
+    expect(checkTranslationTerminology(source, "An administrative term."))
+      .toEqual([]);
+    expect(checkTranslationTerminology(source, "certified (認定)"))
+      .toContain("Unexpected result term: certified (認定)");
+  });
+  it("行政用語に追加された議決結果を検出する", () => {
+    expect(checkTranslationTerminology("認定こども園", "certified (認定)"))
+      .toContain("Unexpected result term: certified (認定)");
+  });
+});
+
+describe("可決・否決のラベルと否定", () => {
+  it.each([
+    "議決結果も「可決」ではなく「承認」と表記されます。",
+    "承認案件の議決は「可決」ではなく「承認」です。",
+    "議決結果は可決ではなく承認です。",
+    "可決されず、継続審査となりました。",
+    "可決されなかった。",
+    "可決しなかった。",
+  ])("%s の否定やメタ言及に可決ラベルを要求しない", (source) => {
+    expect(
+      checkTranslationTerminology(source, "The result is recorded as approved, not as passed.")
+    ).toEqual([]);
+    expect(checkTranslationResults(source, "passed (可決)")).toContain(
+      "Unexpected result term: passed (可決)"
+    );
+  });
+  it.each([
+    "本会議は、異議なしと認めて、委員会審査報告のとおり可決しました。",
+    "議決結果は「可決」でした。",
+    "「可決」ではなく「承認」と書かれましたが、本会議は可決しました。",
+  ])("%s の実際の可決にはラベルを要求する", (source) => {
+    expect(checkTranslationTerminology(source, "It was approved.")).toEqual([
+      "Missing result term: passed (可決)",
+    ]);
+    expect(checkTranslationTerminology(source, "It was passed (可決).")).toEqual([]);
+  });
+  it.each([
+    ["議決結果は「否決」でした。", "It was rejected (否決)."],
+    ["議決結果は「可決」でした。", "It was passed (可決)."],
+    ["原案可決", "passed as originally proposed (原案可決)"],
+    [
+      "継続審査となりました。",
+      "The bill has not been passed; it was carried over for continued review.",
+    ],
+    ["議決結果は「否決」でした。", "It was not passed: it was rejected (否決)."],
+  ])("%s の結果を正しく区別する", (source, target) => {
+    expect(checkTranslationTerminology(source, target)).toEqual([]);
+  });
+  it.each([
+    [
+      "否決", "passed (可決)",
+      ["Missing result term: rejected (否決)", "Unexpected result term: passed (可決)"],
+    ],
+    [
+      "原案可決", "passed as originally proposed (原案可決); passed (可決)",
+      ["Unexpected result term: passed (可決)"],
+    ],
+    [
+      "可決", "passed as originally proposed (原案可決)",
+      ["Missing result term: passed (可決)"],
+    ],
+    [
+      "原案可決", "It has not been passed as originally proposed (原案可決).",
+      ["Negated result conflicts with the source result"],
+    ],
+    [
+      "可決", "It has not been passed (可決).",
+      ["Negated result conflicts with the source result"],
+    ],
+    [
+      "記述なし", "It was not passed.",
+      ["Negated result conflicts with the source result"],
+    ],
+    [
+      "議決結果は「否決」でした。", "The bill was not rejected (否決).",
+      ["Negated result conflicts with the source result"],
+    ],
+    [
+      "可決、継続審査", "It has not been passed (可決).",
+      ["Negated result conflicts with the source result"],
+    ],
+    [
+      "認定。否決", "It was not certified (認定); rejected (否決).",
+      ["Negated result conflicts with the source result"],
+    ],
+  ])("%s の結果の矛盾を検出する", (source, target, messages) => {
+    const problems = checkTranslationTerminology(source, target);
+    for (const message of messages) expect(problems).toContain(message);
+  });
+  it("複合語だけでは平文の可決を要求しない", () => {
+    expect(checkTranslationResults("修正可決", "")).toEqual([
+      "Unsupported result word: add an explicit result mapping before translation",
+    ]);
+    expect(
+      checkTranslationResults(
+        "原案可決、可決",
+        "passed as originally proposed (原案可決); passed (可決)"
+      )
+    ).toEqual([]);
+  });
+});
+
+describe("引用例外の完全一致", () => {
+  it.each([
+    "Bill Summaries and Deliberation Results extra",
+    "Another document with five words",
+  ])("未登録の資料名 %s を例外にしない", (title) => {
+    expect(checkTranslationQuotations(`"${title}"`)).toContain(
+      "First inline quotation must be followed by (our translation)"
+    );
+    expect(checkTranslationQuotations(`"${title}" (our translation)`)).toEqual([]);
+  });
+});
 
 describe("quotation attribution rules", () => {
   const first = '"the design work spans two fiscal years"';
@@ -219,7 +540,6 @@ describe("real-data regression mutations", () => {
   });
   it.each([
     "不認定",
-    "否決",
     "修正可決",
   ])("fails loudly on unsupported result word %s", (result) => {
     const { source, translated } = realPair(r8_3GianKey(63));
