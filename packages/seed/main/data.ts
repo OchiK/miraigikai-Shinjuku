@@ -25,6 +25,7 @@ import {
   r8_3NinteiKey,
   toR8_3BillInserts,
 } from "./shinjuku-r8-3-inventory";
+import { R8_4_SESSION, toR8_4BillInserts } from "./shinjuku-r8-4-inventory";
 
 type BillInsert = Database["public"]["Tables"]["bills"]["Insert"];
 type FactionStanceInsert =
@@ -49,6 +50,7 @@ type InterviewReportInsert =
 // 定例会データ
 // 会期は公式の提出議案ページ記載の「会期：…」をそのまま採用する。
 export const councilSessions: CouncilSessionInsert[] = [
+  R8_4_SESSION,
   R8_3_SESSION,
   R8_2_SESSION,
   R8_1_SESSION,
@@ -224,17 +226,17 @@ export const tags: TagInsert[] = [
 ];
 
 // 議案データ
-// 令和8年第1回定例会42件（区長提出・解説未作成の先行登録）、第2回定例会27件、
-// 第3回定例会24件（区長提出22件・議員提出2件）を、公式インベントリから生成する。
-// 個別の手書きは行わない。第1回定例会は全件 coming_soon（P5-5 Phase 1）。
-// 第3回定例会の議員提出議案（第11・12号）は解説未作成のため coming_soon。
+// 第1回48件・第2回27件・第3回30件・第4回19件を公式インベントリから生成する。
+// 第4回は解説・公開レビュー・議決結果が未了のため、全件 coming_soon とする。
 const r8_1Bills = toR8_1BillInserts();
 const r8_2Bills = toR8_2BillInserts();
 const r8_3Bills = toR8_3BillInserts();
+const r8_4Bills = toR8_4BillInserts();
 export const bills: BillInsert[] = [
   ...r8_1Bills,
   ...r8_2Bills,
   ...r8_3Bills,
+  ...r8_4Bills,
 ];
 
 /** 議案 slug から所属会期 slug を引く。件名や配列順には依存しない。 */
@@ -243,6 +245,7 @@ export const billSessionSlugByBillSlug: Readonly<Record<string, string>> =
     ...r8_1Bills.map((bill) => [bill.slug, R8_1_SESSION.slug]),
     ...r8_2Bills.map((bill) => [bill.slug, R8_2_SESSION.slug]),
     ...r8_3Bills.map((bill) => [bill.slug, R8_3_SESSION.slug]),
+    ...r8_4Bills.map((bill) => [bill.slug, R8_4_SESSION.slug]),
   ].filter((entry): entry is [string, string] => Boolean(entry[0] && entry[1])));
 
 // 議案とタグの関連付け

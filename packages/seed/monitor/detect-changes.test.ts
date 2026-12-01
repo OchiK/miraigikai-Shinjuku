@@ -26,6 +26,7 @@ import {
   R8_3_DECISIONS_URL,
   R8_3_SESSION,
 } from "../main/shinjuku-r8-3-inventory";
+import { R8_4_SESSION } from "../main/shinjuku-r8-4-inventory";
 import { CONTENT_WATCH_PAGES, KNOWN_SESSIONS } from "./targets";
 import type {
   DetectionResult,
@@ -437,7 +438,30 @@ describe("resolveKnownSessionPages", () => {
   });
 });
 
-describe("KNOWN_SESSIONS と公式ページの実物（2026-09-25 取得）", () => {
+describe("KNOWN_SESSIONS と公式ページの実物", () => {
+  it("令和8年第4回定例会は公式スナップショット（2026-12-01取得）と一致する", () => {
+    const r84 = knownSession("r8-4");
+    const snapshot: SessionSnapshot = {
+      sessionId: r84.sessionId,
+      sessionName: r84.sessionId,
+      submissionsUrl: r84.submissionsUrl,
+      decisionsUrl: null,
+      submissions: parseSubmissionPage(
+        fixture("submissions-r8-4.html"),
+        r84.submissionsUrl
+      ),
+      decisions: [],
+    };
+    expect(r84.sessionId).toBe(R8_4_SESSION.slug);
+    expect(r84.decisionsUrl).toBeNull();
+    expect(r84.items).toHaveLength(19);
+    expect(snapshot.submissions).toHaveLength(19);
+    expect(compareKnownSession(r84, snapshot)).toEqual({
+      draftItems: [],
+      proposedChanges: [],
+    });
+  });
+
   it("令和8年第2回定例会のインベントリは公式ページと食い違いがない", () => {
     const r82 = knownSession("r8-2");
     const snapshot: SessionSnapshot = {
