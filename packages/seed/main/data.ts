@@ -25,7 +25,11 @@ import {
   r8_3NinteiKey,
   toR8_3BillInserts,
 } from "./shinjuku-r8-3-inventory";
-import { R8_4_SESSION, toR8_4BillInserts } from "./shinjuku-r8-4-inventory";
+import {
+  R8_4_SESSION,
+  buildR8_4ItemKey,
+  toR8_4BillInserts,
+} from "./shinjuku-r8-4-inventory";
 
 type BillInsert = Database["public"]["Tables"]["bills"]["Insert"];
 type FactionStanceInsert =
@@ -254,6 +258,7 @@ export const billSessionSlugByBillSlug: Readonly<Record<string, string>> =
 // ステップ4の完了により令和8年第2回定例会の23件すべてが一次資料との突合を終えたため、
 // 全件に分類を付与している。
 // 令和8年第3回定例会の22件も、解説を作成・公開して内容を確認済み（PR #103）のため分類を付与している。
+// R8-4は第81〜99号の全19件を1件1タグで分類する。
 const billTagsBySlug: Record<string, string[]> = {
   [gianKey(53)]: ["まちづくり・環境"],
   [gianKey(42)]: ["くらし・行財政"],
@@ -301,6 +306,27 @@ const billTagsBySlug: Record<string, string[]> = {
   [r8_3GianKey(78)]: ["くらし・行財政"],
   [r8_3GianKey(79)]: ["くらし・行財政"],
   [r8_3GianKey(80)]: ["くらし・行財政"],
+  [buildR8_4ItemKey({ itemType: "gian", itemNumber: 81 })]: ["くらし・行財政"],
+  [buildR8_4ItemKey({ itemType: "gian", itemNumber: 82 })]: ["くらし・行財政"],
+  [buildR8_4ItemKey({ itemType: "gian", itemNumber: 83 })]: ["子育て・教育"],
+  [buildR8_4ItemKey({ itemType: "gian", itemNumber: 84 })]: [
+    "まちづくり・環境",
+  ],
+  [buildR8_4ItemKey({ itemType: "gian", itemNumber: 85 })]: ["子育て・教育"],
+  [buildR8_4ItemKey({ itemType: "gian", itemNumber: 86 })]: ["くらし・行財政"],
+  [buildR8_4ItemKey({ itemType: "gian", itemNumber: 87 })]: ["くらし・行財政"],
+  [buildR8_4ItemKey({ itemType: "gian", itemNumber: 88 })]: ["くらし・行財政"],
+  [buildR8_4ItemKey({ itemType: "gian", itemNumber: 89 })]: ["くらし・行財政"],
+  [buildR8_4ItemKey({ itemType: "gian", itemNumber: 90 })]: ["くらし・行財政"],
+  [buildR8_4ItemKey({ itemType: "gian", itemNumber: 91 })]: ["くらし・行財政"],
+  [buildR8_4ItemKey({ itemType: "gian", itemNumber: 92 })]: ["くらし・行財政"],
+  [buildR8_4ItemKey({ itemType: "gian", itemNumber: 93 })]: ["くらし・行財政"],
+  [buildR8_4ItemKey({ itemType: "gian", itemNumber: 94 })]: ["くらし・行財政"],
+  [buildR8_4ItemKey({ itemType: "gian", itemNumber: 95 })]: ["くらし・行財政"],
+  [buildR8_4ItemKey({ itemType: "gian", itemNumber: 96 })]: ["くらし・行財政"],
+  [buildR8_4ItemKey({ itemType: "gian", itemNumber: 97 })]: ["くらし・行財政"],
+  [buildR8_4ItemKey({ itemType: "gian", itemNumber: 98 })]: ["子育て・教育"],
+  [buildR8_4ItemKey({ itemType: "gian", itemNumber: 99 })]: ["文化・生涯学習"],
 };
 
 export function createBillsTags(

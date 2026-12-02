@@ -43,7 +43,7 @@ const TITLES = [
 ];
 
 describe("令和8年第4回定例会インベントリ", () => {
-  it("会期と一次資料URLは公式ページの記載どおりで、非アクティブ", () => {
+  it("会期と一次資料URLは公式ページの記載どおりで、アクティブ", () => {
     expect(R8_4_SUBMISSIONS_URL).toBe(
       "https://www.city.shinjuku.lg.jp/kusei/kuseijoho01_001109.html"
     );
@@ -56,7 +56,7 @@ describe("令和8年第4回定例会インベントリ", () => {
       council_url: R8_4_SUBMISSIONS_URL,
       start_date: "2026-11-27",
       end_date: "2026-12-11",
-      is_active: false,
+      is_active: true,
     });
   });
 
@@ -75,8 +75,8 @@ describe("令和8年第4回定例会インベントリ", () => {
       expect(item).toMatchObject({
         itemType: "gian",
         decision: null,
-        hasPublishableContent: false,
-        reviewCompleted: false,
+        hasPublishableContent: true,
+        reviewCompleted: true,
       });
     }
   });
@@ -96,7 +96,7 @@ describe("令和8年第4回定例会インベントリ", () => {
     }
   });
 
-  it("全19件を未公開・未レビュー・未議決のDB行に変換する", () => {
+  it("全19件を公開・レビュー済み・未議決のDB行に変換する", () => {
     const bills = toR8_4BillInserts();
     expect(R8_4_KEY_NAMESPACE).toBe("shinjuku-2026-r4");
     expect(bills).toHaveLength(19);
@@ -108,8 +108,8 @@ describe("令和8年第4回定例会インベントリ", () => {
         slug: `shinjuku-2026-r4-gian-${81 + i}`,
         status: "submitted",
         status_note: null,
-        publish_status: "coming_soon",
-        is_review_completed: false,
+        publish_status: "published",
+        is_review_completed: true,
         published_at: null,
         is_featured: false,
         thumbnail_url: null,

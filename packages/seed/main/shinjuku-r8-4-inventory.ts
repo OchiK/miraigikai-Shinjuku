@@ -10,7 +10,11 @@ type CouncilSessionInsert =
 
 /**
  * 令和8年第4回定例会の区長提出議案。2026-12-01 に確認された一次資料の
- * 識別名・件名・PDFを転記する。解説・議決結果・公開レビューは未了。
+ * 識別名・件名・PDFを転記する。第81〜99号は3難易度の解説を作成。
+ * 台帳: docs/verification/20261202_1500_claim-ledger-r8-4.csv
+ * 全19件を reviewCompleted とし、R8-4をアクティブにする。
+ * 独立レビューと承認後の本番投入で反映する。
+ * 2026-12-02時点の保存資料には議決結果が掲載されていない。
  * 提出議案ページは毎年再利用されるため、翌年のURL差し替えに注意する。
  */
 export const R8_4_SUBMISSIONS_URL =
@@ -27,7 +31,7 @@ export const R8_4_SESSION: CouncilSessionInsert = {
   council_url: R8_4_SUBMISSIONS_URL,
   start_date: "2026-11-27",
   end_date: "2026-12-11",
-  is_active: false,
+  is_active: true,
 };
 
 export const r8FourthSessionItems: R8_4SessionItem[] = [
@@ -39,8 +43,8 @@ export const r8FourthSessionItems: R8_4SessionItem[] = [
     fullTextPdfUrl: "https://www.city.shinjuku.lg.jp/content/000471815.pdf",
     overviewPdfUrl: "https://www.city.shinjuku.lg.jp/content/000471195.pdf",
     decision: null,
-    hasPublishableContent: false,
-    reviewCompleted: false,
+    hasPublishableContent: true,
+    reviewCompleted: true,
   },
   {
     itemType: "gian",
@@ -50,8 +54,8 @@ export const r8FourthSessionItems: R8_4SessionItem[] = [
     fullTextPdfUrl: "https://www.city.shinjuku.lg.jp/content/000471816.pdf",
     overviewPdfUrl: "https://www.city.shinjuku.lg.jp/content/000471195.pdf",
     decision: null,
-    hasPublishableContent: false,
-    reviewCompleted: false,
+    hasPublishableContent: true,
+    reviewCompleted: true,
   },
   {
     itemType: "gian",
@@ -61,8 +65,8 @@ export const r8FourthSessionItems: R8_4SessionItem[] = [
     fullTextPdfUrl: "https://www.city.shinjuku.lg.jp/content/000471817.pdf",
     overviewPdfUrl: "https://www.city.shinjuku.lg.jp/content/000471282.pdf",
     decision: null,
-    hasPublishableContent: false,
-    reviewCompleted: false,
+    hasPublishableContent: true,
+    reviewCompleted: true,
   },
   {
     itemType: "gian",
@@ -73,8 +77,8 @@ export const r8FourthSessionItems: R8_4SessionItem[] = [
     fullTextPdfUrl: "https://www.city.shinjuku.lg.jp/content/000471818.pdf",
     overviewPdfUrl: "https://www.city.shinjuku.lg.jp/content/000471282.pdf",
     decision: null,
-    hasPublishableContent: false,
-    reviewCompleted: false,
+    hasPublishableContent: true,
+    reviewCompleted: true,
   },
   {
     itemType: "gian",
@@ -85,8 +89,8 @@ export const r8FourthSessionItems: R8_4SessionItem[] = [
     fullTextPdfUrl: "https://www.city.shinjuku.lg.jp/content/000471819.pdf",
     overviewPdfUrl: "https://www.city.shinjuku.lg.jp/content/000471282.pdf",
     decision: null,
-    hasPublishableContent: false,
-    reviewCompleted: false,
+    hasPublishableContent: true,
+    reviewCompleted: true,
   },
   {
     itemType: "gian",
@@ -96,8 +100,8 @@ export const r8FourthSessionItems: R8_4SessionItem[] = [
     fullTextPdfUrl: "https://www.city.shinjuku.lg.jp/content/000471834.pdf",
     overviewPdfUrl: "https://www.city.shinjuku.lg.jp/content/000471282.pdf",
     decision: null,
-    hasPublishableContent: false,
-    reviewCompleted: false,
+    hasPublishableContent: true,
+    reviewCompleted: true,
   },
   {
     itemType: "gian",
@@ -107,8 +111,8 @@ export const r8FourthSessionItems: R8_4SessionItem[] = [
     fullTextPdfUrl: "https://www.city.shinjuku.lg.jp/content/000471835.pdf",
     overviewPdfUrl: "https://www.city.shinjuku.lg.jp/content/000471282.pdf",
     decision: null,
-    hasPublishableContent: false,
-    reviewCompleted: false,
+    hasPublishableContent: true,
+    reviewCompleted: true,
   },
   {
     itemType: "gian",
@@ -118,8 +122,8 @@ export const r8FourthSessionItems: R8_4SessionItem[] = [
     fullTextPdfUrl: "https://www.city.shinjuku.lg.jp/content/000471836.pdf",
     overviewPdfUrl: "https://www.city.shinjuku.lg.jp/content/000471282.pdf",
     decision: null,
-    hasPublishableContent: false,
-    reviewCompleted: false,
+    hasPublishableContent: true,
+    reviewCompleted: true,
   },
   {
     itemType: "gian",
@@ -129,8 +133,8 @@ export const r8FourthSessionItems: R8_4SessionItem[] = [
     fullTextPdfUrl: "https://www.city.shinjuku.lg.jp/content/000471843.pdf",
     overviewPdfUrl: "https://www.city.shinjuku.lg.jp/content/000471282.pdf",
     decision: null,
-    hasPublishableContent: false,
-    reviewCompleted: false,
+    hasPublishableContent: true,
+    reviewCompleted: true,
   },
   {
     itemType: "gian",
@@ -140,8 +144,8 @@ export const r8FourthSessionItems: R8_4SessionItem[] = [
     fullTextPdfUrl: "https://www.city.shinjuku.lg.jp/content/000471844.pdf",
     overviewPdfUrl: "https://www.city.shinjuku.lg.jp/content/000471282.pdf",
     decision: null,
-    hasPublishableContent: false,
-    reviewCompleted: false,
+    hasPublishableContent: true,
+    reviewCompleted: true,
   },
   {
     itemType: "gian",
@@ -151,8 +155,8 @@ export const r8FourthSessionItems: R8_4SessionItem[] = [
     fullTextPdfUrl: "https://www.city.shinjuku.lg.jp/content/000471845.pdf",
     overviewPdfUrl: "https://www.city.shinjuku.lg.jp/content/000471282.pdf",
     decision: null,
-    hasPublishableContent: false,
-    reviewCompleted: false,
+    hasPublishableContent: true,
+    reviewCompleted: true,
   },
   {
     itemType: "gian",
@@ -162,8 +166,8 @@ export const r8FourthSessionItems: R8_4SessionItem[] = [
     fullTextPdfUrl: "https://www.city.shinjuku.lg.jp/content/000471846.pdf",
     overviewPdfUrl: "https://www.city.shinjuku.lg.jp/content/000471282.pdf",
     decision: null,
-    hasPublishableContent: false,
-    reviewCompleted: false,
+    hasPublishableContent: true,
+    reviewCompleted: true,
   },
   {
     itemType: "gian",
@@ -173,8 +177,8 @@ export const r8FourthSessionItems: R8_4SessionItem[] = [
     fullTextPdfUrl: "https://www.city.shinjuku.lg.jp/content/000471847.pdf",
     overviewPdfUrl: "https://www.city.shinjuku.lg.jp/content/000471282.pdf",
     decision: null,
-    hasPublishableContent: false,
-    reviewCompleted: false,
+    hasPublishableContent: true,
+    reviewCompleted: true,
   },
   {
     itemType: "gian",
@@ -184,8 +188,8 @@ export const r8FourthSessionItems: R8_4SessionItem[] = [
     fullTextPdfUrl: "https://www.city.shinjuku.lg.jp/content/000471848.pdf",
     overviewPdfUrl: "https://www.city.shinjuku.lg.jp/content/000471282.pdf",
     decision: null,
-    hasPublishableContent: false,
-    reviewCompleted: false,
+    hasPublishableContent: true,
+    reviewCompleted: true,
   },
   {
     itemType: "gian",
@@ -195,8 +199,8 @@ export const r8FourthSessionItems: R8_4SessionItem[] = [
     fullTextPdfUrl: "https://www.city.shinjuku.lg.jp/content/000471849.pdf",
     overviewPdfUrl: "https://www.city.shinjuku.lg.jp/content/000471282.pdf",
     decision: null,
-    hasPublishableContent: false,
-    reviewCompleted: false,
+    hasPublishableContent: true,
+    reviewCompleted: true,
   },
   {
     itemType: "gian",
@@ -206,8 +210,8 @@ export const r8FourthSessionItems: R8_4SessionItem[] = [
     fullTextPdfUrl: "https://www.city.shinjuku.lg.jp/content/000471850.pdf",
     overviewPdfUrl: "https://www.city.shinjuku.lg.jp/content/000471282.pdf",
     decision: null,
-    hasPublishableContent: false,
-    reviewCompleted: false,
+    hasPublishableContent: true,
+    reviewCompleted: true,
   },
   {
     itemType: "gian",
@@ -217,8 +221,8 @@ export const r8FourthSessionItems: R8_4SessionItem[] = [
     fullTextPdfUrl: "https://www.city.shinjuku.lg.jp/content/000471851.pdf",
     overviewPdfUrl: "https://www.city.shinjuku.lg.jp/content/000471282.pdf",
     decision: null,
-    hasPublishableContent: false,
-    reviewCompleted: false,
+    hasPublishableContent: true,
+    reviewCompleted: true,
   },
   {
     itemType: "gian",
@@ -228,8 +232,8 @@ export const r8FourthSessionItems: R8_4SessionItem[] = [
     fullTextPdfUrl: "https://www.city.shinjuku.lg.jp/content/000471852.pdf",
     overviewPdfUrl: "https://www.city.shinjuku.lg.jp/content/000471282.pdf",
     decision: null,
-    hasPublishableContent: false,
-    reviewCompleted: false,
+    hasPublishableContent: true,
+    reviewCompleted: true,
   },
   {
     itemType: "gian",
@@ -239,8 +243,8 @@ export const r8FourthSessionItems: R8_4SessionItem[] = [
     fullTextPdfUrl: "https://www.city.shinjuku.lg.jp/content/000471853.pdf",
     overviewPdfUrl: "https://www.city.shinjuku.lg.jp/content/000471282.pdf",
     decision: null,
-    hasPublishableContent: false,
-    reviewCompleted: false,
+    hasPublishableContent: true,
+    reviewCompleted: true,
   },
 ];
 

@@ -133,8 +133,8 @@ export interface R8_3SessionItem {
 /**
  * 会期メタデータ（公式ページ記載: 「会期：9月16日～10月15日」）。
  *
- * 公開レビューが完了したため R8-3 をアクティブな会期とし、R8-2 は同時に
- * is_active: false へ切り替える。
+ * R8-4の解説整備に伴い、R8-3を過去の会期へ切り替える。
+ * 会期・議決結果・既存の解説と公開レビュー状態は保持する。
  */
 export const R8_3_SESSION: CouncilSessionInsert = {
   name: "令和8年 第3回定例会",
@@ -142,7 +142,7 @@ export const R8_3_SESSION: CouncilSessionInsert = {
   council_url: R8_3_SUBMISSIONS_URL,
   start_date: "2026-09-16",
   end_date: "2026-10-15",
-  is_active: true,
+  is_active: false,
 };
 
 /**

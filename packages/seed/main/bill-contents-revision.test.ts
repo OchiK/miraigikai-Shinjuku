@@ -1,3 +1,10 @@
+import { billContentsR8_4 } from "./bill-contents-r8-4-data";
+import {
+  buildR8_4ItemKey,
+  r8FourthSessionItems,
+  R8_4_SUBMISSIONS_URL,
+  R8_4_COUNCIL_SESSION_URL,
+} from "./shinjuku-r8-4-inventory";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -5,6 +12,7 @@ import { parse } from "csv-parse/sync";
 import { describe, expect, it } from "vitest";
 import { billContentsWithBillSlug } from "./bill-contents-data";
 import { validateMayorVoteText } from "./r8-3-vote-text";
+import { factions } from "./data";
 import { r8_3BillVotes } from "./shinjuku-faction-stances";
 import {
   R8_1_COUNCIL_RESULTS_PDF,
@@ -116,7 +124,12 @@ const R8_1_ORDINANCES_C_CLAIM_LEDGER_PATH = ledgerPath(
   "../../../docs/verification/20261004_1300_claim-ledger-r8-1-ordinances-group-c.csv"
 );
 
+const R8_4_CLAIM_LEDGER_PATH = ledgerPath(
+  "../../../docs/verification/20261202_1500_claim-ledger-r8-4.csv"
+);
+
 const CLAIM_LEDGER_PATHS = [
+  R8_4_CLAIM_LEDGER_PATH,
   ...NORMAL_CLAIM_LEDGER_PATHS,
   EASY_CLAIM_LEDGER_PATH,
   GIIN_CLAIM_LEDGER_PATH,
@@ -194,7 +207,7 @@ describe("解説の内容ハッシュ", () => {
     expect(actual).toEqual(reviewedContentSha256);
   });
 
-  it("303変種（第1回のパイロット5件・議員提出議案5件・予算関連議案11件・条例案27件、第2回の区長提出23件・議員提出4件、第3回の区長提出22件・議員提出4件の各3段）すべてがハッシュ固定されている", () => {
+  it("第4回19件を含む全360変種（第1回のパイロット5件・議員提出議案5件・予算関連議案11件・条例案27件、第2回の区長提出23件・議員提出4件、第3回の区長提出22件・議員提出4件の各3段）すべてがハッシュ固定されている", () => {
     // 台帳に載っている変種だけを突き合わせると、
     // 「台帳に行を書かずに解説だけ足す」と全テストが通ってしまう。
     // 対象外の集合を明示的に固定し、新しい解説が黙って素通りしないようにする。
@@ -206,7 +219,7 @@ describe("解説の内容ハッシュ", () => {
       .sort();
 
     expect(unpinned).toEqual([]);
-    expect(Object.keys(pinned)).toHaveLength(303);
+    expect(Object.keys(pinned)).toHaveLength(360);
   });
 
   it("台帳に載っている変種はすべて実在する", () => {
@@ -920,13 +933,26 @@ describe("令和8年第3回定例会 議員提出議案第11〜14号の主張台
   it("やさしい版の言いかえ全30件が実際の本文と同じ表現で1対1に台帳へ載る", () => {
     const definitions = rows.filter((row) => row.page_or_section.startsWith("用語説明（"));
     expect(definitions).toHaveLength(30);
-    for (const content of giinContents.filter((c) => c.difficulty_level === "easy")) {
-      const expected = [...content.content.matchAll(/【([^】]+)】［[^］]+］（＝([^）]+)）/g)]
-        .map((match) => `用語「${match[1]}」の言いかえ: ${match[2]}`);
-      const actual = definitions.filter((row) => row.item_key === content.bill_slug);
-      expect(actual.every((row) => row.difficulty === "easy" && row.content_field === "content")).toBe(true);
-      expect(actual.map((row) => row.final_claim).sort()).toEqual(expected.sort());
-      expect(actual.every((row) => row.source_url && row.evidence_excerpt)).toBe(true);
+    for (const content of giinContents.filter(
+      (c) => c.difficulty_level === "easy"
+    )) {
+      const expected = [
+        ...content.content.matchAll(/【([^】]+)】［[^］]+］（＝([^）]+)）/g),
+      ].map((match) => `用語「${match[1]}」の言いかえ: ${match[2]}`);
+      const actual = definitions.filter(
+        (row) => row.item_key === content.bill_slug
+      );
+      expect(
+        actual.every(
+          (row) => row.difficulty === "easy" && row.content_field === "content"
+        )
+      ).toBe(true);
+      expect(actual.map((row) => row.final_claim).sort()).toEqual(
+        expected.sort()
+      );
+      expect(
+        actual.every((row) => row.source_url && row.evidence_excerpt)
+      ).toBe(true);
     }
   });
 
@@ -2143,7 +2169,13 @@ describe("令和8年第1回定例会 条例案 Group A 10件の主張台帳の�
     for (const n of numbers) {
       for (const c of contentsOf(n)) {
         const text = `${c.title}\n${c.summary}\n${c.content}`;
-        for (const wrong of ["押印", "指定管理", "減免", "職員配置", "支援措置"]) {
+        for (const wrong of [
+          "押印",
+          "指定管理",
+          "減免",
+          "職員配置",
+          "支援措置",
+        ]) {
           expect(text, `${c.bill_slug}:${c.difficulty_level}`).not.toContain(
             wrong
           );
@@ -2619,13 +2651,69 @@ describe("令和8年第1回定例会 条例案 Group C 7件の主張台帳の構
     method: "異議なし" | "起立多数";
   };
   const itemsC: ItemC[] = [
-    { type: "gian", number: 32, fullText: "000448448", decision: "原案可決", votePattern: "○○○○○○○○", committee: "総務区民委員会", method: "異議なし" },
-    { type: "gian", number: 33, fullText: "000448421", decision: "原案可決", votePattern: "○○○○○○○○", committee: "文教子ども家庭委員会", method: "異議なし" },
-    { type: "gian", number: 34, fullText: "000448422", decision: "原案可決", votePattern: "○○○○○○○○", committee: "文教子ども家庭委員会", method: "異議なし" },
-    { type: "gian", number: 35, fullText: "000448423", decision: "原案可決", votePattern: "○○○○○○○○", committee: "総務区民委員会", method: "異議なし" },
-    { type: "gian", number: 36, fullText: "000448424", decision: "原案可決", votePattern: "○○○○○○○○", committee: "福祉健康委員会", method: "異議なし" },
-    { type: "shonin", number: 1, fullText: "000448425", decision: "承認", votePattern: "○○○○○○○○", committee: "総務区民委員会", method: "異議なし" },
-    { type: "gian", number: 41, fullText: "000451614", decision: "原案可決", votePattern: "○○×○○○○×", committee: "福祉健康委員会", method: "起立多数" },
+    {
+      type: "gian",
+      number: 32,
+      fullText: "000448448",
+      decision: "原案可決",
+      votePattern: "○○○○○○○○",
+      committee: "総務区民委員会",
+      method: "異議なし",
+    },
+    {
+      type: "gian",
+      number: 33,
+      fullText: "000448421",
+      decision: "原案可決",
+      votePattern: "○○○○○○○○",
+      committee: "文教子ども家庭委員会",
+      method: "異議なし",
+    },
+    {
+      type: "gian",
+      number: 34,
+      fullText: "000448422",
+      decision: "原案可決",
+      votePattern: "○○○○○○○○",
+      committee: "文教子ども家庭委員会",
+      method: "異議なし",
+    },
+    {
+      type: "gian",
+      number: 35,
+      fullText: "000448423",
+      decision: "原案可決",
+      votePattern: "○○○○○○○○",
+      committee: "総務区民委員会",
+      method: "異議なし",
+    },
+    {
+      type: "gian",
+      number: 36,
+      fullText: "000448424",
+      decision: "原案可決",
+      votePattern: "○○○○○○○○",
+      committee: "福祉健康委員会",
+      method: "異議なし",
+    },
+    {
+      type: "shonin",
+      number: 1,
+      fullText: "000448425",
+      decision: "承認",
+      votePattern: "○○○○○○○○",
+      committee: "総務区民委員会",
+      method: "異議なし",
+    },
+    {
+      type: "gian",
+      number: 41,
+      fullText: "000451614",
+      decision: "原案可決",
+      votePattern: "○○×○○○○×",
+      committee: "福祉健康委員会",
+      method: "起立多数",
+    },
   ];
   const keyOfC = (item: Pick<ItemC, "type" | "number">) =>
     buildR8_1ItemKey({ itemType: item.type, itemNumber: item.number });
@@ -3077,5 +3165,795 @@ describe("令和8年第1回定例会 条例案 Group C 7件の主張台帳の構
     }
 
     expect([...missing].sort()).toEqual([]);
+  });
+});
+
+// Independent pins transcribed from each saved full-text PDF (2026-12-02).
+// Do not derive these from the authored content or spec_b.py: that hides cross-wiring.
+const R8_4_MANAGER_PINS = [
+  {
+    number: 86,
+    pdf: "000471834",
+    facilities: ["新宿区立新宿NPO協働推進センター"],
+    operator: "街活性室・クリアソン新宿共同事業体",
+    location: "東京都新宿区高田馬場四丁目36番12号",
+    office: "埼玉県鴻巣市逆川一丁目2番2-502号",
+    endYear: 14,
+  },
+  {
+    number: 87,
+    pdf: "000471835",
+    facilities: ["新宿区立四谷地域センター"],
+    operator: "四谷地域センター運営委員会",
+    location: "東京都新宿区内藤町87番地",
+    office: "東京都新宿区内藤町87番地新宿区立四谷地域センター内",
+    endYear: 12,
+  },
+  {
+    number: 88,
+    pdf: "000471836",
+    facilities: ["新宿区立牛込簞笥地域センター"],
+    operator: "牛込簞笥地域センター管理運営委員会",
+    location: "東京都新宿区簞笥町15番地",
+    office: "東京都新宿区簞笥町15番地新宿区立牛込簞笥地域センター内",
+    endYear: 12,
+  },
+  {
+    number: 89,
+    pdf: "000471843",
+    facilities: ["新宿区立榎町地域センター"],
+    operator: "榎町地域センター管理運営委員会",
+    location: "東京都新宿区早稲田町85番地",
+    office: "東京都新宿区早稲田町85番地新宿区立榎町地域センター内",
+    endYear: 12,
+  },
+  {
+    number: 90,
+    pdf: "000471844",
+    facilities: ["新宿区立若松地域センター"],
+    operator: "若松地域センター管理運営委員会",
+    location: "東京都新宿区若松町12番6号",
+    office: "東京都新宿区若松町12番6号新宿区立若松地域センター内",
+    endYear: 12,
+  },
+  {
+    number: 91,
+    pdf: "000471845",
+    facilities: ["新宿区立大久保地域センター"],
+    operator: "大久保地域センター管理運営委員会",
+    location: "東京都新宿区大久保二丁目12番7号",
+    office: "東京都新宿区大久保二丁目12番7号新宿区立大久保地域センター内",
+    endYear: 12,
+  },
+  {
+    number: 92,
+    pdf: "000471846",
+    facilities: ["新宿区立戸塚地域センター"],
+    operator: "戸塚地域センター管理運営委員会",
+    location: "東京都新宿区高田馬場二丁目18番1号",
+    office: "東京都新宿区高田馬場二丁目18番1号新宿区立戸塚地域センター内",
+    endYear: 12,
+  },
+  {
+    number: 93,
+    pdf: "000471847",
+    facilities: ["新宿区立落合第一地域センター"],
+    operator: "落合第一地域センター管理運営委員会",
+    location: "東京都新宿区下落合四丁目6番7号",
+    office: "東京都新宿区下落合四丁目6番7号新宿区立落合第一地域センター内",
+    endYear: 12,
+  },
+  {
+    number: 94,
+    pdf: "000471848",
+    facilities: ["新宿区立落合第二地域センター"],
+    operator: "落合第二地域センター管理運営委員会",
+    location: "東京都新宿区中落合四丁目17番13号",
+    office: "東京都新宿区中落合四丁目17番13号新宿区立落合第二地域センター内",
+    endYear: 12,
+  },
+  {
+    number: 95,
+    pdf: "000471849",
+    facilities: ["新宿区立柏木地域センター"],
+    operator: "柏木地域センター管理運営委員会",
+    location: "東京都新宿区北新宿二丁目3番7号",
+    office: "東京都新宿区北新宿二丁目3番7号新宿区立柏木地域センター内",
+    endYear: 12,
+  },
+  {
+    number: 96,
+    pdf: "000471850",
+    facilities: ["新宿区立角筈地域センター"],
+    operator: "角筈地域センター管理運営委員会",
+    location: "東京都新宿区西新宿四丁目33番7号",
+    office: "東京都新宿区西新宿四丁目33番7号新宿区立角筈地域センター内",
+    endYear: 12,
+  },
+  {
+    number: 97,
+    pdf: "000471851",
+    facilities: ["新宿区立あゆみの家"],
+    operator: "社会福祉法人新宿区障害者福祉協会",
+    location: "東京都新宿区西落合一丁目30番10号",
+    office: "東京都新宿区西早稲田三丁目13番15号FWビル1階",
+    endYear: 14,
+  },
+  {
+    number: 98,
+    pdf: "000471852",
+    facilities: ["新宿区立百人町地域交流館", "新宿区立百人町児童館"],
+    operator: "株式会社ポピンズエデュケア",
+    location: "東京都新宿区百人町二丁目18番21号",
+    office: "東京都渋谷区広尾五丁目6番6号",
+    endYear: 14,
+  },
+  {
+    number: 99,
+    pdf: "000471853",
+    facilities: ["新宿区立区民ギャラリー", "新宿区立環境学習情報センター"],
+    operator: "特定非営利活動法人新宿環境活動ネット",
+    location: "東京都新宿区西新宿二丁目11番4号",
+    office: "東京都新宿区西新宿六丁目12番7-807号",
+    endYear: 14,
+  },
+] as const;
+function r8_4FactText(text: string): string {
+  return text
+    .normalize("NFKC")
+    .replace(/［[^］]*］（＝[^）]*）/g, "")
+    .replace(/[【】\s]/g, "");
+}
+
+function r8_4HasDecidedStatus(status: string): boolean {
+  const text = status.replace(/\s/g, "");
+  const withoutAllowed = text.replace(
+    /保存した資料には議決結果と会派ごとの賛否は公表されて(?:いません|いない)|議決結果は公表されて(?:いません|いない)|議決日の翌日/g,
+    ""
+  );
+  const factionNames = [
+    ...factions.map((faction) => faction.display_name.replace(/\s/g, "")),
+    "自由民主党", "自民", "公明党", "共産党", "立憲民主党", "日本維新の会",
+  ];
+  return /可決|否決|議決|決まりました/.test(withoutAllowed) ||
+    factionNames.some((name) =>
+      new RegExp(`${name}[^。\\n]{0,20}(?:賛成|反対)|(?:賛成|反対)[^。\\n]{0,20}${name}`).test(text)
+    );
+}
+
+const R8_4_REQUIRED_FACTS: Record<number, string[]> = {
+  86: [
+    "新宿区立新宿NPO協働推進センター",
+    "街活性室・クリアソン新宿共同事業体",
+    "東京都新宿区高田馬場四丁目36番12号",
+    "埼玉県鴻巣市逆川一丁目2番2-502号",
+    "地方自治法第244条の2第3項",
+    "令和9年4月1日",
+    "令和14年3月31日",
+    "街活性室株式会社",
+    "株式会社Criacao",
+  ],
+  87: [
+    "新宿区立四谷地域センター",
+    "四谷地域センター運営委員会",
+    "東京都新宿区内藤町87番地",
+    "東京都新宿区内藤町87番地新宿区立四谷地域センター内",
+    "地方自治法第244条の2第3項",
+    "令和9年4月1日",
+    "令和12年3月31日",
+  ],
+  88: [
+    "新宿区立牛込簞笥地域センター",
+    "牛込簞笥地域センター管理運営委員会",
+    "東京都新宿区簞笥町15番地",
+    "東京都新宿区簞笥町15番地新宿区立牛込簞笥地域センター内",
+    "地方自治法第244条の2第3項",
+    "令和9年4月1日",
+    "令和12年3月31日",
+  ],
+  89: [
+    "新宿区立榎町地域センター",
+    "榎町地域センター管理運営委員会",
+    "東京都新宿区早稲田町85番地",
+    "東京都新宿区早稲田町85番地新宿区立榎町地域センター内",
+    "地方自治法第244条の2第3項",
+    "令和9年4月1日",
+    "令和12年3月31日",
+  ],
+  90: [
+    "新宿区立若松地域センター",
+    "若松地域センター管理運営委員会",
+    "東京都新宿区若松町12番6号",
+    "東京都新宿区若松町12番6号新宿区立若松地域センター内",
+    "地方自治法第244条の2第3項",
+    "令和9年4月1日",
+    "令和12年3月31日",
+  ],
+  91: [
+    "新宿区立大久保地域センター",
+    "大久保地域センター管理運営委員会",
+    "東京都新宿区大久保二丁目12番7号",
+    "東京都新宿区大久保二丁目12番7号新宿区立大久保地域センター内",
+    "地方自治法第244条の2第3項",
+    "令和9年4月1日",
+    "令和12年3月31日",
+  ],
+  92: [
+    "新宿区立戸塚地域センター",
+    "戸塚地域センター管理運営委員会",
+    "東京都新宿区高田馬場二丁目18番1号",
+    "東京都新宿区高田馬場二丁目18番1号新宿区立戸塚地域センター内",
+    "地方自治法第244条の2第3項",
+    "令和9年4月1日",
+    "令和12年3月31日",
+  ],
+  93: [
+    "新宿区立落合第一地域センター",
+    "落合第一地域センター管理運営委員会",
+    "東京都新宿区下落合四丁目6番7号",
+    "東京都新宿区下落合四丁目6番7号新宿区立落合第一地域センター内",
+    "地方自治法第244条の2第3項",
+    "令和9年4月1日",
+    "令和12年3月31日",
+  ],
+  94: [
+    "新宿区立落合第二地域センター",
+    "落合第二地域センター管理運営委員会",
+    "東京都新宿区中落合四丁目17番13号",
+    "東京都新宿区中落合四丁目17番13号新宿区立落合第二地域センター内",
+    "地方自治法第244条の2第3項",
+    "令和9年4月1日",
+    "令和12年3月31日",
+  ],
+  95: [
+    "新宿区立柏木地域センター",
+    "柏木地域センター管理運営委員会",
+    "東京都新宿区北新宿二丁目3番7号",
+    "東京都新宿区北新宿二丁目3番7号新宿区立柏木地域センター内",
+    "地方自治法第244条の2第3項",
+    "令和9年4月1日",
+    "令和12年3月31日",
+  ],
+  96: [
+    "新宿区立角筈地域センター",
+    "角筈地域センター管理運営委員会",
+    "東京都新宿区西新宿四丁目33番7号",
+    "東京都新宿区西新宿四丁目33番7号新宿区立角筈地域センター内",
+    "地方自治法第244条の2第3項",
+    "令和9年4月1日",
+    "令和12年3月31日",
+  ],
+  97: [
+    "新宿区立あゆみの家",
+    "社会福祉法人新宿区障害者福祉協会",
+    "東京都新宿区西落合一丁目30番10号",
+    "東京都新宿区西早稲田三丁目13番15号FWビル1階",
+    "地方自治法第244条の2第3項",
+    "令和9年4月1日",
+    "令和14年3月31日",
+  ],
+  98: [
+    "新宿区立百人町地域交流館",
+    "新宿区立百人町児童館",
+    "株式会社ポピンズエデュケア",
+    "東京都新宿区百人町二丁目18番21号",
+    "東京都渋谷区広尾五丁目6番6号",
+    "地方自治法第244条の2第3項",
+    "令和9年4月1日",
+    "令和14年3月31日",
+  ],
+  99: [
+    "新宿区立区民ギャラリー",
+    "新宿区立環境学習情報センター",
+    "特定非営利活動法人新宿環境活動ネット",
+    "東京都新宿区西新宿二丁目11番4号",
+    "東京都新宿区西新宿六丁目12番7-807号",
+    "地方自治法第244条の2第3項",
+    "令和9年4月1日",
+    "令和14年3月31日",
+  ],
+
+  "81": [
+    "50,442千円",
+    "192,740,503千円",
+    "夏目漱石記念施設整備基金積立金",
+    "121千円",
+    "仮称早稲田南町地域ささえあい館の建設（設計等委託料）",
+    "5,747千円",
+    "子ども未来基金積立金",
+    "321千円",
+    "私立保育所整備（設計等委託料）",
+    "22,592千円",
+    "早稲田南町保育園分園の解体（解体設計委託料）",
+    "2,268千円",
+    "早稲田南町児童館の建設（設計等委託料）",
+    "19,393千円",
+    "寄附金",
+    "442千円",
+    "繰越金",
+    "50,000千円",
+    "仮称早稲田南町地域ささえあい館建設設計等委託",
+    "16,584千円",
+    "私立保育所整備設計等委託",
+    "65,191千円",
+    "早稲田南町保育園分園解体設計委託",
+    "3,401千円",
+    "早稲田南町児童館建設設計等委託",
+    "55,962千円",
+    "令和９年度",
+    "令和10年度",
+  ],
+  "82": [
+    "13,849千円",
+    "38,350,072千円",
+    "保険料還付金",
+    "実績増",
+    "前年度繰越金",
+  ],
+  "83": [
+    "特定教育・保育施設及び特定地域型保育事業",
+    "利用定員の設定に関する意見の具申",
+    "子ども・子育て支援事業計画の策定等に関する意見の具申",
+    "子ども・子育て支援に関する施策の実施状況の調査審議",
+    "43人以内から45人以内",
+    "3人以内から4人以内",
+    "8人以内から9人以内",
+    "平成27年新宿区条例第18号",
+    "廃止",
+    "新宿区附属機関の構成員の報酬及び費用弁償に関する条例",
+    "令和9年6月22日",
+    "附則第3項",
+    "公布の日",
+    "第3条第3項第1号・第6号",
+    "委員の委嘱手続きは施行日前にも行",
+  ],
+  "84": [
+    "46円から53円",
+    "87円から100円",
+    "3,200円から3,700円",
+    "令和9年10月1日",
+    "申込みを区長が受けた日",
+    "施行日前に受けた分は旧料金",
+    "施行日以後に受けた分は新料金",
+    "1月を経過する日まで",
+    "事業系一般廃棄物（動物の死体及びし尿を除く）",
+    "一般廃棄物と併せて処理する産業廃棄物",
+    "に添付するものに限",
+  ],
+  "85": [
+    "3億5,981万円",
+    "制限付一般競争入札",
+    "株式会社竹村コーポレーション",
+    "東京都新宿区若葉一丁目5番地15",
+    "今福浩之",
+    "資本金は1億円",
+    "東京都新宿区四谷二丁目6番地",
+    "令和8年10月19日（月）",
+    "議決日の翌日",
+    "本契約締結日の翌日から令和10年3月31日",
+    "ＧＨＰ室外機及びＧＨＰ室内機の撤去及び新設",
+    "ＰＡＣ室外機及びＰＡＣ室内機の新設",
+    "全熱交換器の撤去及び新設",
+    "送排風機の撤去及び新設",
+    "空気清浄機の撤去及び新設",
+    "加圧給水ポンプ及び増圧給水ポンプの撤去及び新設",
+    "湧水排水ポンプの撤去及び新設",
+    "上記に付帯する建築工事及び電気設備工事",
+    "教育費・小学校費・営繕費・工事請負費",
+    "子ども家庭費・子ども家庭費・子ども家庭施設費・工事請負費",
+    "令和9年度債務負担行為",
+  ],
+};
+const R8_4_SOURCE_PINS: Record<string, string> = {
+  "https://www.city.shinjuku.lg.jp/content/000471815.pdf":
+    "b99a1356f844cc97af5ce7724d76fb7a77a407379cf9e1f95fd3b8f524406eb0",
+  "https://www.city.shinjuku.lg.jp/content/000471816.pdf":
+    "c2a78d3c177a725ae7c2e9dd84d565b931e69ba19aa3cbf47de4e936f02d0c90",
+  "https://www.city.shinjuku.lg.jp/content/000471817.pdf":
+    "822bd776f4f6948006e0811601e72a7c946c08c878c2b09812842a2952a99f74",
+  "https://www.city.shinjuku.lg.jp/content/000471818.pdf":
+    "7ec518e057d62a1cd2a4d7854902a128302f885ab7c564689f5caf2cf2794e40",
+  "https://www.city.shinjuku.lg.jp/content/000471819.pdf":
+    "e7003f8f846ed0cb314a4232b7118e5a79ae00ae8fe5dff89c114b482bab9e0a",
+  "https://www.city.shinjuku.lg.jp/content/000471834.pdf":
+    "58c4553a7005ad4521b1f500025bbe0467b2084a94f94a7e59413a3d92c1f204",
+  "https://www.city.shinjuku.lg.jp/content/000471835.pdf":
+    "0c9eefc2b68c5b39c78ea20faa91839c62865c370eb524b3553c8a165fb579db",
+  "https://www.city.shinjuku.lg.jp/content/000471836.pdf":
+    "4319d5166f913b34c312243b14904b8ca379c174199384d442702bead5d3bcbb",
+  "https://www.city.shinjuku.lg.jp/content/000471843.pdf":
+    "eae1371771b758a431eeb0a62501ced72f53089b1122e9932c06db7d6e1fe9e4",
+  "https://www.city.shinjuku.lg.jp/content/000471844.pdf":
+    "d3b0b2a9a95e776ef1e32410ca5e4cc5029a31c3717066efc5eed5592b8a326b",
+  "https://www.city.shinjuku.lg.jp/content/000471845.pdf":
+    "5b37cbfb7cf09de3c276a34e601dea979600ae41ab24b946ce03fb4088b68ae9",
+  "https://www.city.shinjuku.lg.jp/content/000471846.pdf":
+    "1eae5338642a79eae748c7a7b4e0da5eff42e52fa6b38329af13761a01171d20",
+  "https://www.city.shinjuku.lg.jp/content/000471847.pdf":
+    "fe808b7a97fe7bf2aa557e2944f354a4e25d76282fe8ad7ec6d170fb26559fba",
+  "https://www.city.shinjuku.lg.jp/content/000471848.pdf":
+    "37f88b15bb82b2ac9da915fcfb6666c6d582bc66b67c4c9222d688449811417e",
+  "https://www.city.shinjuku.lg.jp/content/000471849.pdf":
+    "21db5eaa8917c8b87f7bf5767bd706fea21d23e6fd849718c725ad662912ab5f",
+  "https://www.city.shinjuku.lg.jp/content/000471850.pdf":
+    "710b5acef57a5bb733a1ac216a7240cd79743ab5c2d33e1d709f9523e1e2fe32",
+  "https://www.city.shinjuku.lg.jp/content/000471851.pdf":
+    "70c3bc379a1fea73795fe3f25cbf10f6f8296dcaa35a74254af75ead259be66e",
+  "https://www.city.shinjuku.lg.jp/content/000471852.pdf":
+    "e1c6b96c1c6251a372bad24e07df800d7c9980dc542cc4902757315affc582d4",
+  "https://www.city.shinjuku.lg.jp/content/000471853.pdf":
+    "623ad6dfb313d36a365ad893384871edcbe7bb68b0d75ec1bc4a2d963fb6f620",
+  "https://www.city.shinjuku.lg.jp/content/000471195.pdf":
+    "16591dad5381e00a9180072068b34f72ba28c6d37ce48d9edfce5a88fe06a8df",
+  "https://www.city.shinjuku.lg.jp/content/000471282.pdf":
+    "8248bb8b80d9dbddd88d37fc200d40564c353a213d10ace55f1cb1ddc977129c",
+  "https://www.city.shinjuku.lg.jp/kusei/kuseijoho01_001109.html":
+    "357189c1d9cf21ae01ccf742626ecda1255bed33f63ed4616e059f123a69efac",
+  "https://www.city.shinjuku.lg.jp/kusei/gikai01_00123620210909_00010.html":
+    "e78ee9f42c9efd76386c1ccd26e25b50a607f4a9874eaf074fcae80ec924928f",
+};
+
+const r8_4Published = r8FourthSessionItems;
+const R8_4_BUDGET_HEADINGS = {
+  easy: [
+    "この議案は 何ですか",
+    "何に お金を 使いますか",
+    "お金は どこから きますか",
+    "この議案は どうなりましたか",
+    "わからない こと",
+  ],
+  normal: [
+    "予算の総額・規模",
+    "何にお金を使うのか",
+    "どこからお金を出すのか",
+    "この議案のゆくえ",
+    "分からないこと",
+  ],
+  hard: [
+    "1. 補正の構成",
+    "2. 第1表 歳入歳出予算",
+    "3. 財源構成と主要事業",
+    "4. 審議結果と会派態度",
+    "5. 資料から読み取れない事項",
+    "6. 一次資料一覧",
+  ],
+};
+function r8_4Section(text: string, heading: string): string {
+  const after = text.split(`## ${heading}\n`)[1];
+  expect(after, heading).toBeDefined();
+  return after?.split(/\n## /)[0] ?? "";
+}
+
+describe("令和8年第4回定例会の公開対象の解説", () => {
+  it("公開インベントリと3難易度の組が完全一致する", () => {
+    expect(billContentsR8_4).toHaveLength(57);
+    expect(
+      billContentsR8_4.map((c) => `${c.bill_slug}:${c.difficulty_level}`).sort()
+    ).toEqual(
+      r8_4Published
+        .flatMap((item) =>
+          ["easy", "normal", "hard"].map(
+            (level) => `${buildR8_4ItemKey(item)}:${level}`
+          )
+        )
+        .sort()
+    );
+  });
+  it.each(
+    billContentsR8_4
+  )("$bill_slug:$difficulty_level の固定見出しと開会中の資料開示", (c) => {
+    const level = c.difficulty_level;
+    const n = Number(c.bill_slug.split("-").at(-1));
+    expect(h2Headings(c.content)).toEqual(
+      n < 83 ? R8_4_BUDGET_HEADINGS[level] : STANDARD_ORDINANCE_HEADINGS[level]
+    );
+    const unknown = r8_4Section(
+      c.content,
+      level === "easy"
+        ? "わからない こと"
+        : level === "normal"
+          ? "分からないこと"
+          : "5. 資料から読み取れない事項"
+    );
+    expect(
+      unknown.split("\n").filter((line) => line.startsWith("- ")).length
+    ).toBeGreaterThanOrEqual(2);
+    const status = r8_4Section(
+      c.content,
+      level === "easy"
+        ? "この議案は どうなりましたか"
+        : level === "normal"
+          ? "この議案のゆくえ"
+          : n < 83
+            ? "4. 審議結果と会派態度"
+            : "1. 議案の基本情報"
+    );
+    for (const fact of [
+      "第4回定例会",
+      "11月27日",
+      "12月11日",
+      "12月2日",
+      "議決結果",
+      "会派",
+      "賛否",
+    ])
+      expect(status).toContain(fact);
+    expect(status).toMatch(
+      level === "easy"
+        ? /公表されて いません/
+        : /公表されていません|公表されていない/
+    );
+    if (level === "easy") {
+      expect(status).toContain("2026年（令和8年）11月27日（金）");
+      expect(status).toContain("2026年（令和8年）12月11日（金）");
+      expect(status).toContain("2026年（令和8年）12月2日（水）");
+    }
+    expect(status).toContain("本会議");
+    if (level !== "easy") {
+      expect(status).toContain("令和8年11月27日");
+      expect(status).toContain("令和8年12月11日");
+      expect(status).toContain("令和8年12月2日");
+    }
+    expect(c.content).not.toMatch(
+      /原案可決|否決|可決され|可決した|議決されました|○|×|まだ 決まって いません|審議中です/
+    );
+    expect(r8_4HasDecidedStatus(status)).toBe(false);
+    if (n === 81) {
+      for (const name of [
+        "仮称早稲田南町地域ささえあい館建設設計等委託",
+        "私立保育所整備設計等委託",
+        "早稲田南町保育園分園解体設計委託",
+        "早稲田南町児童館建設設計等委託",
+      ])
+        expect(c.content).toContain(`### ${name}`);
+    }
+  });
+  it.each(
+    billContentsR8_4.filter((c) => c.difficulty_level !== "easy")
+  )("$bill_slug:$difficulty_level の最低限の事実が残る", (c) => {
+    const facts = R8_4_REQUIRED_FACTS[Number(c.bill_slug.split("-").at(-1))];
+    expect(facts).toBeDefined();
+    for (const fact of facts)
+      expect(r8_4FactText(c.content), fact).toContain(r8_4FactText(fact));
+  });
+  it("第81号の4件の期間と限度額が対応する", () => {
+    const expected = [
+      [
+        "仮称早稲田南町地域ささえあい館建設設計等委託",
+        "16,584",
+        "1,658万4千円",
+        false,
+      ],
+      ["私立保育所整備設計等委託", "65,191", "6,519万1千円", false],
+      ["早稲田南町保育園分園解体設計委託", "3,401", "340万1千円", true],
+      ["早稲田南町児童館建設設計等委託", "55,962", "5,596万2千円", false],
+    ] as const;
+    for (const c of billContentsR8_4.filter((c) =>
+      c.bill_slug.endsWith("-81")
+    )) {
+      for (const [name, amount, easyAmount, single] of expected) {
+        const part =
+          c.content.split(`### ${name}\n`)[1]?.split(/\n#{2,3} /)[0] ?? "";
+        expect(part).toContain(
+          c.difficulty_level === "easy" ? easyAmount : `${amount}千円`
+        );
+        expect(part.normalize("NFKC")).toContain("令和9年度");
+        if (single) expect(part).not.toContain("令和10年度");
+        else expect(part).toContain("令和10年度");
+      }
+    }
+  });
+});
+
+describe("令和8年第4回定例会19件の主張台帳の構造", () => {
+  const rows = readLedger(R8_4_CLAIM_LEDGER_PATH);
+  const noSource =
+    "（本件は解説本文が「一次資料に記載がない」と明示している箇所であり、事実主張ではない）";
+  it("全19件をBOM・CRLFの11列で記録する", () => {
+    const bytes = readFileSync(R8_4_CLAIM_LEDGER_PATH);
+    expect([...bytes.subarray(0, 3)]).toEqual([239, 187, 191]);
+    expect(bytes.toString("utf8").replace(/\r\n/g, "")).not.toMatch(/[\r\n]/);
+    expect(Object.keys(rows[0])).toEqual([
+      "item_key",
+      "difficulty",
+      "content_field",
+      "claim_id",
+      "final_claim",
+      "source_url",
+      "source_sha256",
+      "page_or_section",
+      "evidence_excerpt",
+      "verdict",
+      "reviewed_content_sha256",
+    ]);
+    expect([...new Set(rows.map((r) => r.item_key))].sort()).toEqual(
+      r8_4Published.map(buildR8_4ItemKey).sort()
+    );
+    expect(new Set(rows.map((r) => r.claim_id)).size).toBe(rows.length);
+    expect([...new Set(rows.map((r) => r.verdict))].sort()).toEqual([
+      "needs_source",
+      "supported",
+    ]);
+    for (const r of rows) {
+      for (const field of [
+        "final_claim",
+        "source_url",
+        "page_or_section",
+        "evidence_excerpt",
+      ])
+        expect(r[field]).toBeTruthy();
+      expect(r.source_sha256).toMatch(/^[a-f0-9]{64}$/);
+      expect(r.reviewed_content_sha256).toMatch(/^[a-f0-9]{64}$/);
+      expect(r.source_sha256).toBe(R8_4_SOURCE_PINS[r.source_url]);
+      if (r.verdict === "needs_source") {
+        expect(r.page_or_section).toBe("出典に記載がない事項");
+        expect(r.evidence_excerpt).toBe(noSource);
+      } else expect(r.evidence_excerpt).not.toBe(noSource);
+    }
+  });
+  it.each(
+    billContentsR8_4
+  )("$bill_slug:$difficulty_level の全フィールド・出典URL・開示を記録する", (c) => {
+    const matched = rows.filter(
+      (r) => r.item_key === c.bill_slug && r.difficulty === c.difficulty_level
+    );
+    expect([...new Set(matched.map((r) => r.content_field))].sort()).toEqual([
+      "content",
+      "summary",
+      "title",
+    ]);
+    for (const r of matched)
+      expect(r.reviewed_content_sha256).toBe(contentSha256(c));
+    for (const url of c.content.match(/https?:\/\/[^\s|)]+/g) ?? [])
+      expect(matched.some((r) => r.source_url === url)).toBe(true);
+    expect(
+      matched.some(
+        (r) =>
+          r.source_url === R8_4_COUNCIL_SESSION_URL &&
+          r.verdict === "supported" &&
+          r.final_claim.includes("採決")
+      )
+    ).toBe(true);
+    expect(
+      matched.some(
+        (r) =>
+          r.source_url === R8_4_SUBMISSIONS_URL && r.verdict === "supported"
+      )
+    ).toBe(true);
+    expect(
+      matched.some(
+        (r) => r.verdict === "needs_source" && r.final_claim.includes("12月2日")
+      )
+    ).toBe(true);
+  });
+});
+
+describe("R8-4の未議決状態を守る検査（AC6）", () => {
+  it.each(["いません", "いない"])("実際の状態説明（%s）を許可し採決済み追記を拒否する", (ending) => {
+    const status = `令和8年第4回定例会に提出された議案です。
+
+会期は令和8年11月27日から令和8年12月11日までです。
+
+会期日程では、12月11日（金）の本会議で議案の採決等が予定されています。
+
+この解説を作成した令和8年12月2日の時点で、保存した資料には議決結果と会派ごとの賛否は公表されて${ending}。`;
+    expect(r8_4HasDecidedStatus(status)).toBe(false);
+    expect(r8_4HasDecidedStatus(`${status}本会議で可決しました。`)).toBe(true);
+  });
+
+  it.each([
+    "本会議で可決しました", "賛成多数で可決", "全会一致で原案のとおり可決",
+    "否決しました", "議決しました", "自由民主党 賛成", "公明党 反対",
+    "賛成 自民・参政クラブ", "決まりました",
+  ])("採決済み表現を拒否する: %s", (text) => {
+    expect(r8_4HasDecidedStatus(text)).toBe(true);
+  });
+  it.each([
+    "議決結果は公表されていません。会派ごとの賛否も公表されていません。",
+    "議決結果は 公表されて いません。", "議決日の翌日",
+  ])("資料の未公表と施行条件は許可する: %s", (text) => {
+    expect(r8_4HasDecidedStatus(text)).toBe(false);
+  });
+});
+
+describe("第86〜99号の独立した施設・団体・期間ピン（AC7）", () => {
+  it.each(
+    R8_4_MANAGER_PINS
+  )("第$number 号の3難易度は自分の施設・団体・期間だけを示す", (pin) => {
+    const variants = billContentsR8_4.filter(
+      (c) => c.bill_slug === `shinjuku-2026-r4-gian-${pin.number}`
+    );
+    expect(variants).toHaveLength(3);
+    for (const c of variants) {
+      const text = r8_4FactText(`${c.title}\n${c.summary}\n${c.content}`);
+      const body = r8_4FactText(c.content);
+      const officeFacts =
+        c.difficulty_level === "easy" && pin.number >= 87 && pin.number <= 96
+          ? [pin.location, `${pin.facilities[0]}の中`]
+          : [pin.office];
+      for (const fact of [
+        ...pin.facilities,
+        pin.operator,
+        pin.location,
+        ...officeFacts,
+      ]) {
+        expect(body, `${c.bill_slug}:${c.difficulty_level} ${fact}`).toContain(
+          r8_4FactText(fact)
+        );
+      }
+      for (const facility of pin.facilities)
+        expect(r8_4FactText(c.title)).toContain(
+          r8_4FactText(facility.replace(/^新宿区立/, ""))
+        );
+      const start =
+        c.difficulty_level === "easy"
+          ? "2027年（令和9年）4月1日"
+          : "令和9年4月1日";
+      const end =
+        c.difficulty_level === "easy"
+          ? `${pin.endYear === 12 ? 2030 : 2032}年（令和${pin.endYear}年）3月31日`
+          : `令和${pin.endYear}年3月31日`;
+      for (const date of [start, end])
+        expect(body).toContain(r8_4FactText(date));
+      // A wrong term must fail even if the correct term remains elsewhere.
+      const wrongEndYear = pin.endYear === 12 ? 14 : 12;
+      const wrongGregorian = pin.endYear === 12 ? 2032 : 2030;
+      for (const field of [c.title, c.summary, c.content]) {
+        const fieldText = r8_4FactText(field);
+        expect(fieldText).not.toContain(`令和${wrongEndYear}年3月31日`);
+        expect(fieldText).not.toContain(`${wrongGregorian}年`);
+      }
+      expect(body).toContain("地方自治法");
+      expect(body).toContain("第244条の2第3項");
+      if (c.difficulty_level === "hard")
+        expect(body).toContain("令和8年11月27日");
+      for (const other of R8_4_MANAGER_PINS) {
+        if (other.number === pin.number) continue;
+        for (const address of [other.location, other.office]) {
+          // Several community-centre offices repeat their own facility address.
+          if ([pin.location, pin.office].includes(address)) continue;
+          expect(text, `第${pin.number}号に第${other.number}号の住所が混入`)
+            .not.toContain(r8_4FactText(address));
+        }
+        for (const facility of other.facilities) {
+          // Compare entire facility names after prefix stripping, not locality substrings.
+          expect(
+            text,
+            `第${pin.number}号に第${other.number}号の施設が混入`
+          ).not.toContain(r8_4FactText(facility.replace(/^新宿区立/, "")));
+        }
+      }
+    }
+  });
+});
+
+describe("第86〜99号の固有事実は各議案の全文PDFに紐づく（AC9）", () => {
+  const rows = readLedger(R8_4_CLAIM_LEDGER_PATH);
+  it.each(
+    R8_4_MANAGER_PINS
+  )("第$number 号の施設・団体・期間の根拠は自分のPDF", (pin) => {
+    for (const difficulty of ["easy", "normal", "hard"]) {
+      const own = rows.filter(
+        (r) =>
+          r.item_key === `shinjuku-2026-r4-gian-${pin.number}` &&
+          r.difficulty === difficulty &&
+          r.source_url ===
+            `https://www.city.shinjuku.lg.jp/content/${pin.pdf}.pdf` &&
+          r.verdict === "supported"
+      );
+      for (const fact of [
+        ...pin.facilities,
+        pin.operator,
+        "令和9年4月1日",
+        `令和${pin.endYear}年3月31日`,
+      ]) {
+        expect(
+          own.some((r) =>
+            r8_4FactText(r.evidence_excerpt).includes(r8_4FactText(fact))
+          ),
+          `${pin.number}:${difficulty} ${fact}`
+        ).toBe(true);
+      }
+    }
   });
 });

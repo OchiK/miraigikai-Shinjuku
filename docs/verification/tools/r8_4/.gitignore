@@ -1,0 +1,4 @@
+pdf/
+contents.json
+__pycache__/
+rebuilt.csv
