@@ -29,6 +29,10 @@ import {
   buildR8_3ItemKey,
   r8ThirdSessionItems,
 } from "../../../packages/seed/main/shinjuku-r8-3-inventory";
+import {
+  buildR8_4ItemKey,
+  r8FourthSessionItems,
+} from "../../../packages/seed/main/shinjuku-r8-4-inventory";
 import type { ImportDataset } from "../../../packages/seed/production/importer";
 import { importInventory } from "../../../packages/seed/production/importer";
 import { adminClient, cleanupTestUser, createTestUser } from "../utils";
@@ -145,19 +149,27 @@ function buildDataset(idPrefix: string): ImportDataset {
     billContentTranslations: [],
     createBillContents: (bills) =>
       createBillContents(toInventoryRefs(bills), r8_2Contents),
-    // タグ表は R8-3 の議案も引くが、複製インベントリは R8-2 だけなので、
-    // R8-3 の slug には仮の参照を渡して解決だけ通し、結果からは除く。
-    // R8-3 を複製インベントリに加えたら、この回避策は不要になる
+    // タグ表は R8-3・R8-4 も引くが、複製インベントリは R8-2 だけなので、
+    // 対象外の slug は仮の参照で解決し、結果から除く。
     createBillsTags: (bills, tagRefs) => {
       const inventoryRefs = toInventoryRefs(bills);
       const knownIds = new Set(inventoryRefs.map((bill) => bill.id));
-      const placeholders = r8ThirdSessionItems.map(
-        (item, index): SeededBillRef => ({
-          id: `placeholder-r8-3-${index}`,
-          name: item.officialTitle,
-          slug: buildR8_3ItemKey(item),
-        })
-      );
+      const placeholders = [
+        ...r8ThirdSessionItems.map(
+          (item, index): SeededBillRef => ({
+            id: `placeholder-r8-3-${index}`,
+            name: item.officialTitle,
+            slug: buildR8_3ItemKey(item),
+          })
+        ),
+        ...r8FourthSessionItems.map(
+          (item, index): SeededBillRef => ({
+            id: `placeholder-r8-4-${index}`,
+            name: item.officialTitle,
+            slug: buildR8_4ItemKey(item),
+          })
+        ),
+      ];
       return createBillsTags(
         [...inventoryRefs, ...placeholders],
         tagRefs.map((tag) => ({ ...tag, label: stripped(tag.label) }))
