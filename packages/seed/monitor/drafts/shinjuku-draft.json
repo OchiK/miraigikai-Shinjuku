@@ -1,0 +1,376 @@
+{
+  "notice": "自動検知ジョブ（pnpm monitor:shinjuku）が生成した下書き。どのインポーターも読まない。一次資料と突合してからインベントリへ転記すること。reviewCompleted / hasPublishableContent は常に false。",
+  "items": [
+    {
+      "sessionId": "r8-4",
+      "officialLabel": "第100号議案",
+      "officialTitle": "令和8年度新宿区一般会計補正予算（第7号）",
+      "fullTextPdfUrl": "https://www.city.shinjuku.lg.jp/content/000472821.pdf",
+      "decision": "原案可決",
+      "sourcePageUrl": "https://www.city.shinjuku.lg.jp/kusei/kuseijoho01_001109.html",
+      "decisionSourceUrl": "https://www.city.shinjuku.lg.jp/kusei/soumu01_002090_00019.html",
+      "reviewCompleted": false,
+      "hasPublishableContent": false
+    },
+    {
+      "sessionId": "r8-4",
+      "officialLabel": "第101号議案",
+      "officialTitle": "令和8年度新宿区国民健康保険特別会計補正予算（第3号）",
+      "fullTextPdfUrl": "https://www.city.shinjuku.lg.jp/content/000472822.pdf",
+      "decision": "原案可決",
+      "sourcePageUrl": "https://www.city.shinjuku.lg.jp/kusei/kuseijoho01_001109.html",
+      "decisionSourceUrl": "https://www.city.shinjuku.lg.jp/kusei/soumu01_002090_00019.html",
+      "reviewCompleted": false,
+      "hasPublishableContent": false
+    },
+    {
+      "sessionId": "r8-4",
+      "officialLabel": "第102号議案",
+      "officialTitle": "令和8年度新宿区介護保険特別会計補正予算（第3号）",
+      "fullTextPdfUrl": "https://www.city.shinjuku.lg.jp/content/000472823.pdf",
+      "decision": "原案可決",
+      "sourcePageUrl": "https://www.city.shinjuku.lg.jp/kusei/kuseijoho01_001109.html",
+      "decisionSourceUrl": "https://www.city.shinjuku.lg.jp/kusei/soumu01_002090_00019.html",
+      "reviewCompleted": false,
+      "hasPublishableContent": false
+    },
+    {
+      "sessionId": "r8-4",
+      "officialLabel": "第103号議案",
+      "officialTitle": "令和8年度新宿区後期高齢者医療特別会計補正予算（第2号）",
+      "fullTextPdfUrl": "https://www.city.shinjuku.lg.jp/content/000472824.pdf",
+      "decision": "原案可決",
+      "sourcePageUrl": "https://www.city.shinjuku.lg.jp/kusei/kuseijoho01_001109.html",
+      "decisionSourceUrl": "https://www.city.shinjuku.lg.jp/kusei/soumu01_002090_00019.html",
+      "reviewCompleted": false,
+      "hasPublishableContent": false
+    },
+    {
+      "sessionId": "r8-4",
+      "officialLabel": "第104号議案",
+      "officialTitle": "新宿区議会議員の議員報酬及び費用弁償等に関する条例の一部を改正する条例",
+      "fullTextPdfUrl": "https://www.city.shinjuku.lg.jp/content/000472825.pdf",
+      "decision": "原案可決",
+      "sourcePageUrl": "https://www.city.shinjuku.lg.jp/kusei/kuseijoho01_001109.html",
+      "decisionSourceUrl": "https://www.city.shinjuku.lg.jp/kusei/soumu01_002090_00019.html",
+      "reviewCompleted": false,
+      "hasPublishableContent": false
+    },
+    {
+      "sessionId": "r8-4",
+      "officialLabel": "第105号議案",
+      "officialTitle": "新宿区長及び副区長の給料等及び旅費条例の一部を改正する条例",
+      "fullTextPdfUrl": "https://www.city.shinjuku.lg.jp/content/000472828.pdf",
+      "decision": "原案可決",
+      "sourcePageUrl": "https://www.city.shinjuku.lg.jp/kusei/kuseijoho01_001109.html",
+      "decisionSourceUrl": "https://www.city.shinjuku.lg.jp/kusei/soumu01_002090_00019.html",
+      "reviewCompleted": false,
+      "hasPublishableContent": false
+    },
+    {
+      "sessionId": "r8-4",
+      "officialLabel": "第106号議案",
+      "officialTitle": "新宿区監査委員の給料等に関する条例の一部を改正する条例",
+      "fullTextPdfUrl": "https://www.city.shinjuku.lg.jp/content/000472829.pdf",
+      "decision": "原案可決",
+      "sourcePageUrl": "https://www.city.shinjuku.lg.jp/kusei/kuseijoho01_001109.html",
+      "decisionSourceUrl": "https://www.city.shinjuku.lg.jp/kusei/soumu01_002090_00019.html",
+      "reviewCompleted": false,
+      "hasPublishableContent": false
+    },
+    {
+      "sessionId": "r8-4",
+      "officialLabel": "第107号議案",
+      "officialTitle": "新宿区選挙管理委員会の委員等の報酬及び費用弁償に関する条例の一部を改正する条例",
+      "fullTextPdfUrl": "https://www.city.shinjuku.lg.jp/content/000472830.pdf",
+      "decision": "原案可決",
+      "sourcePageUrl": "https://www.city.shinjuku.lg.jp/kusei/kuseijoho01_001109.html",
+      "decisionSourceUrl": "https://www.city.shinjuku.lg.jp/kusei/soumu01_002090_00019.html",
+      "reviewCompleted": false,
+      "hasPublishableContent": false
+    },
+    {
+      "sessionId": "r8-4",
+      "officialLabel": "第108号議案",
+      "officialTitle": "新宿区教育委員会教育長の給料等及び勤務等に関する条例の一部を改正する条例",
+      "fullTextPdfUrl": "https://www.city.shinjuku.lg.jp/content/000472831.pdf",
+      "decision": "原案可決",
+      "sourcePageUrl": "https://www.city.shinjuku.lg.jp/kusei/kuseijoho01_001109.html",
+      "decisionSourceUrl": "https://www.city.shinjuku.lg.jp/kusei/soumu01_002090_00019.html",
+      "reviewCompleted": false,
+      "hasPublishableContent": false
+    },
+    {
+      "sessionId": "r8-4",
+      "officialLabel": "第109号議案",
+      "officialTitle": "新宿区教育委員会の委員の報酬及び費用弁償に関する条例の一部を改正する条例",
+      "fullTextPdfUrl": "https://www.city.shinjuku.lg.jp/content/000472832.pdf",
+      "decision": "原案可決",
+      "sourcePageUrl": "https://www.city.shinjuku.lg.jp/kusei/kuseijoho01_001109.html",
+      "decisionSourceUrl": "https://www.city.shinjuku.lg.jp/kusei/soumu01_002090_00019.html",
+      "reviewCompleted": false,
+      "hasPublishableContent": false
+    },
+    {
+      "sessionId": "r8-4",
+      "officialLabel": "第110号議案",
+      "officialTitle": "新宿区職員の給与に関する条例の一部を改正する条例",
+      "fullTextPdfUrl": "https://www.city.shinjuku.lg.jp/content/000472833.pdf",
+      "decision": "原案可決",
+      "sourcePageUrl": "https://www.city.shinjuku.lg.jp/kusei/kuseijoho01_001109.html",
+      "decisionSourceUrl": "https://www.city.shinjuku.lg.jp/kusei/soumu01_002090_00019.html",
+      "reviewCompleted": false,
+      "hasPublishableContent": false
+    },
+    {
+      "sessionId": "r8-4",
+      "officialLabel": "第111号議案",
+      "officialTitle": "新宿区一般職の任期付職員の採用及び給与の特例に関する条例の一部を改正する条例",
+      "fullTextPdfUrl": "https://www.city.shinjuku.lg.jp/content/000472834.pdf",
+      "decision": "原案可決",
+      "sourcePageUrl": "https://www.city.shinjuku.lg.jp/kusei/kuseijoho01_001109.html",
+      "decisionSourceUrl": "https://www.city.shinjuku.lg.jp/kusei/soumu01_002090_00019.html",
+      "reviewCompleted": false,
+      "hasPublishableContent": false
+    },
+    {
+      "sessionId": "r8-4",
+      "officialLabel": "第112号議案",
+      "officialTitle": "新宿区会計年度任用職員の給与及び費用弁償に関する条例の一部を改正する条例",
+      "fullTextPdfUrl": "https://www.city.shinjuku.lg.jp/content/000472835.pdf",
+      "decision": "原案可決",
+      "sourcePageUrl": "https://www.city.shinjuku.lg.jp/kusei/kuseijoho01_001109.html",
+      "decisionSourceUrl": "https://www.city.shinjuku.lg.jp/kusei/soumu01_002090_00019.html",
+      "reviewCompleted": false,
+      "hasPublishableContent": false
+    },
+    {
+      "sessionId": "r8-4",
+      "officialLabel": "第113号議案",
+      "officialTitle": "新宿区職員の勤務時間、休日、休暇等に関する条例の一部を改正する条例",
+      "fullTextPdfUrl": "https://www.city.shinjuku.lg.jp/content/000472836.pdf",
+      "decision": "原案可決",
+      "sourcePageUrl": "https://www.city.shinjuku.lg.jp/kusei/kuseijoho01_001109.html",
+      "decisionSourceUrl": "https://www.city.shinjuku.lg.jp/kusei/soumu01_002090_00019.html",
+      "reviewCompleted": false,
+      "hasPublishableContent": false
+    },
+    {
+      "sessionId": "r8-4",
+      "officialLabel": "第114号議案",
+      "officialTitle": "新宿区幼稚園教育職員の給与に関する条例の一部を改正する条例",
+      "fullTextPdfUrl": "https://www.city.shinjuku.lg.jp/content/000472837.pdf",
+      "decision": "原案可決",
+      "sourcePageUrl": "https://www.city.shinjuku.lg.jp/kusei/kuseijoho01_001109.html",
+      "decisionSourceUrl": "https://www.city.shinjuku.lg.jp/kusei/soumu01_002090_00019.html",
+      "reviewCompleted": false,
+      "hasPublishableContent": false
+    },
+    {
+      "sessionId": "r8-4",
+      "officialLabel": "第115号議案",
+      "officialTitle": "新宿区幼稚園教育職員の給与等に関する特別措置に関する条例の一部を改正する条例",
+      "fullTextPdfUrl": "https://www.city.shinjuku.lg.jp/content/000472838.pdf",
+      "decision": "原案可決",
+      "sourcePageUrl": "https://www.city.shinjuku.lg.jp/kusei/kuseijoho01_001109.html",
+      "decisionSourceUrl": "https://www.city.shinjuku.lg.jp/kusei/soumu01_002090_00019.html",
+      "reviewCompleted": false,
+      "hasPublishableContent": false
+    },
+    {
+      "sessionId": "r8-4",
+      "officialLabel": "第116号議案",
+      "officialTitle": "新宿区幼稚園教育職員の勤務時間、休日、休暇等に関する条例の一部を改正する条例",
+      "fullTextPdfUrl": "https://www.city.shinjuku.lg.jp/content/000472839.pdf",
+      "decision": "原案可決",
+      "sourcePageUrl": "https://www.city.shinjuku.lg.jp/kusei/kuseijoho01_001109.html",
+      "decisionSourceUrl": "https://www.city.shinjuku.lg.jp/kusei/soumu01_002090_00019.html",
+      "reviewCompleted": false,
+      "hasPublishableContent": false
+    },
+    {
+      "sessionId": "r8-4",
+      "officialLabel": "同意第2号",
+      "officialTitle": "新宿区名誉区民選定の同意について",
+      "fullTextPdfUrl": null,
+      "decision": "同意",
+      "sourcePageUrl": null,
+      "decisionSourceUrl": "https://www.city.shinjuku.lg.jp/kusei/soumu01_002090_00019.html",
+      "reviewCompleted": false,
+      "hasPublishableContent": false
+    },
+    {
+      "sessionId": "r8-4",
+      "officialLabel": "諮問第4号",
+      "officialTitle": "人権擁護委員候補者の推薦に関する意見の聴取について",
+      "fullTextPdfUrl": null,
+      "decision": "決定",
+      "sourcePageUrl": null,
+      "decisionSourceUrl": "https://www.city.shinjuku.lg.jp/kusei/soumu01_002090_00019.html",
+      "reviewCompleted": false,
+      "hasPublishableContent": false
+    }
+  ],
+  "proposedChanges": [
+    {
+      "sessionId": "r8-4",
+      "officialLabel": "第81号議案",
+      "field": "decision",
+      "current": null,
+      "official": "原案可決",
+      "reviewCompleted": true
+    },
+    {
+      "sessionId": "r8-4",
+      "officialLabel": "第82号議案",
+      "field": "decision",
+      "current": null,
+      "official": "原案可決",
+      "reviewCompleted": true
+    },
+    {
+      "sessionId": "r8-4",
+      "officialLabel": "第83号議案",
+      "field": "decision",
+      "current": null,
+      "official": "原案可決",
+      "reviewCompleted": true
+    },
+    {
+      "sessionId": "r8-4",
+      "officialLabel": "第84号議案",
+      "field": "decision",
+      "current": null,
+      "official": "原案可決",
+      "reviewCompleted": true
+    },
+    {
+      "sessionId": "r8-4",
+      "officialLabel": "第85号議案",
+      "field": "decision",
+      "current": null,
+      "official": "原案可決",
+      "reviewCompleted": true
+    },
+    {
+      "sessionId": "r8-4",
+      "officialLabel": "第86号議案",
+      "field": "decision",
+      "current": null,
+      "official": "原案可決",
+      "reviewCompleted": true
+    },
+    {
+      "sessionId": "r8-4",
+      "officialLabel": "第87号議案",
+      "field": "decision",
+      "current": null,
+      "official": "原案可決",
+      "reviewCompleted": true
+    },
+    {
+      "sessionId": "r8-4",
+      "officialLabel": "第88号議案",
+      "field": "decision",
+      "current": null,
+      "official": "原案可決",
+      "reviewCompleted": true
+    },
+    {
+      "sessionId": "r8-4",
+      "officialLabel": "第89号議案",
+      "field": "decision",
+      "current": null,
+      "official": "原案可決",
+      "reviewCompleted": true
+    },
+    {
+      "sessionId": "r8-4",
+      "officialLabel": "第90号議案",
+      "field": "decision",
+      "current": null,
+      "official": "原案可決",
+      "reviewCompleted": true
+    },
+    {
+      "sessionId": "r8-4",
+      "officialLabel": "第91号議案",
+      "field": "decision",
+      "current": null,
+      "official": "原案可決",
+      "reviewCompleted": true
+    },
+    {
+      "sessionId": "r8-4",
+      "officialLabel": "第92号議案",
+      "field": "decision",
+      "current": null,
+      "official": "原案可決",
+      "reviewCompleted": true
+    },
+    {
+      "sessionId": "r8-4",
+      "officialLabel": "第93号議案",
+      "field": "decision",
+      "current": null,
+      "official": "原案可決",
+      "reviewCompleted": true
+    },
+    {
+      "sessionId": "r8-4",
+      "officialLabel": "第94号議案",
+      "field": "decision",
+      "current": null,
+      "official": "原案可決",
+      "reviewCompleted": true
+    },
+    {
+      "sessionId": "r8-4",
+      "officialLabel": "第95号議案",
+      "field": "decision",
+      "current": null,
+      "official": "原案可決",
+      "reviewCompleted": true
+    },
+    {
+      "sessionId": "r8-4",
+      "officialLabel": "第96号議案",
+      "field": "decision",
+      "current": null,
+      "official": "原案可決",
+      "reviewCompleted": true
+    },
+    {
+      "sessionId": "r8-4",
+      "officialLabel": "第97号議案",
+      "field": "decision",
+      "current": null,
+      "official": "原案可決",
+      "reviewCompleted": true
+    },
+    {
+      "sessionId": "r8-4",
+      "officialLabel": "第98号議案",
+      "field": "decision",
+      "current": null,
+      "official": "原案可決",
+      "reviewCompleted": true
+    },
+    {
+      "sessionId": "r8-4",
+      "officialLabel": "第99号議案",
+      "field": "decision",
+      "current": null,
+      "official": "原案可決",
+      "reviewCompleted": true
+    },
+    {
+      "sessionId": "r8-4",
+      "officialLabel": "（会期全体）",
+      "field": "decisionsUrl",
+      "current": null,
+      "official": "https://www.city.shinjuku.lg.jp/kusei/soumu01_002090_00019.html",
+      "reviewCompleted": false
+    }
+  ]
+}
