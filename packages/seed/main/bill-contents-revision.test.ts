@@ -207,7 +207,7 @@ describe("解説の内容ハッシュ", () => {
     expect(actual).toEqual(reviewedContentSha256);
   });
 
-  it("第4回19件を含む全360変種（第1回のパイロット5件・議員提出議案5件・予算関連議案11件・条例案27件、第2回の区長提出23件・議員提出4件、第3回の区長提出22件・議員提出4件の各3段）すべてがハッシュ固定されている", () => {
+  it("第4回36件を含む全411変種（第1回のパイロット5件・議員提出議案5件・予算関連議案11件・条例案27件、第2回の区長提出23件・議員提出4件、第3回の区長提出22件・議員提出4件の各3段）すべてがハッシュ固定されている", () => {
     // 台帳に載っている変種だけを突き合わせると、
     // 「台帳に行を書かずに解説だけ足す」と全テストが通ってしまう。
     // 対象外の集合を明示的に固定し、新しい解説が黙って素通りしないようにする。
@@ -219,7 +219,7 @@ describe("解説の内容ハッシュ", () => {
       .sort();
 
     expect(unpinned).toEqual([]);
-    expect(Object.keys(pinned)).toHaveLength(360);
+    expect(Object.keys(pinned)).toHaveLength(411);
   });
 
   it("台帳に載っている変種はすべて実在する", () => {
@@ -3527,6 +3527,88 @@ const R8_4_REQUIRED_FACTS: Record<number, string[]> = {
     "子ども家庭費・子ども家庭費・子ども家庭施設費・工事請負費",
     "令和9年度債務負担行為",
   ],
+  // 100〜116は各議案の全文・概要欄から固定。年度別の支給月数と日付を混同しない。
+  100: [
+    "令和8年度",
+    "956,741千円",
+    "193,697,244千円",
+    "5,638千円",
+    "1,998千円",
+    "173,909千円",
+    "775,196千円",
+  ],
+  101: ["令和8年度", "30,049千円", "38,380,121千円"],
+  102: ["令和8年度", "31,684千円", "29,005,144千円"],
+  103: ["令和8年度", "1,945千円", "9,964,457千円"],
+  104: [
+    "1.775月",
+    "1.725月",
+    "令和8年12月1日",
+    "令和9年1月1日",
+    "令和9年4月1日",
+    "公布の日",
+  ],
+  105: [
+    "1.775月",
+    "1.725月",
+    "令和8年12月1日",
+    "令和9年1月1日",
+    "令和9年4月1日",
+    "公布の日",
+  ],
+  106: [
+    "799,000円",
+    "776,000円",
+    "365,000円",
+    "342,000円",
+    "210,000円",
+    "令和9年1月1日",
+  ],
+  107: ["38,000円", "33,000円", "令和9年1月1日"],
+  108: [
+    "955,000円",
+    "1.775月",
+    "1.725月",
+    "令和8年12月1日",
+    "令和9年1月1日",
+    "令和9年4月1日",
+    "公布の日",
+  ],
+  109: ["291,000円", "275,000円", "令和9年1月1日"],
+  110: [
+    "4.9月",
+    "5.0月",
+    "2.6月",
+    "2.65月",
+    "令和8年4月1日",
+    "令和8年12月1日",
+    "令和9年4月1日",
+    "公布の日",
+    "主務教諭",
+  ],
+  111: [
+    "3.90月",
+    "3.95月",
+    "令和8年4月1日",
+    "令和8年12月1日",
+    "令和9年4月1日",
+    "公布の日",
+  ],
+  112: ["4.9月", "5.0月", "令和8年12月1日", "令和9年4月1日", "公布の日"],
+  113: ["主務教諭", "令和9年4月1日"],
+  114: [
+    "4.9月",
+    "5.0月",
+    "2.6月",
+    "2.65月",
+    "令和8年4月1日",
+    "令和8年12月1日",
+    "令和9年4月1日",
+    "公布の日",
+    "主務教諭",
+  ],
+  115: ["主務教諭", "令和9年4月1日"],
+  116: ["主務教諭", "業務量管理・健康確保措置", "令和9年4月1日"],
 };
 const R8_4_DECISIONS_SHA256 =
   "b20a04d46e8a6e3d636bce60fae74183a84f04e23e13bc005223022daa499dc6";
@@ -3582,7 +3664,60 @@ const R8_4_SOURCE_PINS: Record<string, string> = {
     "357189c1d9cf21ae01ccf742626ecda1255bed33f63ed4616e059f123a69efac",
   [R8_4_COUNCIL_SESSION_URL]:
     "e78ee9f42c9efd76386c1ccd26e25b50a607f4a9874eaf074fcae80ec924928f",
+  "https://www.city.shinjuku.lg.jp/content/000472821.pdf":
+    "1b889de69e834062f3b9a45bad24dd84033f1479517f03c6c565c29f08d8d45d",
+  "https://www.city.shinjuku.lg.jp/content/000472822.pdf":
+    "65300ac8e74eb27fe83257fa7da078255edecd7376883bb7d515b7ed374d4717",
+  "https://www.city.shinjuku.lg.jp/content/000472823.pdf":
+    "76a705db6fef43a1b1531b39b1a94071daa5cc0001a9faf391506df71fdcc39c",
+  "https://www.city.shinjuku.lg.jp/content/000472824.pdf":
+    "32e51a55e2982ea907a87a1c45d3f54e4c786f73240de735533c45b50df77e68",
+  "https://www.city.shinjuku.lg.jp/content/000472825.pdf":
+    "9b9cea91b38da004c4736efd6b5bbf9c37f4e6a9ce271066e927580bf4734ca3",
+  "https://www.city.shinjuku.lg.jp/content/000472828.pdf":
+    "92eb370f4261fb601d59c2710d08c89bb098aaecaf31e87dd6be2a6e8f23e4b2",
+  "https://www.city.shinjuku.lg.jp/content/000472829.pdf":
+    "a499bc0e73bd0d66d371747bb35b2a2bf2377d8b064f1348181ee7c2f2b50e00",
+  "https://www.city.shinjuku.lg.jp/content/000472830.pdf":
+    "bc9c7b086a37d6d86eca05066ce524ddda4a89057db71c825568f46ca1fc314d",
+  "https://www.city.shinjuku.lg.jp/content/000472831.pdf":
+    "f58de095030a953b4578ebe4f5571e1ea017a1b544ef1f5db8ea02989fdc95e8",
+  "https://www.city.shinjuku.lg.jp/content/000472832.pdf":
+    "e2ac0eea3ce4c2a56c2992e9c3a315dc3287d9e7d3e2f03fbd19c595c0fbe252",
+  "https://www.city.shinjuku.lg.jp/content/000472833.pdf":
+    "41e4602de24b247baadd003986d796c1955e51c892c65eb240a465716a37bcfc",
+  "https://www.city.shinjuku.lg.jp/content/000472834.pdf":
+    "5132fca70b93b573bd7e941966e126bfd205d025fa204b4add2afdf50e22083f",
+  "https://www.city.shinjuku.lg.jp/content/000472835.pdf":
+    "460e268d5f0d1d41c52c3180345c7acdd3fadca29eaca67c1364008d614078c0",
+  "https://www.city.shinjuku.lg.jp/content/000472836.pdf":
+    "f22ba68cb64408eb5ace832a5d184037de0c67d8d774c45c8e48f8e23f415772",
+  "https://www.city.shinjuku.lg.jp/content/000472837.pdf":
+    "87f61768a938a4ac7d520bc8a24feff1db82a4b205d8907b38c2b23041534738",
+  "https://www.city.shinjuku.lg.jp/content/000472838.pdf":
+    "85f158cc4dcd6a245743926bcb790a379116729049d5c62d9ea1f0e074be9004",
+  "https://www.city.shinjuku.lg.jp/content/000472839.pdf":
+    "82d08651bb434361438437f2054a1ef4987eb9dec0a8541b4d29524e06571cf4",
+  "https://www.city.shinjuku.lg.jp/content/000472591.pdf":
+    "66de86e9f5a163aa8a0eae638f8f31743a681c2c7c32688645cf27241121a176",
+  "https://www.city.shinjuku.lg.jp/content/000472592.pdf":
+    "ac833da59b66c4bc3b6ff2a4e1f14efd152b3e08536b27bab45103f7cc3673bf",
 };
+
+const R8_4_NEW_PAGE_PINS: Record<string, string> = {
+  [R8_4_SUBMISSIONS_URL]:
+    "d88a4307b4451704c44e8d2a25142910d0a5c052d219cc737e43688c0b0dcc4e",
+  [R8_4_COUNCIL_SESSION_URL]:
+    "d9a1c2f4f8e65d8b10ba14f5df232fc0a7b24123cdf4da1a5c9c71582fe9ce0d",
+};
+function r8_4ExpectedSourcePin(itemKey: string, url: string): string {
+  const number = Number(itemKey.split("-").at(-1));
+  return number >= 100 && number <= 116 && url in R8_4_NEW_PAGE_PINS
+    ? R8_4_NEW_PAGE_PINS[url]
+    : R8_4_SOURCE_PINS[url];
+}
+
+const R8_4_BUDGET_NUMBERS = new Set([81, 82, 100, 101, 102, 103]);
 
 const r8_4Published = r8FourthSessionItems.filter(
   (item) => item.hasPublishableContent
@@ -3626,11 +3761,11 @@ function r8_4Status(c: (typeof billContentsR8_4)[number]): string {
       ? "この議案は どうなりましたか"
       : level === "normal"
         ? "この議案のゆくえ"
-        : number < 83
+        : R8_4_BUDGET_NUMBERS.has(number)
           ? "4. 審議結果と会派態度"
           : "1. 議案の基本情報"
   );
-  if (level !== "hard" || number < 83) return section;
+  if (level !== "hard" || R8_4_BUDGET_NUMBERS.has(number)) return section;
   const blocks = section.split("\n- 審議状況:\n");
   expect(blocks).toHaveLength(2);
   return blocks[1];
@@ -3665,8 +3800,8 @@ const R8_4_STATUS_LINES = {
 
 describe("令和8年第4回定例会の公開対象の解説", () => {
   it("公開インベントリと3難易度の組が完全一致する", () => {
-    expect(r8_4Published).toHaveLength(19);
-    expect(billContentsR8_4).toHaveLength(57);
+    expect(r8_4Published).toHaveLength(36);
+    expect(billContentsR8_4).toHaveLength(108);
     expect(
       billContentsR8_4.map((c) => `${c.bill_slug}:${c.difficulty_level}`).sort()
     ).toEqual(
@@ -3680,15 +3815,17 @@ describe("令和8年第4回定例会の公開対象の解説", () => {
     );
   });
   it("審議状況と議決結果の出典を除く全57変種は公開時の版と一致する", () => {
-    const protectedFields = billContentsR8_4.map((c) => [
-      c.bill_slug,
-      c.difficulty_level,
-      c.title,
-      c.summary,
-      c.content
-        .replace(r8_4Status(c), "")
-        .replace(`\n\n${R8_4_DECISIONS_REFERENCE}`, ""),
-    ]);
+    const protectedFields = billContentsR8_4
+      .filter((c) => Number(c.bill_slug.split("-").at(-1)) <= 99)
+      .map((c) => [
+        c.bill_slug,
+        c.difficulty_level,
+        c.title,
+        c.summary,
+        c.content
+          .replace(r8_4Status(c), "")
+          .replace(`\n\n${R8_4_DECISIONS_REFERENCE}`, ""),
+      ]);
     // d522a08 の57変種から審議状況の本文だけを除いた値。
     expect(
       createHash("sha256").update(JSON.stringify(protectedFields)).digest("hex")
@@ -3700,7 +3837,9 @@ describe("令和8年第4回定例会の公開対象の解説", () => {
     const level = c.difficulty_level;
     const n = Number(c.bill_slug.split("-").at(-1));
     expect(h2Headings(c.content)).toEqual(
-      n < 83 ? R8_4_BUDGET_HEADINGS[level] : STANDARD_ORDINANCE_HEADINGS[level]
+      R8_4_BUDGET_NUMBERS.has(n)
+        ? R8_4_BUDGET_HEADINGS[level]
+        : STANDARD_ORDINANCE_HEADINGS[level]
     );
     const unknown = r8_4Section(
       c.content,
@@ -3747,6 +3886,41 @@ describe("令和8年第4回定例会の公開対象の解説", () => {
     for (const fact of facts)
       expect(r8_4FactText(c.content), fact).toContain(r8_4FactText(fact));
   });
+  it.each(
+    billContentsR8_4.filter(
+      (c) =>
+        c.difficulty_level === "hard" &&
+        Number(c.bill_slug.split("-").at(-1)) >= 100
+    )
+  )("$bill_slug の一次資料一覧は自分の全文・概要と12月12日保存の3ページ", (c) => {
+    const item = r8_4Published.find(
+      (entry) => buildR8_4ItemKey(entry) === c.bill_slug
+    );
+    expect(item).toBeDefined();
+    if (!item) throw new Error(c.bill_slug);
+    const sources = r8_4Section(c.content, "6. 一次資料一覧");
+    const urls = [
+      item.fullTextPdfUrl,
+      item.overviewPdfUrl,
+      R8_4_SUBMISSIONS_URL,
+      R8_4_COUNCIL_SESSION_URL,
+      R8_4_DECISIONS_URL,
+    ];
+    expect(sources.match(/https?:\/\/[^\s|)]+/g)?.sort()).toEqual(
+      [...urls].sort()
+    );
+    for (const url of urls) {
+      if (!url) throw new Error("一次資料URLがない");
+      expect(sources).toContain(r8_4ExpectedSourcePin(c.bill_slug, url));
+    }
+  });
+  it("第113号は添付された公布文を根拠にしない", () => {
+    const variants = billContentsR8_4.filter(
+      (c) => c.bill_slug === "shinjuku-2026-r4-gian-113"
+    );
+    expect(variants).toHaveLength(3);
+    for (const c of variants) expect(c.content).not.toContain("公布");
+  });
   it("第81号の4件の期間と限度額が対応する", () => {
     const expected = [
       [
@@ -3776,11 +3950,21 @@ describe("令和8年第4回定例会の公開対象の解説", () => {
   });
 });
 
-describe("令和8年第4回定例会19件の主張台帳の構造", () => {
+describe("令和8年第4回定例会36件の主張台帳の構造", () => {
   const rows = readLedger(R8_4_CLAIM_LEDGER_PATH);
   const noSource =
     "（本件は解説本文が「一次資料に記載がない」と明示している箇所であり、事実主張ではない）";
-  it("全19件をBOM・CRLFの11列で記録する", () => {
+  it.each([
+    R8_4_SUBMISSIONS_URL,
+    R8_4_COUNCIL_SESSION_URL,
+  ])("%s の保存版は議案番号の範囲が違えば受け付けない", (url) => {
+    const oldPin = r8_4ExpectedSourcePin("shinjuku-2026-r4-gian-99", url);
+    const newPin = r8_4ExpectedSourcePin("shinjuku-2026-r4-gian-100", url);
+    expect(oldPin).toBe(R8_4_SOURCE_PINS[url]);
+    expect(newPin).toBe(R8_4_NEW_PAGE_PINS[url]);
+    expect(newPin).not.toBe(oldPin);
+  });
+  it("全36件をBOM・CRLFの11列で記録する", () => {
     const bytes = readFileSync(R8_4_CLAIM_LEDGER_PATH);
     expect([...bytes.subarray(0, 3)]).toEqual([239, 187, 191]);
     expect(bytes.subarray(-2).toString("utf8")).toBe("\r\n");
@@ -3816,7 +4000,9 @@ describe("令和8年第4回定例会19件の主張台帳の構造", () => {
         expect(r[field]).toBeTruthy();
       expect(r.source_sha256).toMatch(/^[a-f0-9]{64}$/);
       expect(r.reviewed_content_sha256).toMatch(/^[a-f0-9]{64}$/);
-      expect(r.source_sha256).toBe(R8_4_SOURCE_PINS[r.source_url]);
+      expect(r.source_sha256).toBe(
+        r8_4ExpectedSourcePin(r.item_key, r.source_url)
+      );
       if (r.verdict === "needs_source") {
         expect(r.page_or_section).toBe("出典に記載がない事項");
         expect(r.evidence_excerpt).toBe(noSource);
@@ -4000,6 +4186,131 @@ describe("第86〜99号の固有事実は各議案の全文PDFに紐づく（AC9
           `${pin.number}:${difficulty} ${fact}`
         ).toBe(true);
       }
+    }
+  });
+});
+
+describe("R8-4 Wave 2 修正の出典と対象範囲", () => {
+  const reasons: Record<number, string> = {
+    "104":
+      "新宿区議会議員の議員報酬の額及び期末手当の支給割合を改定する必要があるため",
+    "105":
+      "区長及び副区長の給料の額及び期末手当の支給割合を改定する必要があるため",
+    "106": "新宿区監査委員の給料及び報酬の額を改定する必要があるため",
+    "107": "新宿区選挙管理委員会の委員等の報酬の額を改定する必要があるため",
+    "108":
+      "新宿区教育委員会教育長の給料の額及び期末手当の支給割合を改定する必要があるため",
+    "109": "新宿区教育委員会の委員の報酬の額を改定する必要があるため",
+    "110":
+      "特別区人事委員会の勧告を受け職員の給与を改定するとともに、区立幼稚園等に新たに導入される主務教諭をこの条例の対象から除く必要があるため",
+    "111":
+      "特別区人事委員会の勧告を受け、特定任期付職員の給与を改定する必要があるため",
+    "112":
+      "職員等の給与改定に伴い、会計年度任用職員の期末手当及び勤勉手当の支給割合を改定する必要があるため",
+    "113":
+      "区立幼稚園等に新たに導入される主務教諭をこの条例の対象から除く必要があるため",
+    "114":
+      "特別区人事委員会の勧告を受け幼稚園教育職員の給与を改定するとともに、区立幼稚園等に新たに導入される主務教諭をこの条例の対象に加える必要があるため",
+    "115":
+      "区立幼稚園等に新たに導入される主務教諭をこの条例の対象に加える必要があるため",
+    "116":
+      "区立幼稚園等に新たに導入される主務教諭をこの条例の対象に加えるほか、公立の義務教育諸学校等の教育職員の給与等に関する特別措置法等の一部を改正する法律（令和7年法律第68号）の施行による公立の義務教育諸学校等の教育職員の給与等に関する特別措置法（昭和46年法律第77号）の改正に合わせ規定を整備する必要があるため",
+  };
+  it.each(
+    Object.entries(reasons)
+  )("第%s号の提案理由を公式文のまま引用する", (number, reason) => {
+    for (const level of ["normal", "hard"]) {
+      const variant = billContentsR8_4.find(
+        (c) =>
+          c.bill_slug === `shinjuku-2026-r4-gian-${number}` &&
+          c.difficulty_level === level
+      )!;
+      const opening = variant.content.split(/^## /m)[1];
+      const quote = opening
+        .split("\n")
+        .filter((line) => line.startsWith("> "))
+        .map((line) => line.slice(2))
+        .join("")
+        .replace(/\s/g, "");
+      expect(quote).toBe(reason);
+    }
+  });
+  it("第106号の期末手当は概要の常勤欄の注記に限定し、不明な対象と時期を開示する", () => {
+    for (const level of ["normal", "hard"]) {
+      const variant = billContentsR8_4.find(
+        (c) =>
+          c.bill_slug === "shinjuku-2026-r4-gian-106" &&
+          c.difficulty_level === level
+      )!;
+      const text = variant.content;
+      expect(text).toMatch(/概要[^。]*常勤[^。]*0\.1月/);
+      const unknowns = text.split(
+        level === "normal"
+          ? "## 分からないこと"
+          : "## 5. 資料から読み取れない事項"
+      )[1];
+      expect(unknowns).toContain("非常勤");
+      expect(unknowns).toContain("議員選出");
+      expect(unknowns).toMatch(/時期|適用/);
+    }
+  });
+  it("第104〜116号のnormal見出しはWave 1と同じ言い切りの形にする", () => {
+    const variants = billContentsR8_4.filter(
+      (c) =>
+        c.difficulty_level === "normal" &&
+        Number(c.bill_slug.split("-").at(-1)) >= 104
+    );
+    expect(variants).toHaveLength(13);
+    for (const variant of variants) expect(variant.title).not.toMatch(/案$/);
+  });
+  it("第106号はeasyの手当の文自体を常勤に限定し、hardの注記は概要節に置く", () => {
+    const variants = billContentsR8_4.filter(
+      (c) => c.bill_slug === "shinjuku-2026-r4-gian-106"
+    );
+    const easy = variants.find((c) => c.difficulty_level === "easy")!.content;
+    expect(easy).toContain("常勤の 委員の 【期末手当】");
+    const unknowns = easy.split("## わからない こと")[1];
+    expect(unknowns).toContain("非常勤や 議員から 選ぶ 委員");
+    expect(unknowns).toContain("手当が 増える 時期");
+    const hard = variants.find((c) => c.difficulty_level === "hard")!.content;
+    const articles = hard
+      .split("## 2. 改め文・条文の内容")[1]
+      .split("## 3.")[0];
+    const overview = hard
+      .split("## 3. 概要資料が示す改正の位置づけ")[1]
+      .split("## 4.")[0];
+    expect(articles).not.toContain("期末手当");
+    expect(overview).toMatch(/概要[^。]*常勤[^。]*0\.1月/);
+  });
+  it("第113号hardは改め文と概要の説明をそれぞれの節に置く", () => {
+    const hard = billContentsR8_4.find(
+      (c) =>
+        c.bill_slug === "shinjuku-2026-r4-gian-113" &&
+        c.difficulty_level === "hard"
+    )!.content;
+    const articles = hard
+      .split("## 2. 改め文・条文の内容")[1]
+      .split("## 3.")[0];
+    const overview = hard
+      .split("## 3. 概要資料が示す改正の位置づけ")[1]
+      .split("## 4.")[0];
+    expect(articles.trim()).toBe(
+      "第1条第2項の「副園長」の次に「、主務教諭」を加える。"
+    );
+    expect(overview).toContain(
+      "概要は、主務教諭の導入に伴い、この条例の除外対象に主務教諭を加えるとしている。"
+    );
+  });
+  it.each([110, 114])("第%s号は計算による年度別総額を記さない", (number) => {
+    const variants = billContentsR8_4.filter(
+      (c) => c.bill_slug === `shinjuku-2026-r4-gian-${number}`
+    );
+    for (const variant of variants) {
+      expect(variant.content).not.toMatch(
+        /(?:令和8年度|2026年度)[^。]*(?:合計|年間支給月数)[^。]*5\.0月/
+      );
+      expect(variant.content).toContain("4.9月");
+      expect(variant.content).toContain("5.0月");
     }
   });
 });

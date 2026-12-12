@@ -327,6 +327,23 @@ const billTagsBySlug: Record<string, string[]> = {
   [buildR8_4ItemKey({ itemType: "gian", itemNumber: 97 })]: ["くらし・行財政"],
   [buildR8_4ItemKey({ itemType: "gian", itemNumber: 98 })]: ["子育て・教育"],
   [buildR8_4ItemKey({ itemType: "gian", itemNumber: 99 })]: ["文化・生涯学習"],
+  [buildR8_4ItemKey({ itemType: "gian", itemNumber: 100 })]: ["くらし・行財政"],
+  [buildR8_4ItemKey({ itemType: "gian", itemNumber: 101 })]: ["くらし・行財政"],
+  [buildR8_4ItemKey({ itemType: "gian", itemNumber: 102 })]: ["くらし・行財政"],
+  [buildR8_4ItemKey({ itemType: "gian", itemNumber: 103 })]: ["くらし・行財政"],
+  [buildR8_4ItemKey({ itemType: "gian", itemNumber: 104 })]: ["くらし・行財政"],
+  [buildR8_4ItemKey({ itemType: "gian", itemNumber: 105 })]: ["くらし・行財政"],
+  [buildR8_4ItemKey({ itemType: "gian", itemNumber: 106 })]: ["くらし・行財政"],
+  [buildR8_4ItemKey({ itemType: "gian", itemNumber: 107 })]: ["くらし・行財政"],
+  [buildR8_4ItemKey({ itemType: "gian", itemNumber: 108 })]: ["くらし・行財政"],
+  [buildR8_4ItemKey({ itemType: "gian", itemNumber: 109 })]: ["くらし・行財政"],
+  [buildR8_4ItemKey({ itemType: "gian", itemNumber: 110 })]: ["くらし・行財政"],
+  [buildR8_4ItemKey({ itemType: "gian", itemNumber: 111 })]: ["くらし・行財政"],
+  [buildR8_4ItemKey({ itemType: "gian", itemNumber: 112 })]: ["くらし・行財政"],
+  [buildR8_4ItemKey({ itemType: "gian", itemNumber: 113 })]: ["くらし・行財政"],
+  [buildR8_4ItemKey({ itemType: "gian", itemNumber: 114 })]: ["子育て・教育"],
+  [buildR8_4ItemKey({ itemType: "gian", itemNumber: 115 })]: ["子育て・教育"],
+  [buildR8_4ItemKey({ itemType: "gian", itemNumber: 116 })]: ["子育て・教育"],
 };
 
 export function createBillsTags(

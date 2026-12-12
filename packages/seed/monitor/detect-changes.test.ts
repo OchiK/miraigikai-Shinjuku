@@ -30,6 +30,7 @@ import {
 import {
   R8_4_DECISIONS_URL,
   R8_4_SESSION,
+  r8FourthSessionItems,
 } from "../main/shinjuku-r8-4-inventory";
 import { CONTENT_WATCH_PAGES, KNOWN_SESSIONS } from "./targets";
 import type {
@@ -449,7 +450,16 @@ describe("KNOWN_SESSIONS と公式ページの実物", () => {
       ...r84,
       decisionsUrl: null,
       items: r84.items
-        .filter((item) => item.reviewCompleted)
+        .filter(
+          (item) =>
+            r8FourthSessionItems.some(
+              (source) =>
+                source.officialLabel === item.officialLabel &&
+                source.itemType === "gian" &&
+                source.itemNumber >= 81 &&
+                source.itemNumber <= 99
+            )
+        )
         .map((item) => ({ ...item, decision: null })),
     };
     const snapshot: SessionSnapshot = {

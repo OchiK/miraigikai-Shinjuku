@@ -63,7 +63,7 @@ const r8_3MayorItems = r8ThirdSessionItems.filter(
 /**
  * 解説（bill_contents）をそろえた議案。
  * 第1回定例会の全48件（パイロット5件、議員提出議案第1〜5号、予算関連議案11件、条例案 Group A・B・C の27件）、第2回定例会の区長提出議案23件・議員提出議案4件の27件、
- * 第3回定例会の26件、第4回定例会の19件の全120件。並びは bills（data.ts）の登録順に合わせる。
+ * 第3回定例会の26件、第4回定例会の36件の全137件。並びは bills（data.ts）の登録順に合わせる。
  */
 const BILL_SLUGS_WITH_CONTENT = [
   ...r8_1ItemsWithContent.map(buildR8_1ItemKey),
@@ -133,14 +133,14 @@ describe("bills seed", () => {
     }
   );
 
-  it("R8-4の公開19件に1タグ・3解説を付け、準備中19件には付けない。翻訳は全件なし", () => {
+  it("R8-4の公開36件に1タグ・3解説を付け、準備中2件には付けない。翻訳は全件なし", () => {
     const tagRows = createBillsTags(insertedBills, insertedTags);
     const contents = createBillContents(insertedBills);
     const published = r8FourthSessionItems.filter(
       (item) => item.hasPublishableContent
     );
-    expect(published).toHaveLength(19);
-    expect(r8FourthSessionItems.length - published.length).toBe(19);
+    expect(published).toHaveLength(36);
+    expect(r8FourthSessionItems.length - published.length).toBe(2);
     for (const item of r8FourthSessionItems) {
       const id = billBySlug(buildR8_4ItemKey(item)).id;
       expect(tagRows.filter((row) => row.bill_id === id)).toHaveLength(
@@ -170,7 +170,7 @@ describe("bills seed", () => {
 });
 
 describe("公開状態と解説の整合", () => {
-  // 公開する120件すべてについて、3難易度の解説がそろうことを固定する。
+  // 公開する137件すべてについて、3難易度の解説がそろうことを固定する。
   it("published の議案は必ず解説を持つ", () => {
     const slugsWithContent = new Set(
       billContentsWithBillSlug.map((c) => c.bill_slug)
@@ -184,7 +184,7 @@ describe("公開状態と解説の整合", () => {
     expect(publishedWithoutContent).toEqual([]);
   });
 
-  it("全120件を published にし、R8-3の4件とR8-4の19件を coming_soon にする", () => {
+  it("全137件を published にし、R8-3の4件とR8-4の2件を coming_soon にする", () => {
     expect(
       bills
         .filter((b) => b.publish_status === "published")
@@ -202,7 +202,6 @@ describe("公開状態と解説の整合", () => {
       "shinjuku-2026-r3-shimon-1",
       "shinjuku-2026-r3-shimon-2",
       "shinjuku-2026-r3-shimon-3",
-      ...Array.from({ length: 17 }, (_, i) => `shinjuku-2026-r4-gian-${100 + i}`),
       "shinjuku-2026-r4-doui-2",
       "shinjuku-2026-r4-shimon-4",
     ]);
@@ -295,7 +294,7 @@ describe("createBillContents", () => {
     }
   });
 
-  it("令和8年第1回定例会の48件、第2回定例会の27件、第3回定例会の26件、第4回定例会の19件すべてが解説を持つ", () => {
+  it("令和8年第1回定例会の48件、第2回定例会の27件、第3回定例会の26件、第4回定例会の36件すべてが解説を持つ", () => {
     // 第2回は区長提出議案23件（ステップ3の5件 + ステップ4パイロットの3件 +
     // ステップ4残り15件）と議員提出議案4件。第3回は第63〜80号議案と認定第1〜4号、
     // 議員提出議案第11〜14号。
@@ -433,6 +432,23 @@ describe("createBillsTags", () => {
       "shinjuku-2026-r4-gian-97": "くらし・行財政",
       "shinjuku-2026-r4-gian-98": "子育て・教育",
       "shinjuku-2026-r4-gian-99": "文化・生涯学習",
+      "shinjuku-2026-r4-gian-100": "くらし・行財政",
+      "shinjuku-2026-r4-gian-101": "くらし・行財政",
+      "shinjuku-2026-r4-gian-102": "くらし・行財政",
+      "shinjuku-2026-r4-gian-103": "くらし・行財政",
+      "shinjuku-2026-r4-gian-104": "くらし・行財政",
+      "shinjuku-2026-r4-gian-105": "くらし・行財政",
+      "shinjuku-2026-r4-gian-106": "くらし・行財政",
+      "shinjuku-2026-r4-gian-107": "くらし・行財政",
+      "shinjuku-2026-r4-gian-108": "くらし・行財政",
+      "shinjuku-2026-r4-gian-109": "くらし・行財政",
+      "shinjuku-2026-r4-gian-110": "くらし・行財政",
+      "shinjuku-2026-r4-gian-111": "くらし・行財政",
+      "shinjuku-2026-r4-gian-112": "くらし・行財政",
+      "shinjuku-2026-r4-gian-113": "くらし・行財政",
+      "shinjuku-2026-r4-gian-114": "子育て・教育",
+      "shinjuku-2026-r4-gian-115": "子育て・教育",
+      "shinjuku-2026-r4-gian-116": "子育て・教育",
     });
   });
 
@@ -446,8 +462,8 @@ describe("createBillsTags", () => {
     const billsTags = createBillsTags([...insertedBills, unmapped], insertedTags);
 
     expect(billsTags.some((bt) => bt.bill_id === unmapped.id)).toBe(false);
-    // R8-2の区長提出議案23件 + R8-3の区長提出議案22件 + R8-4の公開19件。
-    expect(billsTags).toHaveLength(64);
+    // R8-2の区長提出議案23件 + R8-3の区長提出議案22件 + R8-4の公開36件。
+    expect(billsTags).toHaveLength(81);
   });
 });
 

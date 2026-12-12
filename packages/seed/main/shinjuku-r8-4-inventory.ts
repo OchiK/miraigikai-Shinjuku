@@ -12,6 +12,7 @@ type CouncilSessionInsert =
  * 令和8年第4回定例会の区長提出議案と議決結果ページに載る同意・諮問。
  * 第81〜99号の提出資料は2026-12-02の保存資料に基づく。
  * 追加案件と議決結果は2026-12-11更新の提出議案・議決結果ページから転記した。
+ * 第100〜116号の解説は2026-12-12の保存資料に基づく。
  * 台帳: docs/verification/20261202_1500_claim-ledger-r8-4.csv
  * 議決結果ページには議決日と会派ごとの賛否の記載がない。
  * 議員提出議案第15〜20号は「議案の概要と審議結果」PDFの公表後に扱う。
@@ -256,8 +257,8 @@ export const r8FourthSessionItems: R8_4SessionItem[] = [
     fullTextPdfUrl: "https://www.city.shinjuku.lg.jp/content/000472821.pdf",
     overviewPdfUrl: "https://www.city.shinjuku.lg.jp/content/000472591.pdf",
     decision: "原案可決",
-    hasPublishableContent: false,
-    reviewCompleted: false,
+    hasPublishableContent: true,
+    reviewCompleted: true,
   },
   {
     itemType: "gian",
@@ -267,8 +268,8 @@ export const r8FourthSessionItems: R8_4SessionItem[] = [
     fullTextPdfUrl: "https://www.city.shinjuku.lg.jp/content/000472822.pdf",
     overviewPdfUrl: "https://www.city.shinjuku.lg.jp/content/000472591.pdf",
     decision: "原案可決",
-    hasPublishableContent: false,
-    reviewCompleted: false,
+    hasPublishableContent: true,
+    reviewCompleted: true,
   },
   {
     itemType: "gian",
@@ -278,8 +279,8 @@ export const r8FourthSessionItems: R8_4SessionItem[] = [
     fullTextPdfUrl: "https://www.city.shinjuku.lg.jp/content/000472823.pdf",
     overviewPdfUrl: "https://www.city.shinjuku.lg.jp/content/000472591.pdf",
     decision: "原案可決",
-    hasPublishableContent: false,
-    reviewCompleted: false,
+    hasPublishableContent: true,
+    reviewCompleted: true,
   },
   {
     itemType: "gian",
@@ -289,8 +290,8 @@ export const r8FourthSessionItems: R8_4SessionItem[] = [
     fullTextPdfUrl: "https://www.city.shinjuku.lg.jp/content/000472824.pdf",
     overviewPdfUrl: "https://www.city.shinjuku.lg.jp/content/000472591.pdf",
     decision: "原案可決",
-    hasPublishableContent: false,
-    reviewCompleted: false,
+    hasPublishableContent: true,
+    reviewCompleted: true,
   },
   {
     itemType: "gian",
@@ -301,8 +302,8 @@ export const r8FourthSessionItems: R8_4SessionItem[] = [
     fullTextPdfUrl: "https://www.city.shinjuku.lg.jp/content/000472825.pdf",
     overviewPdfUrl: "https://www.city.shinjuku.lg.jp/content/000472592.pdf",
     decision: "原案可決",
-    hasPublishableContent: false,
-    reviewCompleted: false,
+    hasPublishableContent: true,
+    reviewCompleted: true,
   },
   {
     itemType: "gian",
@@ -312,8 +313,8 @@ export const r8FourthSessionItems: R8_4SessionItem[] = [
     fullTextPdfUrl: "https://www.city.shinjuku.lg.jp/content/000472828.pdf",
     overviewPdfUrl: "https://www.city.shinjuku.lg.jp/content/000472592.pdf",
     decision: "原案可決",
-    hasPublishableContent: false,
-    reviewCompleted: false,
+    hasPublishableContent: true,
+    reviewCompleted: true,
   },
   {
     itemType: "gian",
@@ -323,8 +324,8 @@ export const r8FourthSessionItems: R8_4SessionItem[] = [
     fullTextPdfUrl: "https://www.city.shinjuku.lg.jp/content/000472829.pdf",
     overviewPdfUrl: "https://www.city.shinjuku.lg.jp/content/000472592.pdf",
     decision: "原案可決",
-    hasPublishableContent: false,
-    reviewCompleted: false,
+    hasPublishableContent: true,
+    reviewCompleted: true,
   },
   {
     itemType: "gian",
@@ -335,8 +336,8 @@ export const r8FourthSessionItems: R8_4SessionItem[] = [
     fullTextPdfUrl: "https://www.city.shinjuku.lg.jp/content/000472830.pdf",
     overviewPdfUrl: "https://www.city.shinjuku.lg.jp/content/000472592.pdf",
     decision: "原案可決",
-    hasPublishableContent: false,
-    reviewCompleted: false,
+    hasPublishableContent: true,
+    reviewCompleted: true,
   },
   {
     itemType: "gian",
@@ -347,8 +348,8 @@ export const r8FourthSessionItems: R8_4SessionItem[] = [
     fullTextPdfUrl: "https://www.city.shinjuku.lg.jp/content/000472831.pdf",
     overviewPdfUrl: "https://www.city.shinjuku.lg.jp/content/000472592.pdf",
     decision: "原案可決",
-    hasPublishableContent: false,
-    reviewCompleted: false,
+    hasPublishableContent: true,
+    reviewCompleted: true,
   },
   {
     itemType: "gian",
@@ -359,8 +360,8 @@ export const r8FourthSessionItems: R8_4SessionItem[] = [
     fullTextPdfUrl: "https://www.city.shinjuku.lg.jp/content/000472832.pdf",
     overviewPdfUrl: "https://www.city.shinjuku.lg.jp/content/000472592.pdf",
     decision: "原案可決",
-    hasPublishableContent: false,
-    reviewCompleted: false,
+    hasPublishableContent: true,
+    reviewCompleted: true,
   },
   {
     itemType: "gian",
@@ -370,8 +371,8 @@ export const r8FourthSessionItems: R8_4SessionItem[] = [
     fullTextPdfUrl: "https://www.city.shinjuku.lg.jp/content/000472833.pdf",
     overviewPdfUrl: "https://www.city.shinjuku.lg.jp/content/000472592.pdf",
     decision: "原案可決",
-    hasPublishableContent: false,
-    reviewCompleted: false,
+    hasPublishableContent: true,
+    reviewCompleted: true,
   },
   {
     itemType: "gian",
@@ -382,8 +383,8 @@ export const r8FourthSessionItems: R8_4SessionItem[] = [
     fullTextPdfUrl: "https://www.city.shinjuku.lg.jp/content/000472834.pdf",
     overviewPdfUrl: "https://www.city.shinjuku.lg.jp/content/000472592.pdf",
     decision: "原案可決",
-    hasPublishableContent: false,
-    reviewCompleted: false,
+    hasPublishableContent: true,
+    reviewCompleted: true,
   },
   {
     itemType: "gian",
@@ -394,8 +395,8 @@ export const r8FourthSessionItems: R8_4SessionItem[] = [
     fullTextPdfUrl: "https://www.city.shinjuku.lg.jp/content/000472835.pdf",
     overviewPdfUrl: "https://www.city.shinjuku.lg.jp/content/000472592.pdf",
     decision: "原案可決",
-    hasPublishableContent: false,
-    reviewCompleted: false,
+    hasPublishableContent: true,
+    reviewCompleted: true,
   },
   {
     itemType: "gian",
@@ -406,8 +407,8 @@ export const r8FourthSessionItems: R8_4SessionItem[] = [
     fullTextPdfUrl: "https://www.city.shinjuku.lg.jp/content/000472836.pdf",
     overviewPdfUrl: "https://www.city.shinjuku.lg.jp/content/000472592.pdf",
     decision: "原案可決",
-    hasPublishableContent: false,
-    reviewCompleted: false,
+    hasPublishableContent: true,
+    reviewCompleted: true,
   },
   {
     itemType: "gian",
@@ -417,8 +418,8 @@ export const r8FourthSessionItems: R8_4SessionItem[] = [
     fullTextPdfUrl: "https://www.city.shinjuku.lg.jp/content/000472837.pdf",
     overviewPdfUrl: "https://www.city.shinjuku.lg.jp/content/000472592.pdf",
     decision: "原案可決",
-    hasPublishableContent: false,
-    reviewCompleted: false,
+    hasPublishableContent: true,
+    reviewCompleted: true,
   },
   {
     itemType: "gian",
@@ -429,8 +430,8 @@ export const r8FourthSessionItems: R8_4SessionItem[] = [
     fullTextPdfUrl: "https://www.city.shinjuku.lg.jp/content/000472838.pdf",
     overviewPdfUrl: "https://www.city.shinjuku.lg.jp/content/000472592.pdf",
     decision: "原案可決",
-    hasPublishableContent: false,
-    reviewCompleted: false,
+    hasPublishableContent: true,
+    reviewCompleted: true,
   },
   {
     itemType: "gian",
@@ -441,8 +442,8 @@ export const r8FourthSessionItems: R8_4SessionItem[] = [
     fullTextPdfUrl: "https://www.city.shinjuku.lg.jp/content/000472839.pdf",
     overviewPdfUrl: "https://www.city.shinjuku.lg.jp/content/000472592.pdf",
     decision: "原案可決",
-    hasPublishableContent: false,
-    reviewCompleted: false,
+    hasPublishableContent: true,
+    reviewCompleted: true,
   },
   {
     itemType: "doui",
