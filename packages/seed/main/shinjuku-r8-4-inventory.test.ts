@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   R8_4_COUNCIL_SESSION_URL,
+  R8_4_DECISIONS_URL,
   R8_4_KEY_NAMESPACE,
   R8_4_SESSION,
   R8_4_SUBMISSIONS_URL,
@@ -11,7 +12,7 @@ import {
   type R8_4SessionItem,
 } from "./shinjuku-r8-4-inventory";
 
-// 計画の Source Facts（2026-12-01 確認）にある全文PDFのID。
+// 保存した提出議案ページと照合済みの全文PDFのID。
 const FULL_TEXT_IDS = [
   "000471815",
   "000471816",
@@ -32,6 +33,23 @@ const FULL_TEXT_IDS = [
   "000471851",
   "000471852",
   "000471853",
+  "000472821",
+  "000472822",
+  "000472823",
+  "000472824",
+  "000472825",
+  "000472828",
+  "000472829",
+  "000472830",
+  "000472831",
+  "000472832",
+  "000472833",
+  "000472834",
+  "000472835",
+  "000472836",
+  "000472837",
+  "000472838",
+  "000472839",
 ];
 const TITLES = [
   "令和8年度新宿区一般会計補正予算（第6号）",
@@ -40,12 +58,61 @@ const TITLES = [
   "新宿区リサイクル及び一般廃棄物の処理に関する条例の一部を改正する条例",
   "新宿区立四谷小学校及び四谷子ども園機械設備改修その他工事請負契約",
   ...Array.from({ length: 14 }, () => "公の施設の指定管理者の指定について"),
+  "令和8年度新宿区一般会計補正予算（第7号）",
+  "令和8年度新宿区国民健康保険特別会計補正予算（第3号）",
+  "令和8年度新宿区介護保険特別会計補正予算（第3号）",
+  "令和8年度新宿区後期高齢者医療特別会計補正予算（第2号）",
+  "新宿区議会議員の議員報酬及び費用弁償等に関する条例の一部を改正する条例",
+  "新宿区長及び副区長の給料等及び旅費条例の一部を改正する条例",
+  "新宿区監査委員の給料等に関する条例の一部を改正する条例",
+  "新宿区選挙管理委員会の委員等の報酬及び費用弁償に関する条例の一部を改正する条例",
+  "新宿区教育委員会教育長の給料等及び勤務等に関する条例の一部を改正する条例",
+  "新宿区教育委員会の委員の報酬及び費用弁償に関する条例の一部を改正する条例",
+  "新宿区職員の給与に関する条例の一部を改正する条例",
+  "新宿区一般職の任期付職員の採用及び給与の特例に関する条例の一部を改正する条例",
+  "新宿区会計年度任用職員の給与及び費用弁償に関する条例の一部を改正する条例",
+  "新宿区職員の勤務時間、休日、休暇等に関する条例の一部を改正する条例",
+  "新宿区幼稚園教育職員の給与に関する条例の一部を改正する条例",
+  "新宿区幼稚園教育職員の給与等に関する特別措置に関する条例の一部を改正する条例",
+  "新宿区幼稚園教育職員の勤務時間、休日、休暇等に関する条例の一部を改正する条例",
 ];
+
+const DECISIONS_ONLY_ITEMS: R8_4SessionItem[] = [
+  {
+    itemType: "doui",
+    itemNumber: 2,
+    officialLabel: "同意第2号",
+    officialTitle: "新宿区名誉区民選定の同意について",
+    fullTextPdfUrl: null,
+    overviewPdfUrl: null,
+    sourcePageUrl: R8_4_DECISIONS_URL,
+    decision: "同意",
+    hasPublishableContent: false,
+    reviewCompleted: false,
+  },
+  {
+    itemType: "shimon",
+    itemNumber: 4,
+    officialLabel: "諮問第4号",
+    officialTitle: "人権擁護委員候補者の推薦に関する意見の聴取について",
+    fullTextPdfUrl: null,
+    overviewPdfUrl: null,
+    sourcePageUrl: R8_4_DECISIONS_URL,
+    decision: "決定",
+    hasPublishableContent: false,
+    reviewCompleted: false,
+  },
+];
+
+const PDF_ORIGIN = "https://www.city.shinjuku.lg.jp/content";
 
 describe("令和8年第4回定例会インベントリ", () => {
   it("会期と一次資料URLは公式ページの記載どおりで、アクティブ", () => {
     expect(R8_4_SUBMISSIONS_URL).toBe(
       "https://www.city.shinjuku.lg.jp/kusei/kuseijoho01_001109.html"
+    );
+    expect(R8_4_DECISIONS_URL).toBe(
+      "https://www.city.shinjuku.lg.jp/kusei/soumu01_002090_00019.html"
     );
     expect(R8_4_COUNCIL_SESSION_URL).toBe(
       "https://www.city.shinjuku.lg.jp/kusei/gikai01_00123620210909_00010.html"
@@ -60,81 +127,99 @@ describe("令和8年第4回定例会インベントリ", () => {
     });
   });
 
-  it("第81〜99号議案の19件を原文の件名・順序で持つ", () => {
-    expect(r8FourthSessionItems).toHaveLength(19);
-    expect(r8FourthSessionItems.map((item) => item.officialLabel)).toEqual(
-      Array.from({ length: 19 }, (_, i) => `第${81 + i}号議案`)
-    );
-    expect(r8FourthSessionItems.map((item) => item.officialTitle)).toEqual(
-      TITLES
-    );
-    expect(r8FourthSessionItems.map((item) => item.itemNumber)).toEqual(
-      Array.from({ length: 19 }, (_, i) => 81 + i)
-    );
-    for (const item of r8FourthSessionItems) {
-      expect(item).toMatchObject({
+  it("第81〜116号議案、同意第2号、諮問第4号の順に公式の内容で登録する", () => {
+    expect(r8FourthSessionItems).toHaveLength(38);
+    expect(new Set(FULL_TEXT_IDS).size).toBe(36);
+    const mayorItems = r8FourthSessionItems.slice(0, 36);
+    const overviewId = (n: number) => {
+      if (n <= 82) return "000471195";
+      if (n <= 99) return "000471282";
+      if (n <= 103) return "000472591";
+      return "000472592";
+    };
+
+    for (const [i, item] of mayorItems.entries()) {
+      const n = 81 + i;
+      expect(FULL_TEXT_IDS[i]).toMatch(/^\d{9}$/);
+      expect(item.overviewPdfUrl).toMatch(/\/\d{9}\.pdf$/);
+      expect(item).toStrictEqual({
         itemType: "gian",
-        decision: null,
-        hasPublishableContent: true,
-        reviewCompleted: true,
+        itemNumber: n,
+        officialLabel: `第${n}号議案`,
+        officialTitle: TITLES[i],
+        fullTextPdfUrl: `${PDF_ORIGIN}/${FULL_TEXT_IDS[i]}.pdf`,
+        overviewPdfUrl: `${PDF_ORIGIN}/${overviewId(n)}.pdf`,
+        decision: "原案可決",
+        hasPublishableContent: n <= 99,
+        reviewCompleted: n <= 99,
       });
     }
+    expect(r8FourthSessionItems.slice(36)).toStrictEqual(DECISIONS_ONLY_ITEMS);
   });
 
-  it("全文PDFと概要PDFは確認済みの9桁IDを指し、全文に重複がない", () => {
-    const pdfs = r8FourthSessionItems.map((item) => item.fullTextPdfUrl);
-    expect(new Set(pdfs).size).toBe(19);
-    for (const [i, item] of r8FourthSessionItems.entries()) {
-      expect(FULL_TEXT_IDS[i]).toMatch(/^\d{9}$/);
-      expect(item.fullTextPdfUrl).toBe(
-        `https://www.city.shinjuku.lg.jp/content/${FULL_TEXT_IDS[i]}.pdf`
-      );
-      expect(item.overviewPdfUrl).toBe(
-        `https://www.city.shinjuku.lg.jp/content/${i < 2 ? "000471195" : "000471282"}.pdf`
-      );
-      expect(item.overviewPdfUrl).toMatch(/\/\d{9}\.pdf$/);
-    }
-  });
-
-  it("全19件を公開・レビュー済み・未議決のDB行に変換する", () => {
+  it("36議案を原案可決のDB行に変換し、第81〜99号だけを公開する", () => {
     const bills = toR8_4BillInserts();
     expect(R8_4_KEY_NAMESPACE).toBe("shinjuku-2026-r4");
-    expect(bills).toHaveLength(19);
-    expect(new Set(bills.map((bill) => bill.slug)).size).toBe(19);
-    for (const [i, bill] of bills.entries()) {
+    expect(bills).toHaveLength(38);
+    expect(new Set(bills.map((bill) => bill.slug)).size).toBe(38);
+    for (const [i, bill] of bills.slice(0, 36).entries()) {
+      const n = 81 + i;
       expect(bill).toEqual({
         name: TITLES[i],
-        bill_number: `第${81 + i}号議案`,
-        slug: `shinjuku-2026-r4-gian-${81 + i}`,
-        status: "submitted",
-        status_note: null,
-        publish_status: "published",
-        is_review_completed: true,
+        bill_number: `第${n}号議案`,
+        slug: `shinjuku-2026-r4-gian-${n}`,
+        status: "approved",
+        status_note: "本会議で原案可決",
+        publish_status: n <= 99 ? "published" : "coming_soon",
+        is_review_completed: n <= 99,
         published_at: null,
         is_featured: false,
         thumbnail_url: null,
         source_page_url: R8_4_SUBMISSIONS_URL,
-        decision_source_url: null,
+        decision_source_url: R8_4_DECISIONS_URL,
         pdf_url: r8FourthSessionItems[i].fullTextPdfUrl,
         overview_pdf_url: r8FourthSessionItems[i].overviewPdfUrl,
       });
     }
   });
 
-  it("公開可能な解説がある議案は published に変換する", () => {
-    const item: R8_4SessionItem = {
-      ...r8FourthSessionItems[0],
-      hasPublishableContent: true,
-    };
-    expect(toR8_4BillInsert(item).publish_status).toBe("published");
+  it("同意と諮問の公式結果・出典を持つ準備中のDB行を作る", () => {
+    const bills = toR8_4BillInserts().slice(36);
+    expect(bills).toHaveLength(2);
+    expect(bills[0]).toMatchObject({
+      slug: "shinjuku-2026-r4-doui-2",
+      status: "approved",
+      status_note: "本会議で同意",
+    });
+    expect(bills[1]).toMatchObject({
+      slug: "shinjuku-2026-r4-shimon-4",
+      status: "reported",
+      status_note: "本会議で決定",
+    });
+    for (const [i, bill] of bills.entries()) {
+      expect(bill).toMatchObject({
+        name: DECISIONS_ONLY_ITEMS[i].officialTitle,
+        bill_number: DECISIONS_ONLY_ITEMS[i].officialLabel,
+        publish_status: "coming_soon",
+        is_review_completed: false,
+        pdf_url: null,
+        overview_pdf_url: null,
+        source_page_url: R8_4_DECISIONS_URL,
+        decision_source_url: R8_4_DECISIONS_URL,
+      });
+    }
   });
 
-  it("議決結果がある案件は議決結果の出典URLを持つ", () => {
-    for (const item of r8FourthSessionItems) {
-      if (item.decision !== null) {
-        expect(item.decisionSourceUrl).toBeTruthy();
-      }
-    }
+  it("未議決の案件には議決結果ページを補わない", () => {
+    const bill = toR8_4BillInsert({
+      ...r8FourthSessionItems[0],
+      decision: null,
+    });
+    expect(bill).toMatchObject({
+      status: "submitted",
+      status_note: null,
+      decision_source_url: null,
+    });
   });
 
   it("将来の同意・諮問・議員提出議案と議決結果も変換できる", () => {

@@ -75,8 +75,8 @@ const BILL_SLUGS_WITH_CONTENT = [
 ];
 
 describe("bills seed", () => {
-  it("R8-1の48件・R8-2の27件・R8-3の30件・R8-4の19件を公式インベントリから投入する", () => {
-    expect(bills).toHaveLength(124);
+  it("R8-1の48件・R8-2の27件・R8-3の30件・R8-4の38件を公式インベントリから投入する", () => {
+    expect(bills).toHaveLength(143);
     expect(bills.map((b) => b.slug)).toEqual([
       ...r8FirstSessionItems.map(buildR8_1ItemKey),
       ...r8SecondSessionItems.map(buildItemKey),
@@ -117,29 +117,38 @@ describe("bills seed", () => {
   });
 
   it(
-    "全議案の会期紐付けがあり、R8-4の19件がフォールバックしない",
+    "全議案の会期紐付けがあり、R8-4の38件がフォールバックしない",
     () => {
-      expect(new Set(bills.map((bill) => bill.slug)).size).toBe(124);
+      expect(new Set(bills.map((bill) => bill.slug)).size).toBe(143);
       for (const bill of bills) {
         expect(bill.slug).toBeTruthy();
         expect(
           Object.hasOwn(billSessionSlugByBillSlug, bill.slug ?? "")
         ).toBe(true);
       }
-      expect(r8FourthSessionItems).toHaveLength(19);
+      expect(r8FourthSessionItems).toHaveLength(38);
       for (const item of r8FourthSessionItems) {
         expect(billSessionSlugByBillSlug[buildR8_4ItemKey(item)]).toBe("r8-4");
       }
     }
   );
 
-  it("R8-4全19件に1タグ・3解説を付け、翻訳は付けない", () => {
+  it("R8-4の公開19件に1タグ・3解説を付け、準備中19件には付けない。翻訳は全件なし", () => {
     const tagRows = createBillsTags(insertedBills, insertedTags);
     const contents = createBillContents(insertedBills);
+    const published = r8FourthSessionItems.filter(
+      (item) => item.hasPublishableContent
+    );
+    expect(published).toHaveLength(19);
+    expect(r8FourthSessionItems.length - published.length).toBe(19);
     for (const item of r8FourthSessionItems) {
       const id = billBySlug(buildR8_4ItemKey(item)).id;
-      expect(tagRows.filter((row) => row.bill_id === id)).toHaveLength(1);
-      expect(contents.filter((row) => row.bill_id === id)).toHaveLength(3);
+      expect(tagRows.filter((row) => row.bill_id === id)).toHaveLength(
+        item.hasPublishableContent ? 1 : 0
+      );
+      expect(contents.filter((row) => row.bill_id === id)).toHaveLength(
+        item.hasPublishableContent ? 3 : 0
+      );
     }
     expect(
       billTranslationsWithBillSlug.some((row) =>
@@ -161,7 +170,7 @@ describe("bills seed", () => {
 });
 
 describe("公開状態と解説の整合", () => {
-  // 公開する54件すべてについて、3難易度の解説がそろうことを固定する。
+  // 公開する120件すべてについて、3難易度の解説がそろうことを固定する。
   it("published の議案は必ず解説を持つ", () => {
     const slugsWithContent = new Set(
       billContentsWithBillSlug.map((c) => c.bill_slug)
@@ -175,7 +184,7 @@ describe("公開状態と解説の整合", () => {
     expect(publishedWithoutContent).toEqual([]);
   });
 
-  it("全120件を published にし、R8-3の同意・諮問4件だけを coming_soon にする", () => {
+  it("全120件を published にし、R8-3の4件とR8-4の19件を coming_soon にする", () => {
     expect(
       bills
         .filter((b) => b.publish_status === "published")
@@ -193,6 +202,9 @@ describe("公開状態と解説の整合", () => {
       "shinjuku-2026-r3-shimon-1",
       "shinjuku-2026-r3-shimon-2",
       "shinjuku-2026-r3-shimon-3",
+      ...Array.from({ length: 17 }, (_, i) => `shinjuku-2026-r4-gian-${100 + i}`),
+      "shinjuku-2026-r4-doui-2",
+      "shinjuku-2026-r4-shimon-4",
     ]);
   });
 
@@ -425,9 +437,7 @@ describe("createBillsTags", () => {
   });
 
   it("タグ未設定の議案には bills_tags を作らない", () => {
-    // 現在は第2回・第3回定例会の全件にタグを付けているため、インベントリだけを渡すと
-    // 未設定の経路を一度も通らず、このテストが空振りする。
-    // タグ表に無い議案を明示的に混ぜて、その議案に関連付けが作られないことを見る。
+    // タグ表に無い議案に関連付けが作られないことを、明示的な入力で確かめる。
     const unmapped: SeededBillRef = {
       id: "00000000-0000-0000-0000-0000000000ff",
       name: "タグ表に無い議案",
@@ -436,8 +446,7 @@ describe("createBillsTags", () => {
     const billsTags = createBillsTags([...insertedBills, unmapped], insertedTags);
 
     expect(billsTags.some((bt) => bt.bill_id === unmapped.id)).toBe(false);
-    // R8-2 の区長提出議案23件 + R8-3 の区長提出議案22件 + R8-4の19件
-    // （R8-2 の議員提出議案4件と R8-3 の議員提出議案4件、同意・諮問4件は未分類）
+    // R8-2の区長提出議案23件 + R8-3の区長提出議案22件 + R8-4の公開19件。
     expect(billsTags).toHaveLength(64);
   });
 });

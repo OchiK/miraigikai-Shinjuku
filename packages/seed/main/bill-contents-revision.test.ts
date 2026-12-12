@@ -4,6 +4,7 @@ import {
   r8FourthSessionItems,
   R8_4_SUBMISSIONS_URL,
   R8_4_COUNCIL_SESSION_URL,
+  R8_4_DECISIONS_URL,
 } from "./shinjuku-r8-4-inventory";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
@@ -12,7 +13,6 @@ import { parse } from "csv-parse/sync";
 import { describe, expect, it } from "vitest";
 import { billContentsWithBillSlug } from "./bill-contents-data";
 import { validateMayorVoteText } from "./r8-3-vote-text";
-import { factions } from "./data";
 import { r8_3BillVotes } from "./shinjuku-faction-stances";
 import {
   R8_1_COUNCIL_RESULTS_PDF,
@@ -3305,22 +3305,6 @@ function r8_4FactText(text: string): string {
     .replace(/[【】\s]/g, "");
 }
 
-function r8_4HasDecidedStatus(status: string): boolean {
-  const text = status.replace(/\s/g, "");
-  const withoutAllowed = text.replace(
-    /保存した資料には議決結果と会派ごとの賛否は公表されて(?:いません|いない)|議決結果は公表されて(?:いません|いない)|議決日の翌日/g,
-    ""
-  );
-  const factionNames = [
-    ...factions.map((faction) => faction.display_name.replace(/\s/g, "")),
-    "自由民主党", "自民", "公明党", "共産党", "立憲民主党", "日本維新の会",
-  ];
-  return /可決|否決|議決|決まりました/.test(withoutAllowed) ||
-    factionNames.some((name) =>
-      new RegExp(`${name}[^。\\n]{0,20}(?:賛成|反対)|(?:賛成|反対)[^。\\n]{0,20}${name}`).test(text)
-    );
-}
-
 const R8_4_REQUIRED_FACTS: Record<number, string[]> = {
   86: [
     "新宿区立新宿NPO協働推進センター",
@@ -3544,7 +3528,14 @@ const R8_4_REQUIRED_FACTS: Record<number, string[]> = {
     "令和9年度債務負担行為",
   ],
 };
+const R8_4_DECISIONS_SHA256 =
+  "b20a04d46e8a6e3d636bce60fae74183a84f04e23e13bc005223022daa499dc6";
+const R8_4_COUNCIL_INDEX_URL =
+  "https://www.city.shinjuku.lg.jp/kusei/file08_00015.html";
 const R8_4_SOURCE_PINS: Record<string, string> = {
+  [R8_4_DECISIONS_URL]: R8_4_DECISIONS_SHA256,
+  [R8_4_COUNCIL_INDEX_URL]:
+    "ed474107c364be7378162a8dc640baa2b5e777a0ddcdcbc51473776eda24402a",
   "https://www.city.shinjuku.lg.jp/content/000471815.pdf":
     "b99a1356f844cc97af5ce7724d76fb7a77a407379cf9e1f95fd3b8f524406eb0",
   "https://www.city.shinjuku.lg.jp/content/000471816.pdf":
@@ -3589,11 +3580,13 @@ const R8_4_SOURCE_PINS: Record<string, string> = {
     "8248bb8b80d9dbddd88d37fc200d40564c353a213d10ace55f1cb1ddc977129c",
   "https://www.city.shinjuku.lg.jp/kusei/kuseijoho01_001109.html":
     "357189c1d9cf21ae01ccf742626ecda1255bed33f63ed4616e059f123a69efac",
-  "https://www.city.shinjuku.lg.jp/kusei/gikai01_00123620210909_00010.html":
+  [R8_4_COUNCIL_SESSION_URL]:
     "e78ee9f42c9efd76386c1ccd26e25b50a607f4a9874eaf074fcae80ec924928f",
 };
 
-const r8_4Published = r8FourthSessionItems;
+const r8_4Published = r8FourthSessionItems.filter(
+  (item) => item.hasPublishableContent
+);
 const R8_4_BUDGET_HEADINGS = {
   easy: [
     "この議案は 何ですか",
@@ -3624,8 +3617,55 @@ function r8_4Section(text: string, heading: string): string {
   return after?.split(/\n## /)[0] ?? "";
 }
 
+function r8_4Status(c: (typeof billContentsR8_4)[number]): string {
+  const level = c.difficulty_level;
+  const number = Number(c.bill_slug.split("-").at(-1));
+  const section = r8_4Section(
+    c.content,
+    level === "easy"
+      ? "この議案は どうなりましたか"
+      : level === "normal"
+        ? "この議案のゆくえ"
+        : number < 83
+          ? "4. 審議結果と会派態度"
+          : "1. 議案の基本情報"
+  );
+  if (level !== "hard" || number < 83) return section;
+  const blocks = section.split("\n- 審議状況:\n");
+  expect(blocks).toHaveLength(2);
+  return blocks[1];
+}
+
+const R8_4_DECISIONS_REFERENCE =
+  `- ${R8_4_DECISIONS_URL}\n  SHA-256: \`${R8_4_DECISIONS_SHA256}\``;
+const R8_4_STATUS_LINES = {
+  easy: [
+    "【原案可決】［げんあんかけつ］（＝出した 通りの 内容で 決まること）でした。",
+    "2026年（令和8年）第4回定例会に 出した 案です。",
+    "2026年（令和8年）の 第4回定例会で 決まりました。",
+    "会期は 2026年（令和8年）11月27日（金）に 始まりました。",
+    "12月11日（金）に 終わりました。",
+    "区の 議決結果の ページで 確かめました。",
+    "その ページは 2026年（令和8年）12月11日（金）に 更新されました。",
+    "決まった 日と、会派ごとの 賛成・反対は、その ページに 書いて ありません。",
+  ],
+  normal: [
+    "令和8年第4回定例会に提出された議案です。",
+    "会期は令和8年11月27日から令和8年12月11日まででした。",
+    "区の議決結果ページ（令和8年12月11日更新）によると、原案可決されました。",
+    "議決日と会派ごとの賛否は、このページに載っていません。",
+  ],
+  hard: [
+    "令和8年第4回定例会に提出された議案である。",
+    "会期は令和8年11月27日から令和8年12月11日までであった。",
+    "議決結果ページ（最終更新日 令和8年12月11日）によると、「原案可決」と議決された。",
+    "議決日と会派ごとの賛否は議決結果ページに記載がない。",
+  ],
+};
+
 describe("令和8年第4回定例会の公開対象の解説", () => {
   it("公開インベントリと3難易度の組が完全一致する", () => {
+    expect(r8_4Published).toHaveLength(19);
     expect(billContentsR8_4).toHaveLength(57);
     expect(
       billContentsR8_4.map((c) => `${c.bill_slug}:${c.difficulty_level}`).sort()
@@ -3639,9 +3679,24 @@ describe("令和8年第4回定例会の公開対象の解説", () => {
         .sort()
     );
   });
+  it("審議状況と議決結果の出典を除く全57変種は公開時の版と一致する", () => {
+    const protectedFields = billContentsR8_4.map((c) => [
+      c.bill_slug,
+      c.difficulty_level,
+      c.title,
+      c.summary,
+      c.content
+        .replace(r8_4Status(c), "")
+        .replace(`\n\n${R8_4_DECISIONS_REFERENCE}`, ""),
+    ]);
+    // d522a08 の57変種から審議状況の本文だけを除いた値。
+    expect(
+      createHash("sha256").update(JSON.stringify(protectedFields)).digest("hex")
+    ).toBe("bc33f45508b61d59bf8e5098408188df21305c68422b973c5045200cd7e8e8a6");
+  });
   it.each(
     billContentsR8_4
-  )("$bill_slug:$difficulty_level の固定見出しと開会中の資料開示", (c) => {
+  )("$bill_slug:$difficulty_level の固定見出しと閉会後の議決結果", (c) => {
     const level = c.difficulty_level;
     const n = Number(c.bill_slug.split("-").at(-1));
     expect(h2Headings(c.content)).toEqual(
@@ -3658,46 +3713,22 @@ describe("令和8年第4回定例会の公開対象の解説", () => {
     expect(
       unknown.split("\n").filter((line) => line.startsWith("- ")).length
     ).toBeGreaterThanOrEqual(2);
-    const status = r8_4Section(
-      c.content,
-      level === "easy"
-        ? "この議案は どうなりましたか"
-        : level === "normal"
-          ? "この議案のゆくえ"
-          : n < 83
-            ? "4. 審議結果と会派態度"
-            : "1. 議案の基本情報"
-    );
-    for (const fact of [
-      "第4回定例会",
-      "11月27日",
-      "12月11日",
-      "12月2日",
-      "議決結果",
-      "会派",
-      "賛否",
-    ])
-      expect(status).toContain(fact);
-    expect(status).toMatch(
-      level === "easy"
-        ? /公表されて いません/
-        : /公表されていません|公表されていない/
-    );
+    const status = r8_4Status(c).trim();
+    const expected = R8_4_STATUS_LINES[level];
     if (level === "easy") {
-      expect(status).toContain("2026年（令和8年）11月27日（金）");
-      expect(status).toContain("2026年（令和8年）12月11日（金）");
-      expect(status).toContain("2026年（令和8年）12月2日（水）");
+      expect(status).toBe(expected.join("\n"));
+    } else {
+      expect(status.replace(/\n+/g, "")).toBe(expected.join(""));
     }
-    expect(status).toContain("本会議");
-    if (level !== "easy") {
-      expect(status).toContain("令和8年11月27日");
-      expect(status).toContain("令和8年12月11日");
-      expect(status).toContain("令和8年12月2日");
+    if (level === "hard") {
+      const sources = r8_4Section(c.content, "6. 一次資料一覧");
+      expect(sources.trim().split("\n\n")).toContain(
+        R8_4_DECISIONS_REFERENCE
+      );
     }
-    expect(c.content).not.toMatch(
-      /原案可決|否決|可決され|可決した|議決されました|○|×|まだ 決まって いません|審議中です/
+    expect(`${c.title}\n${c.summary}\n${c.content}`).not.toMatch(
+      /12月2日|公表されて|採決等が予定|採決等の 予定|^会期は.*まで(?:です|である)。$/m
     );
-    expect(r8_4HasDecidedStatus(status)).toBe(false);
     if (n === 81) {
       for (const name of [
         "仮称早稲田南町地域ささえあい館建設設計等委託",
@@ -3752,6 +3783,7 @@ describe("令和8年第4回定例会19件の主張台帳の構造", () => {
   it("全19件をBOM・CRLFの11列で記録する", () => {
     const bytes = readFileSync(R8_4_CLAIM_LEDGER_PATH);
     expect([...bytes.subarray(0, 3)]).toEqual([239, 187, 191]);
+    expect(bytes.subarray(-2).toString("utf8")).toBe("\r\n");
     expect(bytes.toString("utf8").replace(/\r\n/g, "")).not.toMatch(/[\r\n]/);
     expect(Object.keys(rows[0])).toEqual([
       "item_key",
@@ -3806,54 +3838,68 @@ describe("令和8年第4回定例会19件の主張台帳の構造", () => {
       expect(r.reviewed_content_sha256).toBe(contentSha256(c));
     for (const url of c.content.match(/https?:\/\/[^\s|)]+/g) ?? [])
       expect(matched.some((r) => r.source_url === url)).toBe(true);
+    const status = r8_4Status(c).replace(/\s/g, "");
+    const isStatusClaim = (claim: string) =>
+      status.includes(claim.replace(/\s/g, ""));
+    if (c.difficulty_level === "easy") {
+      expect(
+        matched.filter(
+          (r) =>
+            r.content_field === "content" &&
+            r.final_claim.includes("12月11日（金）に 終わりました。")
+        )
+      ).toEqual([
+        expect.objectContaining({
+          final_claim: "12月11日（金）に 終わりました。",
+          source_url: R8_4_COUNCIL_INDEX_URL,
+          evidence_excerpt: expect.stringContaining(
+            "令和8年第4回定例会は12月11日に閉会しました"
+          ),
+          verdict: "supported",
+        }),
+      ]);
+    }
+    const decisionRows = matched.filter(
+      (r) => r.source_url === R8_4_DECISIONS_URL
+    );
     expect(
-      matched.some(
+      decisionRows.some(
         (r) =>
-          r.source_url === R8_4_COUNCIL_SESSION_URL &&
+          r.content_field === "content" &&
           r.verdict === "supported" &&
-          r.final_claim.includes("採決")
+          r.final_claim.includes("原案可決") &&
+          isStatusClaim(r.final_claim)
+      )
+    ).toBe(true);
+    expect(
+      decisionRows.some(
+        (r) =>
+          r.content_field === "content" &&
+          r.verdict === "needs_source" &&
+          /議決日|決まった日/.test(r8_4FactText(r.final_claim)) &&
+          /会派ごとの(?:賛否|賛成・反対)/.test(r8_4FactText(r.final_claim)) &&
+          isStatusClaim(r.final_claim)
       )
     ).toBe(true);
     expect(
       matched.some(
         (r) =>
-          r.source_url === R8_4_SUBMISSIONS_URL && r.verdict === "supported"
-      )
-    ).toBe(true);
-    expect(
-      matched.some(
-        (r) => r.verdict === "needs_source" && r.final_claim.includes("12月2日")
+          r.source_url === R8_4_SUBMISSIONS_URL &&
+          r.verdict === "supported" &&
+          /第4回定例会に(?:提出|出した)/.test(r8_4FactText(r.final_claim)) &&
+          isStatusClaim(r.final_claim)
       )
     ).toBe(true);
   });
 });
 
-describe("R8-4の未議決状態を守る検査（AC6）", () => {
-  it.each(["いません", "いない"])("実際の状態説明（%s）を許可し採決済み追記を拒否する", (ending) => {
-    const status = `令和8年第4回定例会に提出された議案です。
-
-会期は令和8年11月27日から令和8年12月11日までです。
-
-会期日程では、12月11日（金）の本会議で議案の採決等が予定されています。
-
-この解説を作成した令和8年12月2日の時点で、保存した資料には議決結果と会派ごとの賛否は公表されて${ending}。`;
-    expect(r8_4HasDecidedStatus(status)).toBe(false);
-    expect(r8_4HasDecidedStatus(`${status}本会議で可決しました。`)).toBe(true);
-  });
-
-  it.each([
-    "本会議で可決しました", "賛成多数で可決", "全会一致で原案のとおり可決",
-    "否決しました", "議決しました", "自由民主党 賛成", "公明党 反対",
-    "賛成 自民・参政クラブ", "決まりました",
-  ])("採決済み表現を拒否する: %s", (text) => {
-    expect(r8_4HasDecidedStatus(text)).toBe(true);
-  });
-  it.each([
-    "議決結果は公表されていません。会派ごとの賛否も公表されていません。",
-    "議決結果は 公表されて いません。", "議決日の翌日",
-  ])("資料の未公表と施行条件は許可する: %s", (text) => {
-    expect(r8_4HasDecidedStatus(text)).toBe(false);
-  });
+describe("R8-4の閉会後の議決状態（AC6）", () => {
+  it.each(r8_4Published)(
+    "第$itemNumber号議案の公式結果は原案可決",
+    (item) => {
+      expect(item.decision).toBe("原案可決");
+    }
+  );
 });
 
 describe("第86〜99号の独立した施設・団体・期間ピン（AC7）", () => {

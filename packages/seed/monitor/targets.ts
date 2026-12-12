@@ -17,6 +17,7 @@ import {
   r8ThirdSessionItems,
 } from "../main/shinjuku-r8-3-inventory";
 import {
+  R8_4_DECISIONS_URL,
   R8_4_SUBMISSIONS_URL,
   r8FourthSessionItems,
 } from "../main/shinjuku-r8-4-inventory";
@@ -83,8 +84,7 @@ export const KNOWN_SESSIONS: KnownSession[] = [
     // R8_4_SESSION.slug と同じ値（テストで一致を確かめている）
     sessionId: "r8-4",
     submissionsUrl: R8_4_SUBMISSIONS_URL,
-    decisionsUrl: null,
-    // decisionsUrl が null の間は decisionsOnly の指定は効果を持たない。
+    decisionsUrl: R8_4_DECISIONS_URL,
     // 議員提出議案は区長提出議案のページに載らないため比較から外す。
     // 同意・諮問は議決結果ページにだけ載る（提出議案ページには載らない）ため、
     // 議決結果だけを比べる（decisionsOnly）。外すと毎回ドラフトに出続ける

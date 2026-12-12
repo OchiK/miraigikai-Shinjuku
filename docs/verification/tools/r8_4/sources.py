@@ -1,4 +1,4 @@
-"""Pinned primary sources, fetched 2026-12-02. No results source exists in this snapshot."""
+"""Pinned primary sources from 2026-12-02 and the 2026-12-12 decisions archive."""
 SOURCES = {'P81': ('https://www.city.shinjuku.lg.jp/content/000471815.pdf',
          '000471815',
          'b99a1356f844cc97af5ce7724d76fb7a77a407379cf9e1f95fd3b8f524406eb0'),
@@ -67,4 +67,10 @@ SOURCES = {'P81': ('https://www.city.shinjuku.lg.jp/content/000471815.pdf',
          '357189c1d9cf21ae01ccf742626ecda1255bed33f63ed4616e059f123a69efac'),
  'SES': ('https://www.city.shinjuku.lg.jp/kusei/gikai01_00123620210909_00010.html',
          'council_session',
-         'e78ee9f42c9efd76386c1ccd26e25b50a607f4a9874eaf074fcae80ec924928f')}
+         'e78ee9f42c9efd76386c1ccd26e25b50a607f4a9874eaf074fcae80ec924928f'),
+ 'DEC': ('https://www.city.shinjuku.lg.jp/kusei/soumu01_002090_00019.html',
+         'decisions',
+         'b20a04d46e8a6e3d636bce60fae74183a84f04e23e13bc005223022daa499dc6'),
+ 'IDX': ('https://www.city.shinjuku.lg.jp/kusei/file08_00015.html',
+         'council_index',
+         'ed474107c364be7378162a8dc640baa2b5e777a0ddcdcbc51473776eda24402a')}

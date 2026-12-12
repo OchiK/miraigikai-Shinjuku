@@ -230,8 +230,8 @@ export const tags: TagInsert[] = [
 ];
 
 // 議案データ
-// 第1回48件・第2回27件・第3回30件・第4回19件を公式インベントリから生成する。
-// 第4回は解説・公開レビュー・議決結果が未了のため、全件 coming_soon とする。
+// 第1回48件・第2回27件・第3回30件・第4回38件の計143件を公式インベントリから生成する。
+// 第4回は第81〜99号議案を公開し、追加議案・同意・諮問の19件を coming_soon とする。
 const r8_1Bills = toR8_1BillInserts();
 const r8_2Bills = toR8_2BillInserts();
 const r8_3Bills = toR8_3BillInserts();
