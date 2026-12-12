@@ -8,6 +8,7 @@ from pathlib import Path
 import subprocess
 import tempfile
 import unittest
+from unittest.mock import patch
 import datecheck
 import ledger_build
 import numcheck
@@ -71,6 +72,37 @@ class ToolingTests(unittest.TestCase):
     def test_missing_excerpt_is_rejected(self):
         self.bill['facts']['fact']=('P81','p.1','存在しない引用')
         self.assertTrue(ledger_build.build(self.contents,[self.bill],self.texts)[1])
+
+    def test_decisions_absence_uses_pinned_decisions_source(self):
+        claim='議決日と会派ごとの賛否は議決結果ページに記載がない。'
+        self.contents[0]['content']+='\n'+claim
+        self.bill['claims'].append(('easy','content',claim,'decisions_absence'))
+        self.bill['sentences']['easy']['content'][claim[:-1]]=['FIX-E-02']
+        rows,errors=ledger_build.build(self.contents,[self.bill],self.texts)
+        self.assertEqual(errors,[])
+        row=next(row for row in rows if row['claim_id']=='FIX-E-02')
+        url,_,sha=SOURCES['DEC']
+        self.assertEqual(
+            [row[key] for key in ('source_url','source_sha256','page_or_section','evidence_excerpt','verdict')],
+            [url,sha,'出典に記載がない事項',ledger_build.NO_SOURCE_NOTE,'needs_source'])
+
+    def test_decisions_archive_override_checks_original_bytes(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            root=Path(scratch)
+            (root/'decisions.html').write_bytes(b'changed decisions snapshot')
+            with patch.dict(os.environ, {'DEC_SRC_DIR':scratch, 'SRC_DIR':str(root/'unused')}):
+                with patch.dict(SOURCES, {'DEC':SOURCES['DEC']}, clear=True):
+                    with self.assertRaisesRegex(ValueError,'DEC: source hash mismatch'):
+                        ledger_build.load_sources()
+
+    def test_council_index_archive_override_checks_original_bytes(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            root=Path(scratch)
+            (root/'council_index.html').write_bytes(b'changed council index snapshot')
+            with patch.dict(os.environ, {'DEC_SRC_DIR':scratch, 'SRC_DIR':str(root/'unused')}):
+                with patch.dict(SOURCES, {'IDX':SOURCES['IDX']}, clear=True):
+                    with self.assertRaisesRegex(ValueError,'IDX: source hash mismatch'):
+                        ledger_build.load_sources()
 
     def test_cross_variant_claim_mapping_is_rejected(self):
         self.bill['sentences']['easy']['content']['予算50,442千円']=['FIX-N-01']
@@ -148,6 +180,23 @@ class RealSourceNumericTests(unittest.TestCase):
 
     def test_real_unmodified_contents_pass(self):
         self.assertEqual(numcheck.check(self.contents,self.bills,self.texts),[])
+
+    def test_real_decisions_citation_requires_that_bills_result_and_update(self):
+        bill=copy.deepcopy(self.bills[0])
+        contents=[c for c in self.contents if c['bill_slug']==bill['slug']]
+        rows,errors=ledger_build.build(contents,[bill],self.texts)
+        self.assertEqual(errors,[])
+        self.assertEqual({row['difficulty'] for row in rows
+                          if row['source_url']==SOURCES['DEC'][0]
+                          and row['verdict']=='supported' and '原案可決' in row['final_claim']},
+                         {'easy','normal','hard'})
+        for before,after in [('原案可決','否決'),('2026年12月11日','2026年12月10日')]:
+            changed=copy.deepcopy(bill)
+            key='decision_dated'
+            source,section,excerpt=changed['facts'][key]
+            changed['facts'][key]=(source,section,excerpt.replace(before,after))
+            _,errors=ledger_build.build(contents,[changed],self.texts)
+            self.assertTrue(any('excerpt not found in DEC' in error for error in errors),errors)
 
     def test_real_source_mutations_are_rejected(self):
         cases=[(90,'hard','令和12','令和14'),

@@ -18,6 +18,7 @@ from sources import SOURCES
 
 NO_SOURCE_NOTE = '（本件は解説本文が「一次資料に記載がない」と明示している箇所であり、事実主張ではない）'
 DEFAULT_SRC = '/Users/ken/antigravity/miraikaigi-shinjuku-backups/20261202-r8-4-sources/pdf'
+DEFAULT_DEC_SRC = '/Users/ken/antigravity/miraikaigi-shinjuku-backups/20261212-r8-4-decisions/html'
 HEADER = ['item_key', 'difficulty', 'content_field', 'claim_id', 'final_claim', 'source_url', 'source_sha256', 'page_or_section', 'evidence_excerpt', 'verdict', 'reviewed_content_sha256']
 
 def norm(text):
@@ -30,10 +31,11 @@ def sentences(text):
 def load_sources():
     """Hash original bytes; independently extract pinned PDFs, never trust saved txt."""
     src = Path(os.environ.get('SRC_DIR', DEFAULT_SRC))
+    dec_src = Path(os.environ.get('DEC_SRC_DIR', DEFAULT_DEC_SRC))
     texts = {}
     for key, (_, name, expected) in SOURCES.items():
-        ext = '.html' if key in ('SUB', 'SES') else '.pdf'
-        path = src / (name + ext)
+        ext = '.html' if key in ('SUB', 'SES', 'DEC', 'IDX') else '.pdf'
+        path = (dec_src if key in ('DEC', 'IDX') else src) / (name + ext)
         actual = hashlib.sha256(path.read_bytes()).hexdigest()
         if actual != expected:
             raise ValueError(f'{key}: source hash mismatch: {actual}')
@@ -71,6 +73,8 @@ def build(contents, bills, texts):
                     errors.append(f'{cid}: final_claim is not a verbatim substring of {field}')
                 if fact is None:
                     key, section, excerpt, verdict = b['main'], '出典に記載がない事項', NO_SOURCE_NOTE, 'needs_source'
+                elif fact == 'decisions_absence':
+                    key, section, excerpt, verdict = 'DEC', '出典に記載がない事項', NO_SOURCE_NOTE, 'needs_source'
                 elif fact not in b['facts']:
                     errors.append(f'{cid}: unknown fact {fact}')
                     continue

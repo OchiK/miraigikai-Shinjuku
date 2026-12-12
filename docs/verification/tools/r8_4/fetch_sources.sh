@@ -1,6 +1,8 @@
 #!/bin/sh
 # Live refresh for release monitoring. Explicit scratch destination is required.
 # Never point this at the frozen backup. Rebuild does not call this script.
+# SUB/SES DRIFT is expected after 2026-12-11: the ledger cites the 12-02 snapshots.
+# Keep those pins even when checking the updated live pages for release monitoring.
 set -eu
 DEST="$1"
 if [ -e "$DEST" ]; then

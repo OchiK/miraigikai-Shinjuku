@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { buildReport, hasPendingDrafts, pendingOnly } from "./build-draft";
@@ -26,7 +27,10 @@ import {
   R8_3_DECISIONS_URL,
   R8_3_SESSION,
 } from "../main/shinjuku-r8-3-inventory";
-import { R8_4_SESSION } from "../main/shinjuku-r8-4-inventory";
+import {
+  R8_4_DECISIONS_URL,
+  R8_4_SESSION,
+} from "../main/shinjuku-r8-4-inventory";
 import { CONTENT_WATCH_PAGES, KNOWN_SESSIONS } from "./targets";
 import type {
   DetectionResult,
@@ -441,6 +445,13 @@ describe("resolveKnownSessionPages", () => {
 describe("KNOWN_SESSIONS と公式ページの実物", () => {
   it("令和8年第4回定例会は公式スナップショット（2026-12-01取得）と一致する", () => {
     const r84 = knownSession("r8-4");
+    const earlySession: KnownSession = {
+      ...r84,
+      decisionsUrl: null,
+      items: r84.items
+        .filter((item) => item.reviewCompleted)
+        .map((item) => ({ ...item, decision: null })),
+    };
     const snapshot: SessionSnapshot = {
       sessionId: r84.sessionId,
       sessionName: r84.sessionId,
@@ -453,9 +464,77 @@ describe("KNOWN_SESSIONS と公式ページの実物", () => {
       decisions: [],
     };
     expect(r84.sessionId).toBe(R8_4_SESSION.slug);
-    expect(r84.decisionsUrl).toBeNull();
-    expect(r84.items).toHaveLength(19);
+    expect(earlySession.items).toHaveLength(19);
     expect(snapshot.submissions).toHaveLength(19);
+    expect(compareKnownSession(earlySession, snapshot)).toEqual({
+      draftItems: [],
+      proposedChanges: [],
+    });
+  });
+
+  it("令和8年第4回定例会の閉会後スナップショットから公式の全36提出議案と38件の結果を読み取る", () => {
+    const r84 = knownSession("r8-4");
+    const submissionsHtml = fixture("submissions-r8-4-20261211.html");
+    const decisionsHtml = fixture("decisions-r8-4.html");
+    expect(createHash("sha256").update(submissionsHtml).digest("hex")).toBe(
+      "d88a4307b4451704c44e8d2a25142910d0a5c052d219cc737e43688c0b0dcc4e"
+    );
+    expect(createHash("sha256").update(decisionsHtml).digest("hex")).toBe(
+      "b20a04d46e8a6e3d636bce60fae74183a84f04e23e13bc005223022daa499dc6"
+    );
+    const snapshot: SessionSnapshot = {
+      sessionId: r84.sessionId,
+      sessionName: r84.sessionId,
+      submissionsUrl: r84.submissionsUrl,
+      decisionsUrl: r84.decisionsUrl,
+      submissions: parseSubmissionPage(submissionsHtml, r84.submissionsUrl),
+      decisions: parseDecisionPage(decisionsHtml),
+    };
+    const billLabels = Array.from({ length: 36 }, (_, i) => `第${81 + i}号議案`);
+    const mayorItems = r84.items.filter((item) => !item.decisionsOnly);
+    const decisionsOnly = r84.items.filter((item) => item.decisionsOnly);
+    expect(r84.decisionsUrl).toBe(R8_4_DECISIONS_URL);
+    expect(mayorItems.map((item) => item.officialLabel)).toEqual(billLabels);
+    expect(decisionsOnly.map((item) => item.officialLabel)).toEqual([
+      "同意第2号",
+      "諮問第4号",
+    ]);
+    expect(snapshot.submissions).toHaveLength(36);
+    expect(snapshot.decisions).toHaveLength(38);
+    expect(
+      new Map(snapshot.submissions.map((item) => [item.officialLabel, item]))
+    ).toEqual(
+      new Map(
+        mayorItems.map(({ officialLabel, officialTitle, fullTextPdfUrl }) => [
+          officialLabel,
+          {
+            officialLabel,
+            officialTitle,
+            pdfUrl: fullTextPdfUrl,
+          },
+        ])
+      )
+    );
+    const decisionsByLabel = new Map(
+      snapshot.decisions.map((item) => [item.officialLabel, item])
+    );
+    for (const { officialLabel, officialTitle } of mayorItems) {
+      expect(decisionsByLabel.get(officialLabel)).toEqual({
+        officialLabel,
+        officialTitle,
+        decision: "原案可決",
+      });
+    }
+    expect(decisionsByLabel.get("同意第2号")).toEqual({
+      officialLabel: "同意第2号",
+      officialTitle: "新宿区名誉区民選定の同意について",
+      decision: "同意",
+    });
+    expect(decisionsByLabel.get("諮問第4号")).toEqual({
+      officialLabel: "諮問第4号",
+      officialTitle: "人権擁護委員候補者の推薦に関する意見の聴取について",
+      decision: "決定",
+    });
     expect(compareKnownSession(r84, snapshot)).toEqual({
       draftItems: [],
       proposedChanges: [],
