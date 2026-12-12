@@ -19,6 +19,7 @@ from sources import SOURCES
 NO_SOURCE_NOTE = '（本件は解説本文が「一次資料に記載がない」と明示している箇所であり、事実主張ではない）'
 DEFAULT_SRC = '/Users/ken/antigravity/miraikaigi-shinjuku-backups/20261202-r8-4-sources/pdf'
 DEFAULT_DEC_SRC = '/Users/ken/antigravity/miraikaigi-shinjuku-backups/20261212-r8-4-decisions/html'
+DEFAULT_DEC_PDF = '/Users/ken/antigravity/miraikaigi-shinjuku-backups/20261212-r8-4-decisions/pdf'
 HEADER = ['item_key', 'difficulty', 'content_field', 'claim_id', 'final_claim', 'source_url', 'source_sha256', 'page_or_section', 'evidence_excerpt', 'verdict', 'reviewed_content_sha256']
 
 def norm(text):
@@ -28,20 +29,53 @@ def sentences(text):
     return [s.strip() for line in text.splitlines() if line.strip() and not line.startswith('## ')
             for s in re.split('[。！？]', re.sub(r'^(?:[-*>]|#{1,6}) +', '', line)) if s.strip()]
 
+def ordinance_columns(path):
+    """Read the overview column in physical order, preserving bill boundaries.
+
+    The left number column assigns each right-column row to its bill. Continuation
+    pages retain that assignment; title-column text never interrupts an excerpt.
+    """
+    import xml.etree.ElementTree as ET
+    xml = subprocess.check_output(['pdftotext', '-bbox', str(path), '-'])
+    root = ET.fromstring(xml)
+    sections, current = {}, None
+    for page in root.iter('{http://www.w3.org/1999/xhtml}page'):
+        words = list(page.iter('{http://www.w3.org/1999/xhtml}word'))
+        markers = [(float(w.attrib['yMin']), int(w.text)) for w in words
+                   if float(w.attrib['xMin']) < 110 and re.fullmatch(r'1(?:0[4-9]|1[0-6])', w.text or '')]
+        # Number glyphs sit about one line below the first line of their row.
+        markers = sorted((y - 16, n) for y, n in markers)
+        for word in sorted(words, key=lambda w: (round(float(w.attrib['yMin']) / 4), float(w.attrib['xMin']))):
+            y = float(word.attrib['yMin'])
+            if float(word.attrib['xMin']) < 265 or y < 70 or y > 790:
+                continue
+            eligible = [n for boundary, n in markers if boundary <= y]
+            number = eligible[-1] if eligible else current
+            if number is not None:
+                sections.setdefault(number, []).append(word.text or '')
+        if markers:
+            current = markers[-1][1]
+    return '\n'.join(f'第{n}号議案\n' + ''.join(parts) for n, parts in sections.items())
+
 def load_sources():
     """Hash original bytes; independently extract pinned PDFs, never trust saved txt."""
     src = Path(os.environ.get('SRC_DIR', DEFAULT_SRC))
     dec_src = Path(os.environ.get('DEC_SRC_DIR', DEFAULT_DEC_SRC))
+    dec_pdf = Path(os.environ.get('DEC_PDF_DIR', DEFAULT_DEC_PDF))
     texts = {}
     for key, (_, name, expected) in SOURCES.items():
-        ext = '.html' if key in ('SUB', 'SES', 'DEC', 'IDX') else '.pdf'
-        path = (dec_src if key in ('DEC', 'IDX') else src) / (name + ext)
+        ext = '.html' if key in ('SUB', 'SES', 'SUB2', 'SES2', 'DEC', 'IDX') else '.pdf'
+        directory = (dec_src if key in ('DEC', 'IDX', 'SUB2', 'SES2') else
+                     dec_pdf if key in ('OB2', 'OJ2') or re.fullmatch(r'P1(?:0[0-9]|1[0-6])', key) else src)
+        path = directory / (name + ext)
         actual = hashlib.sha256(path.read_bytes()).hexdigest()
         if actual != expected:
             raise ValueError(f'{key}: source hash mismatch: {actual}')
         if ext == '.pdf':
             texts[key] = [subprocess.check_output(['pdftotext', *opts, str(path), '-']).decode()
                           for opts in ([], ['-layout'])]
+            if key == 'OJ2':
+                texts[key].insert(0, ordinance_columns(path))
         else:
             # HTML hash fixes the snapshot. Strip markup rather than trusting saved extracts.
             from html import unescape
@@ -81,9 +115,21 @@ def build(contents, bills, texts):
                 else:
                     key, section, excerpt = b['facts'][fact]
                     verdict = 'supported'
-                    fragments = [norm(x) for x in excerpt.split('…') if norm(x)]
-                    if not fragments or not all(any(fr in norm(t) for t in texts[key]) for fr in fragments):
+                    if re.fullmatch(r'P1(?:0[0-9]|1[0-6])', b['main']) and key in ('SUB', 'SES'):
+                        errors.append(f'{cid}: stale SUB/SES snapshot for a new bill')
+                    if key in ('SUB2', 'SES2') and fact not in ('session', 'session_dates', 'vote', 'refSUB2', 'refSES2'):
+                        errors.append(f'{cid}: HTML source cannot support this kind of fact')
+                    evidence_texts = texts[key]
+                    if key in ('OB2', 'OJ2'):
+                        from numcheck import overview_section
+                        extracts = evidence_texts if key == 'OB2' else [evidence_texts[0], evidence_texts[-1]]
+                        evidence_texts = [overview_section(t, int(b['main'][1:])) for t in extracts]
+                    fragments = ([norm(excerpt)] if re.fullmatch(r'P1(?:0[0-9]|1[0-6])', b['main'])
+                                 else [norm(x) for x in excerpt.split('…') if norm(x)])
+                    if not fragments or not all(any(fr in norm(t) for t in evidence_texts) for fr in fragments):
                         errors.append(f'{cid}: excerpt not found in {key}: {excerpt}')
+                if re.fullmatch(r'P1(?:0[0-9]|1[0-6])', b['main']) and len(excerpt) > 200:
+                    errors.append(f'{cid}: new excerpt exceeds 200 characters ({len(excerpt)})')
                 url, _, sha = SOURCES[key]
                 row = dict(zip(HEADER, [b['slug'], lv, field, cid, claim, url, sha, section, excerpt, verdict, digest]))
                 rows.append(row)

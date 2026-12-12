@@ -150,14 +150,14 @@ describe("令和8年第4回定例会インベントリ", () => {
         fullTextPdfUrl: `${PDF_ORIGIN}/${FULL_TEXT_IDS[i]}.pdf`,
         overviewPdfUrl: `${PDF_ORIGIN}/${overviewId(n)}.pdf`,
         decision: "原案可決",
-        hasPublishableContent: n <= 99,
-        reviewCompleted: n <= 99,
+        hasPublishableContent: true,
+        reviewCompleted: true,
       });
     }
     expect(r8FourthSessionItems.slice(36)).toStrictEqual(DECISIONS_ONLY_ITEMS);
   });
 
-  it("36議案を原案可決のDB行に変換し、第81〜99号だけを公開する", () => {
+  it("36議案を原案可決のDB行に変換し、第81〜116号を公開する", () => {
     const bills = toR8_4BillInserts();
     expect(R8_4_KEY_NAMESPACE).toBe("shinjuku-2026-r4");
     expect(bills).toHaveLength(38);
@@ -170,8 +170,8 @@ describe("令和8年第4回定例会インベントリ", () => {
         slug: `shinjuku-2026-r4-gian-${n}`,
         status: "approved",
         status_note: "本会議で原案可決",
-        publish_status: n <= 99 ? "published" : "coming_soon",
-        is_review_completed: n <= 99,
+        publish_status: "published",
+        is_review_completed: true,
         published_at: null,
         is_featured: false,
         thumbnail_url: null,

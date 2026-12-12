@@ -162,12 +162,89 @@ class ToolingTests(unittest.TestCase):
             if previous is None: os.environ.pop('SRC_DIR',None)
             else: os.environ['SRC_DIR']=previous
 
+    def test_new_pdf_directory_override_and_hash_mismatch(self):
+        import shutil
+        with tempfile.TemporaryDirectory() as scratch:
+            name = SOURCES['P100'][1] + '.pdf'
+            path = Path(scratch, name)
+            shutil.copyfile(Path(ledger_build.DEFAULT_DEC_PDF, name), path)
+            with patch.dict(os.environ, {'DEC_PDF_DIR':scratch, 'SRC_DIR':str(Path(scratch,'unused'))}):
+                with patch.dict(SOURCES, {'P100':SOURCES['P100']}, clear=True):
+                    self.assertIn('第100号議案', ledger_build.norm(ledger_build.load_sources()['P100'][0]))
+                    path.write_bytes(b'changed new PDF')
+                    with self.assertRaisesRegex(ValueError, 'P100: source hash mismatch'):
+                        ledger_build.load_sources()
+
+    def test_rebuild_defines_four_modules_once_for_all_checks(self):
+        script = Path(__file__).with_name('rebuild.sh').read_text()
+        self.assertEqual(script.count('SPECS="spec_a spec_b spec_c spec_d"'), 1)
+        self.assertEqual(script.count('$SPECS'), 3)
+
+    def test_shared_overview_cross_bill_amount_is_rejected(self):
+        self.bill['main'] = 'P104'
+        self.bill['facts'] = {'own':('P104','p.1','第104号議案'),
+                              'overview':('OJ2','第104号議案','1,050,000円')}
+        texts = {'P104':['第104号議案'], 'OJ2':['第104号議案 1,050,000円 第105号議案 1,299,000円']}
+        self.contents[0]['content'] = '1,050,000円。'
+        self.assertEqual(numcheck.check(self.contents[:1], [self.bill], texts), [])
+        self.contents[0]['content'] = '1,299,000円。'
+        self.assertTrue(numcheck.check(self.contents[:1], [self.bill], texts))
+
+    def test_bonus_fiscal_year_swap_and_wrong_decimal_are_rejected(self):
+        self.bill['main'] = 'P104'
+        self.bill['facts'] = {'own':('P104','p.1','第104号議案')}
+        texts = {'P104':['第104号議案 令和8年度 令和9年度'],
+                 'OJ2':['第104号議案 12月 1.675月 1.725月（1.775月） 第105号議案']}
+        for valid in ('令和8年度は1.775月。', '令和9年度は1.725月。'):
+            self.contents[0]['content'] = valid
+            self.assertEqual(numcheck.check(self.contents[:1], [self.bill], texts), [])
+        for invalid in ('令和8年度は1.725月。', '令和9年度は1.775月。', '令和8年度は1.757月。'):
+            self.contents[0]['content'] = invalid
+            self.assertTrue(numcheck.check(self.contents[:1], [self.bill], texts), invalid)
+
+    def test_easy_two_sentence_bonus_fiscal_year_swap_is_rejected(self):
+        self.bill['main'] = 'P104'
+        self.bill['facts'] = {'own':('P104','p.1','第104号議案')}
+        texts = {'P104':['第104号議案 令和8年度 令和9年度'],
+                 'OJ2':['第104号議案 6月 1.675月 1.725月（1.675月） '
+                        '12月 1.675月 1.725月（1.775月） 第105号議案']}
+        for year, valid, invalid in ((9, '1.725', '1.775'), (8, '1.775', '1.725')):
+            with self.subTest(year=year):
+                lead = f'202{year - 2}年度（令和{year}年度）の 手当です。\n'
+                months = '6月と 12月に それぞれ' if year == 9 else '12月に '
+                self.contents[0]['content'] = lead + f'{months}{valid}月分です。'
+                self.assertEqual(numcheck.check(self.contents[:1], [self.bill], texts), [])
+                self.contents[0]['content'] = lead + f'{months}{invalid}月分です。'
+                errors = numcheck.check(self.contents[:1], [self.bill], texts)
+                self.assertTrue(any('wrong fiscal-year bonus cells' in e for e in errors), errors)
+        # A heading or intervening sentence ends the preceding-sentence context.
+        for boundary in ('## 次の節\n', '手当の 説明です。\n'):
+            self.contents[0]['content'] = '令和9年度の 手当です。\n' + boundary + '1.775月分です。'
+            self.assertEqual(numcheck.check(self.contents[:1], [self.bill], texts), [])
+
+    def test_new_bill_cannot_cite_old_submission_snapshot(self):
+        self.bill['main'] = 'P104'
+        self.bill['facts']['fact'] = ('SUB', '提出案件', '予算50,442千円')
+        texts = {'SUB':['予算50,442千円']}
+        errors = ledger_build.build(self.contents, [self.bill], texts)[1]
+        self.assertTrue(any('stale SUB/SES' in e for e in errors), errors)
+
+    def test_new_html_cannot_license_unrelated_numbers(self):
+        self.bill['main'] = 'P104'
+        self.bill['facts'] = {'session':('SES2', '会期', '令和8年11月27日から12月11日')}
+        texts = {'P104':['第104号議案'], 'OJ2':['第104号議案'],
+                 'SES2':['令和8年11月27日から12月11日 その他の議案999999円']}
+        self.contents[0]['content'] = '999999円。'
+        self.assertTrue(numcheck.check(self.contents[:1], [self.bill], texts))
+
 class RealSourceNumericTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         import spec_a
         import spec_b
-        cls.bills=spec_a.BILLS+spec_b.BILLS
+        import spec_c
+        import spec_d
+        cls.bills=spec_a.BILLS+spec_b.BILLS+spec_c.BILLS+spec_d.BILLS
         # Real pinned HTML/PDF bytes, hash validation and pdftotext extraction.
         cls.texts=ledger_build.load_sources()
         root=Path(__file__).resolve().parents[4]
@@ -180,6 +257,31 @@ class RealSourceNumericTests(unittest.TestCase):
 
     def test_real_unmodified_contents_pass(self):
         self.assertEqual(numcheck.check(self.contents,self.bills,self.texts),[])
+
+    def test_real_claim_mappings_cover_all_authored_sentences(self):
+        _, errors = ledger_build.build(self.contents, self.bills, self.texts)
+        self.assertEqual(errors, [])
+
+    def test_budget_funding_excerpts_include_the_claimed_amounts(self):
+        bill = next(b for b in self.bills if b['main'] == 'P100')
+        for fact, amount in (('fact19', '1,998千円'),
+                             ('fact20', '173,909千円'),
+                             ('fact21', '775,196千円')):
+            with self.subTest(fact=fact):
+                self.assertLessEqual(numcheck.numbers(amount),
+                                     numcheck.numbers(bill['facts'][fact][2]))
+
+    def test_real_new_overview_boundaries_and_fiscal_columns(self):
+        section = numcheck.overview_section(self.texts['OJ2'][-1], 104)
+        self.assertIn('1,050,000', section)
+        self.assertNotIn('1,299,000', section)
+        self.assertEqual(numcheck.fiscal_decimal_errors('令和8年度は1.775月', section), set())
+        self.assertEqual(numcheck.fiscal_decimal_errors('令和8年度は1.725月', section), {'1.725'})
+        self.assertEqual(numcheck.fiscal_decimal_errors('令和9年度は1.775月', section), {'1.775'})
+        continuation = numcheck.overview_section(self.texts['OJ2'][-1], 110)
+        self.assertIn('公布の日', continuation)
+        self.assertIn('令和 9 年 4 月 1 日', continuation)
+        self.assertNotIn('第 111', continuation)
 
     def test_real_decisions_citation_requires_that_bills_result_and_update(self):
         bill=copy.deepcopy(self.bills[0])
@@ -213,5 +315,29 @@ class RealSourceNumericTests(unittest.TestCase):
                 errors=numcheck.check([content],[bill],self.texts)
                 self.assertTrue(errors, f'{number} {level}: {before} -> {after} passed')
                 self.assertTrue(any('unlicensed numbers' in e for e in errors),errors)
+
+class NewExcerptCapTests(unittest.TestCase):
+    def test_cap_is_enforced_only_for_new_bill_range(self):
+        fixture = ToolingTests()
+        fixture.setUp()
+        bill, contents = fixture.bill, fixture.contents
+        excerpt = '予算50,442千円' + '。' * 191
+        self.assertEqual(len(excerpt), 201)
+        for number in (99, 100, 116):
+            with self.subTest(number=number):
+                key = f'P{number}'
+                bill['main'] = key
+                bill['facts']['fact'] = (key, 'p.1', excerpt)
+                errors = ledger_build.build(contents, [bill], {key: [excerpt]})[1]
+                self.assertEqual(any('exceeds 200 characters' in e for e in errors), number >= 100)
+
+    def test_new_excerpt_must_be_one_contiguous_source_span(self):
+        fixture = ToolingTests()
+        fixture.setUp()
+        bill = fixture.bill
+        bill['main'] = 'P100'
+        bill['facts']['fact'] = ('P100', 'p.1', '予算…50,442千円')
+        errors = ledger_build.build(fixture.contents, [bill], {'P100': ['予算の金額は50,442千円']})[1]
+        self.assertTrue(any('excerpt not found' in e for e in errors), errors)
 
 if __name__=='__main__': unittest.main()

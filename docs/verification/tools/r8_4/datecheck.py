@@ -11,16 +11,17 @@ from pathlib import Path
 import re
 import sys
 from ledger_build import load_sources, sentences
-from numcheck import normalize
+from numcheck import normalize, scoped_texts
 DATE=re.compile(r'(?:令和\d+年)?\d+月\d+日')
 
 def check(contents,bills,texts):
     errors=[]
     for b in bills:
         keys={v[0] for v in b['facts'].values()}
-        source=' '.join(normalize(t) for k in keys for t in texts[k])
+        new_bill = re.fullmatch(r'P1(?:0[0-9]|1[0-6])', b['main']) is not None
+        source=' '.join(normalize(t) for t in scoped_texts(b, texts)) if new_bill else ' '.join(normalize(t) for k in keys for t in texts[k])
         # Expand only the explicit year-omitted range in the pinned session source.
-        ses=normalize(texts['SES'][0])
+        ses=normalize(texts['SES2' if new_bill else 'SES'][0])
         for year, month, day in re.findall(r'令和(\d+)年\d+月\d+日から(\d+)月(\d+)日', ses):
             source+=f' 令和{year}年{month}月{day}日'
         for c in contents:
