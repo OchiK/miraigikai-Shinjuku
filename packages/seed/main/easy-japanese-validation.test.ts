@@ -1237,10 +1237,11 @@ describe("やさしい日本語版が一次資料の数値を保っている", (
       "2025年（令和7年）6月28日（土）",
       "首都高速道路",
     ],
-    // 令和8年第3回定例会の議員提出議案第11〜14号（P5-4）。議決日は資料に無いので書かない。
+    // 令和8年第3回定例会の議員提出議案第11〜14号（P5-6）。議決日は会議録で確認した。
     [r8_3GiinKey(11)]: [
       "新宿区シルバーパス購入費助成金交付条例",
       "2026年9月16日（水）から 10月15日（木）",
+      "2026年（令和8年）10月15日（木）",
       "否決",
       "賛成: 日本共産党新宿区議会議員団",
       "賛成: いのちの党 新宿",
@@ -1250,6 +1251,7 @@ describe("やさしい日本語版が一次資料の数値を保っている", (
       "新宿区安心居住支援家賃の助成に関する条例",
       "低所得世帯",
       "2026年9月16日（水）から 10月15日（木）",
+      "2026年（令和8年）10月15日（木）",
       "否決",
       "賛成: 日本共産党新宿区議会議員団",
       "賛成: いのちの党 新宿",
@@ -1259,6 +1261,7 @@ describe("やさしい日本語版が一次資料の数値を保っている", (
       "第99条",
       "防災庁設置法",
       "2026年（令和8年）7月28日",
+      // 第13・14号は本会議の議決日として固定する（3215/4/93）。
       "2026年（令和8年）10月15日（木）",
       "可決",
     ],
@@ -3523,5 +3526,19 @@ describe("R8-4の段落内の一文", () => {
       .map((sentence) => sentence.trim())
       .filter(Boolean);
     expect(sentences.filter((sentence) => sentence.length > 40)).toEqual([]);
+  });
+});
+
+describe("R8-3議員提出4件の段落内の一文", () => {
+  it.each(easyContents.filter((c) => [11, 12, 13, 14].map(r8_3GiinKey).includes(c.bill_slug)))
+  ("$bill_slug は文中の改行を除いても40字以内", (c) => {
+    const units = c.content.split(/\n\n/)
+      .filter((block) => !block.startsWith("#"))
+      .flatMap((block) => block.split(/\n(?=\s*(?:[-*]|\d+\.)\s)/))
+      .flatMap((block) => stripAnchorGloss(block)
+        .replace(/^\s*(?:[-*]|\d+\.)\s+/gm, "")
+        .replace(/\n/g, "").split(/[。！？]/))
+      .map((sentence) => sentence.trim()).filter(Boolean);
+    expect(units.filter((sentence) => sentence.length > 40)).toEqual([]);
   });
 });

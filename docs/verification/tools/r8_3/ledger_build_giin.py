@@ -17,6 +17,7 @@ tools/r8_1/ledger_build.py（R8-1 議員提出議案）と同じ書式・同じ�
 """
 import csv, hashlib, importlib, io, json, re, sys, unicodedata
 from pathlib import Path
+from extract_minutes_giin import MINUTE_SHA256
 from glossary_sources_giin import SOURCES as GLOSSARY_SOURCES
 
 BASE = "https://www.city.shinjuku.lg.jp/content/"
@@ -52,6 +53,15 @@ for source in GLOSSARY_SOURCES.values():
         HTML_SHA_ERRORS.append(f"{name}: source changed: {actual} != {SHA[name]}")
 
 
+# Minute manifests must match the independently pinned raw-body hashes.
+# Validate before reading claims or opening the output ledger.
+for name, pinned in MINUTE_SHA256.items():
+    _, council, schedule, minute = name.split("_")
+    key = f"M{council}_{schedule}_{minute}"
+    SOURCES[key] = (f"https://ssp.kaigiroku.net/tenant/shinjuku/MinuteView.html?council_id={council}&schedule_id={schedule}&minute_id={minute}", name)
+    SHA[name] = pinned
+
+
 def norm(t):
     return re.sub(r"\s+", "", unicodedata.normalize("NFKC", t))
 
@@ -62,7 +72,7 @@ _TEXT = {}
 def text_of(key):
     if key not in _TEXT:
         _, f = SOURCES[key]
-        files = [f"pdf/{f}.txt"] if f in HTML_FILES else [f"pdf/{f}.txt", f"pdf/{f}.layout.txt"]
+        files = [f"pdf/{f}.txt"] if (f in HTML_FILES or key.startswith("M")) else [f"pdf/{f}.txt", f"pdf/{f}.layout.txt"]
         _TEXT[key] = [norm(open(p, encoding="utf-8").read()) for p in files]
     return _TEXT[key]
 
@@ -79,6 +89,23 @@ def build(spec_modules, contents_path, out_path):
         h = hashlib.sha256(f"{c['title']}\n{c['summary']}\n{c['content']}".encode()).hexdigest()
         hashes[(c["bill_slug"], c["difficulty_level"])] = h
     rows, errors = [], list(HTML_SHA_ERRORS)
+    minute_keys = {fact[0] for mod in spec_modules
+                   for bill in importlib.import_module(mod).BILLS
+                   for fact in bill["facts"].values() if re.fullmatch(r"M\d+_\d+_\d+", fact[0])}
+    if minute_keys:
+        manifest = dict((name, sha) for sha, name in
+                        (line.split() for line in Path("pdf/minute-sha256.txt").read_text().splitlines()))
+        for key in minute_keys:
+            name = SOURCES[key][1]
+            if manifest.get(name) != SHA[name]:
+                errors.append(f"{name}: missing or mismatched pinned body hash")
+            text_path = Path(f"pdf/{name}.txt")
+            if not text_path.is_file():
+                errors.append(f"{name}: missing extracted minute text")
+            elif hashlib.sha256(text_path.read_bytes()).hexdigest() != manifest.get(f"{name}.txt"):
+                errors.append(f"{name}: missing or mismatched extracted text hash")
+        if errors:
+            return [], errors, {}
     for mod in spec_modules:
         m = importlib.import_module(mod)
         for bill in m.BILLS:

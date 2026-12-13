@@ -905,17 +905,45 @@ const R8_3_GIIN_SOURCE_SHA256: Record<string, string> = {
     "f5d3463ef287c9c90914f4c4d23096ccbd7317b7823a24575106f6832e715a51",
 };
 
+const R8_3_GIIN_MINUTE_SHA256: Record<string, string> = {
+  "https://ssp.kaigiroku.net/tenant/shinjuku/MinuteView.html?council_id=3215&schedule_id=3&minute_id=202": "91127883846fa51aa09f33784ad75fd510cf49de9efb5b386f5d48b1438729e2",
+  "https://ssp.kaigiroku.net/tenant/shinjuku/MinuteView.html?council_id=3215&schedule_id=3&minute_id=203": "762e804431299946ee1c585731b04c28e992a9ef741ee7a748cae2ad30f97383",
+  "https://ssp.kaigiroku.net/tenant/shinjuku/MinuteView.html?council_id=3215&schedule_id=4&minute_id=1": "8af07354cc29f33fa9442effcf60296307417e02323b1f6db58dcbd9442e3bcd",
+  "https://ssp.kaigiroku.net/tenant/shinjuku/MinuteView.html?council_id=3215&schedule_id=4&minute_id=77": "0995590f622a043abdbc89d3a4149aacbb050efef84f1d132423394a37c2f90d",
+  "https://ssp.kaigiroku.net/tenant/shinjuku/MinuteView.html?council_id=3215&schedule_id=4&minute_id=78": "03221e9bd938250927111577c6d7935b4eb20d6d3d69d6f0f75d0bc20e5c3a0a",
+  "https://ssp.kaigiroku.net/tenant/shinjuku/MinuteView.html?council_id=3215&schedule_id=4&minute_id=79": "784b59ff793bf0cf1c239b36870d7d25d3cd4fb11288b555ece009307dce444d",
+  "https://ssp.kaigiroku.net/tenant/shinjuku/MinuteView.html?council_id=3215&schedule_id=4&minute_id=80": "6c5cee7b0e568b912cd6a1aeab4049ba4dc242dc5ae44d0c882c2e084466099f",
+  "https://ssp.kaigiroku.net/tenant/shinjuku/MinuteView.html?council_id=3215&schedule_id=4&minute_id=83": "cd1d967f48607c613935d102b720687249374868ae3236e73d77701c245be8f8",
+  "https://ssp.kaigiroku.net/tenant/shinjuku/MinuteView.html?council_id=3215&schedule_id=4&minute_id=84": "aa3f55d8427b6d173df96952a827ce2eaccf61f016eb1ce00eef616d2846fbfe",
+  "https://ssp.kaigiroku.net/tenant/shinjuku/MinuteView.html?council_id=3215&schedule_id=4&minute_id=86": "8a63a2e22a4349e25c16a71af9bd001f72f8e9acd3fdaafbd690917a5f5aed0a",
+  "https://ssp.kaigiroku.net/tenant/shinjuku/MinuteView.html?council_id=3215&schedule_id=4&minute_id=87": "46d9363c67e8c8c186167adea3335cc5aae7324a0e9fc9ef497d9da1e562d1a7",
+  "https://ssp.kaigiroku.net/tenant/shinjuku/MinuteView.html?council_id=3215&schedule_id=4&minute_id=88": "6c5cee7b0e568b912cd6a1aeab4049ba4dc242dc5ae44d0c882c2e084466099f",
+  "https://ssp.kaigiroku.net/tenant/shinjuku/MinuteView.html?council_id=3215&schedule_id=4&minute_id=92": "e317dfe759cb7531f8471077faa07f6635e5766115a77ca1bec817e8960c0fa7",
+  "https://ssp.kaigiroku.net/tenant/shinjuku/MinuteView.html?council_id=3215&schedule_id=4&minute_id=93": "cd524d0ea6c54c30947e8e5f6073a0c8b9dfc555e94b0553507bc3b052400508",
+  "https://ssp.kaigiroku.net/tenant/shinjuku/MinuteView.html?council_id=3209&schedule_id=2&minute_id=112": "2c91f279ff035a655b022208b7caf29e318cf9e02fb05e81b02672dd6c187de9",
+  "https://ssp.kaigiroku.net/tenant/shinjuku/MinuteView.html?council_id=3209&schedule_id=2&minute_id=117": "bbf31dd64bd1a6faf3de1cd03e5beec359415347db3d672a4c32c82f891bb381",
+  "https://ssp.kaigiroku.net/tenant/shinjuku/MinuteView.html?council_id=3209&schedule_id=2&minute_id=119": "d7d29351a5b9fa1ae52dc99371497d45b740f69c20187a806d1ca8fe9b7b755a",
+  "https://ssp.kaigiroku.net/tenant/shinjuku/MinuteView.html?council_id=3209&schedule_id=2&minute_id=121": "7c34cfc72ee20604a94f08d46d7bcc57b4462bc309a39f5a31bcc07f5d8a23ec",
+  "https://ssp.kaigiroku.net/tenant/shinjuku/MinuteView.html?council_id=3209&schedule_id=2&minute_id=122": "bcac03c21374c3038d19155f9143f1e5463484cd95a61e20c8bc58a144baf93a",
+  "https://ssp.kaigiroku.net/tenant/shinjuku/MinuteView.html?council_id=3209&schedule_id=2&minute_id=124": "602f33f3d88b5c880d2b6f8bbfe464a7448125ec4302ffc09a1df2bf62a462e2",
+  "https://ssp.kaigiroku.net/tenant/shinjuku/MinuteView.html?council_id=3209&schedule_id=1&minute_id=5": "cc8757e59ed7fe7127085a5251bb24ea8bdaa65091c96e7af3b4835e4b56e979",
+  "https://ssp.kaigiroku.net/tenant/shinjuku/MinuteView.html?council_id=3209&schedule_id=1&minute_id=9": "932769db2ab2ca57c86c4ef44f77bf82da3d42e8c2129cdc3ffc6179fd05d952",
+  "https://ssp.kaigiroku.net/tenant/shinjuku/MinuteView.html?council_id=3209&schedule_id=1&minute_id=10": "a44b18392b6c6507a91c39175f60577cfb27abc5cfc3b5e6d730f8c8cb395eaf",
+  "https://ssp.kaigiroku.net/tenant/shinjuku/MinuteView.html?council_id=3209&schedule_id=1&minute_id=11": "e089be7c3ad4784fa35e5c65f1879cda22b1b6e3a94b02a2917535ca209aa304",
+  "https://ssp.kaigiroku.net/tenant/shinjuku/MinuteView.html?council_id=3209&schedule_id=1&minute_id=12": "6bf5f817c95034e62b88cb3ac215bc0cce9284503d234a82c887859f2f4c6a04",
+  "https://ssp.kaigiroku.net/tenant/shinjuku/MinuteView.html?council_id=3215&schedule_id=3&minute_id=1": "573708d331f6894d68d2145cdeecf5c7d0613c10c020b00161c68ee8c582d50e"
+};
+
 describe("令和8年第3回定例会 議員提出議案第11〜14号の主張台帳の構造", () => {
   // 条例案2件（否決）と意見書2件（可決）。議決結果ページは区長提出議案しか載せず、
-  // 本会議の会議録は台帳作成時（2026-10-21）に未公開だったため、議決結果と会派別の賛否は
-  // 「議案の概要と審議結果」の採決結果行から supported で引く。議決日は書かない。
+  // 議決結果と会派別の賛否は審議結果PDF、議決日と審議経過は固定した会議録から引く。
   const rows = readLedger(R8_3_GIIN_CLAIM_LEDGER_PATH);
   const giinKeys = new Set([11, 12, 13, 14].map(r8_3GiinKey));
   const giinContents = billContentsWithBillSlug.filter((c) =>
     giinKeys.has(c.bill_slug)
   );
 
-  it("議員提出議案第11〜14号だけを指し、インベントリで公開・レビュー未了になっている", () => {
+  it("議員提出議案第11〜14号だけを指し、インベントリで公開・レビュー完了になっている", () => {
     expect([...new Set(rows.map((r) => r.item_key))].sort()).toEqual(
       [...giinKeys].sort()
     );
@@ -926,7 +954,7 @@ describe("令和8年第3回定例会 議員提出議案第11〜14号の主張台
     expect(items).toHaveLength(4);
     for (const item of items) {
       expect(item.hasPublishableContent, item.officialLabel).toBe(true);
-      expect(item.reviewCompleted, item.officialLabel).toBe(false);
+      expect(item.reviewCompleted, item.officialLabel).toBe(true);
     }
   });
 
@@ -1027,7 +1055,7 @@ describe("令和8年第3回定例会 議員提出議案第11〜14号の主張台
     expect(incomplete).toEqual([]);
   });
 
-  it("出典は審議結果PDF・会期ページ・意見書全文PDFだけで、sha256 は取得時点の値に固定されている", () => {
+  it("非会議録出典は固定集合、会議録出典はURLとraw bodyのハッシュを固定する", () => {
     const shaByUrl = new Map<string, Set<string>>();
     for (const r of rows) {
       const shas = shaByUrl.get(r.source_url) ?? new Set<string>();
@@ -1036,21 +1064,107 @@ describe("令和8年第3回定例会 議員提出議案第11〜14号の主張台
     }
 
     expect(shaByUrl.has(R8_3_DECISIONS_URL)).toBe(false);
-    expect([...shaByUrl.keys()].sort()).toEqual(
+    const minuteUrl = /^https:\/\/ssp\.kaigiroku\.net\/tenant\/shinjuku\/MinuteView\.html\?council_id=(3215|3209)&schedule_id=\d+&minute_id=\d+$/;
+    expect([...shaByUrl.keys()].filter((url) => !minuteUrl.test(url)).sort()).toEqual(
       Object.keys(R8_3_GIIN_SOURCE_SHA256).sort()
     );
+    expect([...shaByUrl.keys()].filter((url) => minuteUrl.test(url)).sort()).toEqual(
+      Object.keys(R8_3_GIIN_MINUTE_SHA256).sort()
+    );
     for (const [url, shas] of shaByUrl) {
-      expect([...shas], url).toEqual([R8_3_GIIN_SOURCE_SHA256[url]]);
+      expect([...shas], url).toEqual([R8_3_GIIN_SOURCE_SHA256[url] ?? R8_3_GIIN_MINUTE_SHA256[url]]);
     }
   });
 
-  it("議決日を書かない（意見書の日付を本会議の議決日にしない）", () => {
-    // 会議録が未公開で、議案ごとの議決日は一次資料から確かめられない。
+  it("12変種すべてが本会議の議決日を示し、hardは採決発言を出典に持つ", () => {
+    expect(giinContents).toHaveLength(12);
     for (const c of giinContents) {
-      const text = `${c.title}\n${c.summary}\n${c.content}`;
-      expect(text, `${c.bill_slug}:${c.difficulty_level}`).not.toMatch(
-        /\d+月\d+日[（(]?[^）)\n]{0,4}[）)]?の\s*本会議で/
-      );
+      const date = c.difficulty_level === "easy" ? "2026年（令和8年）10月15日（木）"
+        : c.difficulty_level === "hard" ? "令和8年10月15日" : "2026年10月15日";
+      expect(c.content).toContain(date);
+      const voteDate = c.difficulty_level === "easy"
+        ? /2026年（令和8年）10月15日（木）の 本会議で 決めました。/
+        : c.difficulty_level === "hard"
+          ? /本会議の議決日は令和8年10月15日である。/
+          : /(?:本会議の議決日は2026年10月15日です。|2026年10月15日の本会議で議決しました。)/;
+      expect(c.content).toMatch(voteDate);
+      if (c.difficulty_level === "hard") {
+        const id = c.bill_slug.endsWith("-11") ? 80 : c.bill_slug.endsWith("-12") ? 88 : 93;
+        expect(c.content).toContain(`council_id=3215&schedule_id=4&minute_id=${id}`);
+      }
+    }
+  });
+
+  it("第11・12号の全難易度が反対理由を未確認事項として開示する", () => {
+    for (const c of giinContents.filter((c) => /-(11|12)$/.test(c.bill_slug))) {
+      expect(c.content).toContain(c.difficulty_level === "easy"
+        ? "反対した 会派の 理由は わかりません。"
+        : "反対した7会派の反対理由");
+    }
+  });
+
+  it("第11号の調査対象・反論を保ち、normalは委員会から本会議の順に示す", () => {
+    for (const level of ["normal", "hard"]) {
+      const c = giinContents.find((c) => c.bill_slug.endsWith("-11") && c.difficulty_level === level)!;
+      expect(c.content).toContain("購入前はほとんど外出しなかった人のうち、購入後に外出機会が増えた人が78%");
+      expect(c.content).toContain("個人が払うべきお金");
+      expect(c.content).toContain("無料なら取りあえずもらおうと考えるため、パスを得る人は増えるに決まっている");
+      const debate = c.content.indexOf("委員会の討論は杉山委員のみ");
+      expect(c.content.indexOf("### 本会議")).toBeGreaterThan(debate);
+      expect(c.content.indexOf("10月15日の本会議で示された")).toBeGreaterThan(c.content.indexOf("### 本会議"));
+    }
+  });
+
+  it("hardの発言リンクは討論と議決に、出典のハッシュは一次資料表に置く", () => {
+    for (const c of giinContents.filter((c) => c.difficulty_level === "hard")) {
+      const table = c.content.split("| 資料 | URL | sha256 |")[1].split("やさしい版")[0];
+      const ids = c.bill_slug.endsWith("-11") ? [117, 119, 121, 122, 124, 10, 78]
+        : c.bill_slug.endsWith("-12") ? [84, 86] : [1, 92, 93];
+      for (const id of ids) {
+        expect(table).toContain(`minute_id=${id} |`);
+        if (/-(11|12)$/.test(c.bill_slug)) {
+          expect(c.content.split("## 5. 討論と議決")[1].split("## 6.")[0]).toContain(`minute_id=${id}`);
+        }
+      }
+    }
+  });
+
+  it("第11・12号は少数意見報告と討論を区別し、反対討論の不在を明記する", () => {
+    for (const c of giinContents.filter((c) => /-(11|12)$/.test(c.bill_slug))) {
+      if (c.difficulty_level === "easy") {
+        expect(c.content).toContain("反対した 会派からの 発言も ありませんでした。");
+      } else {
+        // §4 fixes this sentence for both normal and hard, overriding hard prose style.
+        expect(c.content).toContain("反対した会派からの本会議討論はありませんでした。");
+        expect(c.content).toContain("本会議で討論は行われず、少数意見報告の後に起立採決");
+        expect(c.content).toContain("提出者を代表して");
+        if (c.bill_slug.endsWith("-11")) {
+          expect(c.content).toContain(c.difficulty_level === "hard" ? "反対討論はなかった" : "反対討論はありませんでした");
+          expect(c.content).toContain("のづケン委員");
+        }
+      }
+    }
+  });
+
+  it("見出しの順序を全12変種で固定する", () => {
+    const ordinance: Record<string, string[]> = {
+      easy: ["この議案は 何ですか", "だれが 出しましたか", "何を 足しますか", "いつから 始まりますか", "賛成と 反対の 意見", "この議案は どうなりましたか", "わからない こと"],
+      normal: ["どういう仕組みの話か", "だれが提出したのか", "何が追加されるのか", "いつから始まるのか", "審議の経過", "この議案のゆくえ", "分からないこと"],
+      hard: ["1. 議案の基本情報", "2. 条例の骨子", "3. 概要資料が示す改正の位置づけ", "4. 施行期日と経過措置", "5. 討論と議決", "6. 資料から読み取れない事項", "7. 一次資料一覧"],
+    };
+    const opinion: Record<string, string[]> = {
+      easy: ["この議案は 何ですか", "新しく できる 国の 組織", "なぜ 出したのですか", "国に 求める こと", "だれに 出しましたか", "この議案は どうなりましたか", "わからない こと"],
+      normal: ["意見書が指摘していること", "国に求めていること", "あて先", "この議案のゆくえ", "分からないこと"],
+      hard: ["1. 議案の基本情報", "2. 意見書の本文の要点", "3. 要望事項", "4. 議決", "5. 出典に記載がない事項", "6. 参照した一次資料"],
+    };
+    for (const c of giinContents) {
+      let expected = /-(11|12)$/.test(c.bill_slug) ? ordinance[c.difficulty_level] : opinion[c.difficulty_level];
+      if (c.bill_slug.endsWith("-14") && c.difficulty_level !== "hard") {
+        expected = c.difficulty_level === "easy"
+          ? ["この議案は 何ですか", "なぜ 出したのですか", "東京都に 求める こと", "だれに 出しましたか", "この議案は どうなりましたか", "わからない こと"]
+          : ["意見書が指摘していること", "東京都に求めていること", "あて先", "この議案のゆくえ", "分からないこと"];
+      }
+      expect([...c.content.matchAll(/^## (.+)$/gm)].map((m) => m[1]), `${c.bill_slug}:${c.difficulty_level}`).toEqual(expected);
     }
   });
 
@@ -1071,7 +1185,7 @@ describe("令和8年第3回定例会 議員提出議案第11〜14号の主張台
       const label = `${c.bill_slug}:${c.difficulty_level}`;
       if (c.difficulty_level === "hard") {
         expect(c.content, label).toMatch(
-          /## 5\. (?:資料から読み取れない事項|出典に記載がない事項)/
+          /## (?:6\. 資料から読み取れない事項|5\. 出典に記載がない事項)/
         );
       } else {
         expect(c.content, label).toContain(heading[c.difficulty_level]);
