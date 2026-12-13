@@ -227,7 +227,7 @@ describe("公開状態と解説の整合", () => {
     }
   });
 
-  it("R8-3の議員提出議案第11〜14号は公開するが公開レビューは未了（is_review_completed: false）", () => {
+  it("R8-3の議員提出議案第11〜14号は公開レビュー完了フラグを持つ（is_review_completed: true）", () => {
     const giinBills = bills.filter((b) =>
       /^shinjuku-2026-r3-giin-/.test(b.slug ?? "")
     );
@@ -240,7 +240,7 @@ describe("公開状態と解説の整合", () => {
     ]);
     for (const bill of giinBills) {
       expect(bill.publish_status, bill.slug ?? "").toBe("published");
-      expect(bill.is_review_completed, bill.slug ?? "").toBe(false);
+      expect(bill.is_review_completed, bill.slug ?? "").toBe(true);
     }
   });
 

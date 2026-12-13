@@ -263,10 +263,10 @@ describe("令和8年第3回定例会インベントリ", () => {
     }
   });
 
-  it("議員提出議案4件は解説を公開するが、公開レビューは未了", () => {
+  it("議員提出議案4件は解説を公開し、レビュー完了フラグを持つ", () => {
     for (const item of councilorItems) {
       expect(item.hasPublishableContent, item.officialLabel).toBe(true);
-      expect(item.reviewCompleted, item.officialLabel).toBe(false);
+      expect(item.reviewCompleted, item.officialLabel).toBe(true);
     }
   });
 
@@ -331,7 +331,7 @@ describe("令和8年第3回定例会インベントリ", () => {
     }
   });
 
-  it("議員提出4件を published（レビュー未了）・会期ページ出典・審議結果PDFの議決結果としてDB行へ変換する", () => {
+  it("議員提出4件を published（レビュー完了）・会期ページ出典・審議結果PDFの議決結果としてDB行へ変換する", () => {
     const bills = toR8_3BillInserts(councilorItems);
 
     expect(bills.map((bill) => bill.slug)).toEqual([
@@ -356,7 +356,7 @@ describe("令和8年第3回定例会インベントリ", () => {
       expect(bill).toMatchObject({
         publish_status: "published",
         is_featured: false,
-        is_review_completed: false,
+        is_review_completed: true,
         source_page_url: R8_3_COUNCIL_SESSION_URL,
         decision_source_url: R8_3_COUNCIL_RESULTS_PDF,
       });

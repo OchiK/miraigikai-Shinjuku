@@ -35,9 +35,9 @@ type CouncilSessionInsert =
  * 「可決」は ShinjukuDecision に無いため、R8-2 第9・10号と同じく「原案可決」に写す。
  * 第11・12号の全文PDFは公開されていない。第13・14号の全文は「決議・意見書（令和8年）」
  * ページ（R8_2_COUNCIL_RESOLUTIONS_URL と同じ file08_05_0004020210118_00006.html）のPDF。解説は P5-4 で4件とも作成し、主張台帳
- * （docs/verification/20261021_1241_claim-ledger-r8-3-giin.csv）で一次資料と突合したが、
- * 公開レビューは未了（reviewCompleted: false）。議員提出議案は議決日も提出者も
- * これらの資料に記載がない。
+ * （docs/verification/20261021_1241_claim-ledger-r8-3-giin.csv）で突合し、P5-6で本会議と
+ * 福祉健康委員会の会議録を反映した。独立監査の最終判定PASSを受け、4件をレビュー済み（reviewCompleted: true）として登録した。
+ * 第12号の環境建設委員会会議録は未公開で、全文・提出者全員の一覧等の限界は解説に開示する。
  */
 
 /** 提出議案一覧ページ（会期・件名・全文PDF・概要PDFの出典） */
@@ -457,7 +457,7 @@ export const r8ThirdSessionItems: R8_3SessionItem[] = [
     decisionSourceUrl: R8_3_COUNCIL_RESULTS_PDF,
     sourcePageUrl: R8_3_COUNCIL_SESSION_URL,
     hasPublishableContent: true,
-    reviewCompleted: false,
+    reviewCompleted: true,
   },
   {
     itemType: "giin",
@@ -470,7 +470,7 @@ export const r8ThirdSessionItems: R8_3SessionItem[] = [
     decisionSourceUrl: R8_3_COUNCIL_RESULTS_PDF,
     sourcePageUrl: R8_3_COUNCIL_SESSION_URL,
     hasPublishableContent: true,
-    reviewCompleted: false,
+    reviewCompleted: true,
   },
   // 意見書。全文PDFは「決議・意見書（令和8年）」ページに掲載。識別名（議員提出議案第N号）は
   // 会期ページにしか載らないため、出典ページは会期ページにする。
@@ -486,7 +486,7 @@ export const r8ThirdSessionItems: R8_3SessionItem[] = [
     decisionSourceUrl: R8_3_COUNCIL_RESULTS_PDF,
     sourcePageUrl: R8_3_COUNCIL_SESSION_URL,
     hasPublishableContent: true,
-    reviewCompleted: false,
+    reviewCompleted: true,
   },
   {
     itemType: "giin",
@@ -499,7 +499,7 @@ export const r8ThirdSessionItems: R8_3SessionItem[] = [
     decisionSourceUrl: R8_3_COUNCIL_RESULTS_PDF,
     sourcePageUrl: R8_3_COUNCIL_SESSION_URL,
     hasPublishableContent: true,
-    reviewCompleted: false,
+    reviewCompleted: true,
   },
 ];
 

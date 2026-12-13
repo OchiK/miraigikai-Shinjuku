@@ -7,6 +7,18 @@
 # 会期ページ・用語説明の HTML は 10-21 以降に変わっているので、台帳の再生成にはリポジトリ外の 10-21 取得の保存コピー（確認記録に保存先）を使う。
 set -eu
 SCRIPT_DIR="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
+if [ "${1:-}" = "--minutes-only" ]; then
+  mkdir -p raw pdf
+  for pair in 3215_3 3215_4 3209_1 3209_2; do
+    council="${pair%_*}"
+    schedule="${pair#*_}"
+    curl -sf -X POST 'https://ssp.kaigiroku.net/dnp/search/minutes/get_minute' \
+      -d "tenant_id=211&council_id=$council&schedule_id=$schedule" \
+      -o "raw/minutes_$pair.json"
+  done
+  python3 "$SCRIPT_DIR/extract_minutes_giin.py" raw pdf
+  exit 0
+fi
 mkdir -p pdf
 cd pdf
 for id in 000468947 000468813 000468814; do
@@ -32,3 +44,6 @@ PY
 
 # 用語説明の公式資料も、原本の固定ハッシュを確認してから抽出する。
 python3 "$SCRIPT_DIR/glossary_sources_giin.py" .
+
+# Optional live minutes refresh: sh fetch_sources_giin.sh --minutes-only
+# Rebuilding still requires the saved 10-21 HTML copies and the pinned archive.
