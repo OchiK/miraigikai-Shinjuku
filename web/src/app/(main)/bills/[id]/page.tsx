@@ -8,6 +8,9 @@ import { getLocalizedBill } from "@/features/i18n/server/loaders/get-localized-b
 import { siteConfig } from "@/config/site.config";
 import { env } from "@/lib/env";
 import { routes } from "@/lib/routes";
+import { JsonLdScript } from "@/features/seo/server/components/json-ld-script";
+import { buildBillJsonLd } from "@/features/seo/shared/utils/json-ld";
+import { resolveSiteUrl } from "@/lib/utils/url";
 
 interface BillDetailPageProps {
   params: Promise<{
@@ -100,11 +103,16 @@ export default async function BillDetailPage({ params }: BillDetailPageProps) {
   );
 
   return (
-    <BillDetailLayout
-      bill={bill}
-      currentDifficulty={currentDifficulty}
-      localization={localization}
-      locale={locale}
-    />
+    <>
+      <JsonLdScript
+        data={buildBillJsonLd(resolveSiteUrl(), bill, localization)}
+      />
+      <BillDetailLayout
+        bill={bill}
+        currentDifficulty={currentDifficulty}
+        localization={localization}
+        locale={locale}
+      />
+    </>
   );
 }

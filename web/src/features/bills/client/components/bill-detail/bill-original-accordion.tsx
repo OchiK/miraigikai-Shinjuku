@@ -43,7 +43,9 @@ export function BillOriginalAccordion({
         />
       </CollapsibleTrigger>
 
-      <CollapsibleContent className="pt-4">{children}</CollapsibleContent>
+      <CollapsibleContent forceMount hidden={!isOpen} className="pt-4">
+        {children}
+      </CollapsibleContent>
     </Collapsible>
   );
 }

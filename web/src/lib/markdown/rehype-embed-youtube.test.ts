@@ -32,7 +32,7 @@ https://www.youtube.com/watch?v=dQw4w9WgXcQ
     const output = result.toString();
 
     const expected = `<h1>YouTube動画</h1>
-<iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen class="youtube-embed"></iframe>
+<iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" loading="lazy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen class="youtube-embed"></iframe>
 <p>その他のテキスト</p>`;
 
     expect(normalizeHTML(output)).toBe(normalizeHTML(expected));
@@ -44,7 +44,7 @@ https://www.youtube.com/watch?v=dQw4w9WgXcQ
     const result = await processor.process(input);
     const output = result.toString();
 
-    const expected = `<iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen class="youtube-embed"></iframe>`;
+    const expected = `<iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" loading="lazy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen class="youtube-embed"></iframe>`;
 
     expect(normalizeHTML(output)).toBe(normalizeHTML(expected));
   });
@@ -76,9 +76,9 @@ https://youtu.be/jNQXAC9IVRw`;
     const output = result.toString();
 
     const expected = `<p>最初の動画：</p>
-<iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen class="youtube-embed"></iframe>
+<iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" loading="lazy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen class="youtube-embed"></iframe>
 <p>2番目の動画：</p>
-<iframe src="https://www.youtube.com/embed/jNQXAC9IVRw" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen class="youtube-embed"></iframe>`;
+<iframe src="https://www.youtube.com/embed/jNQXAC9IVRw" loading="lazy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen class="youtube-embed"></iframe>`;
 
     expect(normalizeHTML(output)).toBe(normalizeHTML(expected));
   });
@@ -89,7 +89,7 @@ https://youtu.be/jNQXAC9IVRw`;
     const result = await processor.process(input);
     const output = result.toString();
 
-    const expected = `<iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen class="youtube-embed"></iframe>`;
+    const expected = `<iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" loading="lazy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen class="youtube-embed"></iframe>`;
 
     expect(normalizeHTML(output)).toBe(normalizeHTML(expected));
   });

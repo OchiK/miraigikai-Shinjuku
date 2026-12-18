@@ -16,6 +16,9 @@ import { loadHomeData } from "@/features/bills/server/loaders/load-home-data";
 import { BillsInJapaneseNotice } from "@/features/i18n/client/components/bills-in-japanese-notice";
 import { getLocale } from "@/features/i18n/server/loaders/get-locale";
 import { getUiMessages } from "@/features/i18n/shared/ui-messages";
+import { JsonLdScript } from "@/features/seo/server/components/json-ld-script";
+import { buildHomeJsonLd } from "@/features/seo/shared/utils/json-ld";
+import { resolveSiteUrl } from "@/lib/utils/url";
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
@@ -48,6 +51,7 @@ export default async function Home() {
 
   return (
     <>
+      <JsonLdScript data={buildHomeJsonLd(resolveSiteUrl())} />
       <Hero locale={locale} />
 
       {/* 多言語案内（議案の翻訳を公開していない5言語） */}
