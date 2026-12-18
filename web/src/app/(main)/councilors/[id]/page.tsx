@@ -7,6 +7,9 @@ import { CouncilorDetailSection } from "@/features/councilors/server/components/
 import { getCouncilorById } from "@/features/councilors/server/loaders/get-councilor-by-id";
 import { getLocale } from "@/features/i18n/server/loaders/get-locale";
 import { routes } from "@/lib/routes";
+import { JsonLdScript } from "@/features/seo/server/components/json-ld-script";
+import { buildCouncilorJsonLd } from "@/features/seo/shared/utils/json-ld";
+import { resolveSiteUrl } from "@/lib/utils/url";
 
 type Props = {
   params: Promise<{ id: string }>;
@@ -55,6 +58,7 @@ export default async function CouncilorDetailPage({ params }: Props) {
 
   return (
     <Container className="pt-24 pb-8 md:pt-8">
+      <JsonLdScript data={buildCouncilorJsonLd(resolveSiteUrl(), councilor)} />
       <CouncilorDetailSection
         councilor={councilor}
         activeSession={

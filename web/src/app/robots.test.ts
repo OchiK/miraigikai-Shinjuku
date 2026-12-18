@@ -23,7 +23,7 @@ describe("robots()", () => {
     });
   });
 
-  it("本番環境では公開ページを許可し、api/devを除外してsitemapを指す", () => {
+  it("本番環境では公開ページを許可し、api/dev/previewを除外してsitemapを指す", () => {
     delete process.env.VERCEL_TARGET_ENV;
     process.env.NEXT_PUBLIC_WEB_URL =
       "https://miraigikai-shinjuku-web.vercel.app";
@@ -32,7 +32,7 @@ describe("robots()", () => {
       rules: {
         userAgent: "*",
         allow: "/",
-        disallow: ["/api/", "/dev/"],
+        disallow: ["/api/", "/dev/", "/preview/"],
       },
       sitemap: "https://miraigikai-shinjuku-web.vercel.app/sitemap.xml",
     });

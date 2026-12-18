@@ -15,5 +15,6 @@ https://www.youtube.com/watch?v=safe123`;
     expect(html).not.toContain("malicious.com");
     expect(html).not.toContain("onload");
     expect(html).toContain('src="https://www.youtube.com/embed/safe123"');
+    expect(html).toContain('loading="lazy"');
   });
 });

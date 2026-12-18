@@ -13,7 +13,7 @@ type Props = {
 
 /**
  * 案内ページは5言語だけ。それ以外の locale は存在しないページとして扱い、
- * ほかの存在しないページと同じく app/not-found.tsx でトップへリダイレクトする。
+ * (main)/not-found.tsx で共通の404画面を表示する。
  */
 export const dynamicParams = false;
 
