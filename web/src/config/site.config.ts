@@ -43,7 +43,7 @@ export const siteConfig = {
     terms: "",
     privacy: "",
     faq: "",
-    /** 全国のみらい議会マップ（非公式）。空文字列ならトップのバナーを出さない */
+    /** 全国のみらい議会マップ（非公式）。空文字列ならトップのバナー・メニュー・フッターに出さない */
     miraiGikaiMap: "https://mirai-gikai-map.vercel.app/",
   },
   /**

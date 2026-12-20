@@ -1,6 +1,7 @@
 "use client";
 
 import type { PublicLocale } from "@mirai-gikai/shared/i18n/locales";
+import { ExternalLink } from "lucide-react";
 import type { Route } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -24,9 +25,14 @@ type FooterMessages = UiMessages["footer"];
 interface FooterProps {
   /** 表示言語。省略時は日本語 */
   locale?: PublicLocale;
+  /** 「全国のみらい議会マップ」の遷移先。既定は siteConfig の設定値で、空文字列なら出さない */
+  miraiMapHref?: string;
 }
 
-export function Footer({ locale = "ja" }: FooterProps) {
+export function Footer({
+  locale = "ja",
+  miraiMapHref = siteConfig.externalLinks.miraiGikaiMap,
+}: FooterProps) {
   const pathname = usePathname();
   const { footer } = getUiMessages(locale);
 
@@ -40,7 +46,7 @@ export function Footer({ locale = "ja" }: FooterProps) {
         {siteConfig.features.showTeamMiraiSection && (
           <FooterLogoSection messages={footer} />
         )}
-        <FooterPrimaryLinks messages={footer} />
+        <FooterPrimaryLinks messages={footer} miraiMapHref={miraiMapHref} />
         <FooterGuideLinks />
         <FooterPolicies messages={footer} />
         <FooterCopyright messages={footer} />
@@ -65,26 +71,47 @@ function FooterLogoSection({ messages }: { messages: FooterMessages }) {
   );
 }
 
-function FooterPrimaryLinks({ messages }: { messages: FooterMessages }) {
-  const primaryLinks = getPrimaryLinks(messages);
+function FooterPrimaryLinks({
+  messages,
+  miraiMapHref,
+}: {
+  messages: FooterMessages;
+  miraiMapHref: string;
+}) {
+  const primaryLinks = getPrimaryLinks(messages, miraiMapHref);
   return (
     <nav aria-label={messages.primaryLinksLabel} className="w-full mb-5">
       <ul
         className="
-      flex flex-col items-center gap-3 text-[14px] font-semibold text-mirai-text
+      flex flex-col items-center gap-1 text-[14px] font-semibold text-mirai-text
       md:flex-row md:justify-center md:gap-5
       "
       >
         {primaryLinks.map((link) => (
           <li key={link.label}>
-            <Link
-              href={link.href as Route}
-              target={link.external ? "_blank" : undefined}
-              rel={link.external ? "noreferrer" : undefined}
-              className="transition-colors hover:text-mirai-accent-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mirai-accent"
-            >
-              {link.label}
-            </Link>
+            {link.external ? (
+              <a
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={link.ariaLabel}
+                className="inline-flex min-h-11 items-center gap-1 transition-colors hover:text-mirai-accent-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mirai-accent"
+              >
+                <span>{link.label}</span>
+                <ExternalLink
+                  className="size-3.5 shrink-0"
+                  strokeWidth={2.75}
+                  aria-hidden="true"
+                />
+              </a>
+            ) : (
+              <Link
+                href={link.href as Route}
+                className="inline-flex min-h-11 items-center transition-colors hover:text-mirai-accent-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mirai-accent"
+              >
+                {link.label}
+              </Link>
+            )}
           </li>
         ))}
       </ul>

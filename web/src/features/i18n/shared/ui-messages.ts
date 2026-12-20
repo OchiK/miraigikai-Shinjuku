@@ -147,6 +147,10 @@ export type UiMessages = {
     homeLogoLabel: string;
     top: string;
     aboutSite: string;
+    /** フッターの外部リンク「全国のみらい議会マップ」の表示ラベル */
+    miraiMap: string;
+    /** 新しいタブで開くことを伝える読み上げ名。表示ラベルを含める（WCAG 2.5.3） */
+    miraiMapAriaLabel: string;
     faq: string;
     terms: string;
     privacy: string;
@@ -475,6 +479,8 @@ export const UI_MESSAGES: Record<PublicLocale, UiMessages> = {
       homeLogoLabel: `${siteConfig.siteName} トップページ`,
       top: "TOP",
       aboutSite: `${siteConfig.siteName}とは`,
+      miraiMap: "全国のみらい議会マップ",
+      miraiMapAriaLabel: "全国のみらい議会マップ（新しいタブで開きます）",
       faq: "よくあるご質問",
       terms: "利用規約",
       privacy: "プライバシーポリシー",
@@ -821,6 +827,8 @@ export const UI_MESSAGES: Record<PublicLocale, UiMessages> = {
       homeLogoLabel: `${en.siteName} home page`,
       top: "Home",
       aboutSite: `About ${en.siteName}`,
+      miraiMap: "Mirai Gikai Map",
+      miraiMapAriaLabel: "Nationwide Mirai Gikai Map (opens in a new tab)",
       faq: "FAQ",
       terms: "Terms of Use",
       privacy: "Privacy Policy",

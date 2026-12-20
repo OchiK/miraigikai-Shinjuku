@@ -3,6 +3,8 @@ import "@testing-library/jest-dom/vitest";
 import { render, screen } from "@testing-library/react";
 import { usePathname } from "next/navigation";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { siteConfig } from "@/config/site.config";
+import { getUiMessages } from "@/features/i18n/shared/ui-messages";
 import { Footer } from "./footer";
 
 // usePathname は App Router のコンテキスト外（jsdom）では値を返さない
@@ -59,5 +61,45 @@ describe("Footer", () => {
     vi.mocked(usePathname).mockReturnValue("/bills/abc/interview/chat");
     const { container } = render(<Footer locale="en" />);
     expect(container).toBeEmptyDOMElement();
+  });
+
+  it.each([
+    "ja",
+    "en",
+  ] as const)("%s 表示で全国のみらい議会マップのリンクを新しいタブで安全に開く", (locale) => {
+    const { footer } = getUiMessages(locale);
+    render(<Footer locale={locale} />);
+
+    const link = screen.getByRole("link", { name: footer.miraiMapAriaLabel });
+    expect(link).toHaveTextContent(footer.miraiMap);
+    expect(link).toHaveAttribute(
+      "href",
+      siteConfig.externalLinks.miraiGikaiMap
+    );
+    expect(link).toHaveAttribute("target", "_blank");
+    expect(link).toHaveAttribute("rel", "noopener noreferrer");
+    expect(link).toHaveClass("min-h-11");
+  });
+
+  it.each([
+    "ja",
+    "en",
+  ] as const)("%s 表示で読み上げ名が表示ラベルを含む", (locale) => {
+    const { footer } = getUiMessages(locale);
+
+    expect(footer.miraiMapAriaLabel).toContain(footer.miraiMap);
+  });
+
+  it("URL が空文字列なら全国のみらい議会マップのリンクを出さない", () => {
+    const { footer } = getUiMessages("ja");
+    render(<Footer locale="ja" miraiMapHref="" />);
+
+    expect(
+      screen.queryByRole("link", { name: footer.miraiMapAriaLabel })
+    ).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: footer.top })).toHaveAttribute(
+      "href",
+      "/"
+    );
   });
 });

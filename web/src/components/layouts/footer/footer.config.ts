@@ -6,6 +6,7 @@ export type FooterLink = {
   label: string;
   href: string;
   external?: boolean;
+  ariaLabel?: string;
 };
 
 export type FooterPolicyLink = {
@@ -16,12 +17,25 @@ export type FooterPolicyLink = {
 
 type FooterMessages = UiMessages["footer"];
 
-export function getPrimaryLinks(messages: FooterMessages): FooterLink[] {
+export function getPrimaryLinks(
+  messages: FooterMessages,
+  miraiMapHref: string = siteConfig.externalLinks.miraiGikaiMap
+): FooterLink[] {
   return [
     {
       label: messages.top,
       href: routes.home(),
     },
+    ...(miraiMapHref
+      ? [
+          {
+            label: messages.miraiMap,
+            href: miraiMapHref,
+            external: true,
+            ariaLabel: messages.miraiMapAriaLabel,
+          },
+        ]
+      : []),
     ...(siteConfig.externalLinks.aboutNote
       ? [
           {
