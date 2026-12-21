@@ -62,11 +62,14 @@ def load_sources():
     src = Path(os.environ.get('SRC_DIR', DEFAULT_SRC))
     dec_src = Path(os.environ.get('DEC_SRC_DIR', DEFAULT_DEC_SRC))
     dec_pdf = Path(os.environ.get('DEC_PDF_DIR', DEFAULT_DEC_PDF))
+    track2b = Path(os.environ.get('TRACK2B_DIR', '/Users/ken/antigravity/miraikaigi-shinjuku-backups/20261221-r8-4-track2b'))
     texts = {}
     for key, (_, name, expected) in SOURCES.items():
-        ext = '.html' if key in ('SUB', 'SES', 'SUB2', 'SES2', 'DEC', 'IDX') else '.pdf'
+        ext = '.html' if key in ('SUB', 'SES', 'SUB2', 'SES2', 'DEC', 'IDX', 'SES3', 'RES') else '.pdf'
         directory = (dec_src if key in ('DEC', 'IDX', 'SUB2', 'SES2') else
                      dec_pdf if key in ('OB2', 'OJ2') or re.fullmatch(r'P1(?:0[0-9]|1[0-6])', key) else src)
+        if key in ('VOTE', 'SES3', 'RES', 'OP18', 'OP19', 'OP20'):
+            directory = track2b / ('html' if ext == '.html' else 'pdf')
         path = directory / (name + ext)
         actual = hashlib.sha256(path.read_bytes()).hexdigest()
         if actual != expected:
@@ -74,6 +77,10 @@ def load_sources():
         if ext == '.pdf':
             texts[key] = [subprocess.check_output(['pdftotext', *opts, str(path), '-']).decode()
                           for opts in ([], ['-layout'])]
+            if key == 'VOTE':
+                extractor = Path(__file__).resolve().parents[4] / 'packages/seed/main/extract-faction-stances.py'
+                table = json.loads(subprocess.check_output(['python3', str(extractor), str(path)]))
+                texts[key].extend(' '.join([r['title'], r['overview'], r['marks'], r['result'], *r.get('notes', {}).values()]) for r in table['rows'])
             if key == 'OJ2':
                 texts[key].insert(0, ordinance_columns(path))
         else:
@@ -81,6 +88,14 @@ def load_sources():
             from html import unescape
             html = path.read_text()
             texts[key] = [unescape(re.sub('<[^>]+>', ' ', html))]
+            if key == 'DEC':
+                heading = '令和8年第4回区議会定例会議決結果'
+                if norm(heading) not in norm(texts[key][0]):
+                    raise ValueError('DEC: required decisions heading missing')
+                # Contextual excerpts bind the page heading to one physical table row.
+                # Keep new-bill excerpts contiguous within this structured extraction.
+                texts[key].extend(heading + ' ' + unescape(re.sub('<[^>]+>', ' ', row))
+                                  for row in re.findall(r'<tr\b[^>]*>(.*?)</tr>', html, re.S | re.I))
     return texts
 
 def build(contents, bills, texts):
@@ -109,6 +124,8 @@ def build(contents, bills, texts):
                     key, section, excerpt, verdict = b['main'], '出典に記載がない事項', NO_SOURCE_NOTE, 'needs_source'
                 elif fact == 'decisions_absence':
                     key, section, excerpt, verdict = 'DEC', '出典に記載がない事項', NO_SOURCE_NOTE, 'needs_source'
+                elif fact == 'vote_absence':
+                    key, section, excerpt, verdict = 'VOTE', '出典に記載がない事項', NO_SOURCE_NOTE, 'needs_source'
                 elif fact not in b['facts']:
                     errors.append(f'{cid}: unknown fact {fact}')
                     continue
@@ -124,9 +141,12 @@ def build(contents, bills, texts):
                         from numcheck import overview_section
                         extracts = evidence_texts if key == 'OB2' else [evidence_texts[0], evidence_texts[-1]]
                         evidence_texts = [overview_section(t, int(b['main'][1:])) for t in extracts]
-                    fragments = ([norm(excerpt)] if re.fullmatch(r'P1(?:0[0-9]|1[0-6])', b['main'])
+                    fragments = ([norm(excerpt)] if key != 'VOTE' and re.fullmatch(r'P1(?:0[0-9]|1[0-6])', b['main'])
                                  else [norm(x) for x in excerpt.split('…') if norm(x)])
-                    if not fragments or not all(any(fr in norm(t) for t in evidence_texts) for fr in fragments):
+                    matches = (any(all(fr in norm(t) for fr in fragments) for t in evidence_texts[2:])
+                               if key == 'VOTE' and fact != 'refVOTE'
+                               else all(any(fr in norm(t) for t in evidence_texts) for fr in fragments))
+                    if not fragments or not matches:
                         errors.append(f'{cid}: excerpt not found in {key}: {excerpt}')
                 if re.fullmatch(r'P1(?:0[0-9]|1[0-6])', b['main']) and len(excerpt) > 200:
                     errors.append(f'{cid}: new excerpt exceeds 200 characters ({len(excerpt)})')

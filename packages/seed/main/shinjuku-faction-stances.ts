@@ -60,6 +60,11 @@ export type SeedBillVotes = {
   titleInSource: string;
   /** R8_2_VOTE_COLUMNS の順に ○（賛成）/ ×（反対）を並べたもの */
   marks: string;
+  /** 記号に添えられた原資料の注記（DBには投入しない）。 */
+  notes?: Partial<Record<string, string>>;
+  /** 結合された件名セルは概要の施設名・指定先で一意に識別する。 */
+  identifyBy?: readonly string[];
+  result?: string;
 };
 
 // 表の全27件。並びは表のとおり（区長提出議案23件のあとに議員提出議案4件で、
@@ -280,6 +285,7 @@ export const r8_1BillVotes: SeedBillVotes[] = [
   },
   {
     billKey: r8_1GianKey(41),
+    notes: { "民無ク": "1人反対" },
     titleInSource: "新宿区国民健康保険条例の一部を改正する条例",
     marks: "○○×○○○○×",
   },
@@ -727,7 +733,7 @@ export function toFactionStanceImportRows(
 /** extract-faction-stances.py が出す「議案の概要と審議結果」の表 */
 export type ExtractedStanceTable = {
   headings: string[];
-  rows: { title: string; marks: string; result: string }[];
+  rows: { title: string; marks: string; result: string; notes?: Partial<Record<string, string>>; overview?: string }[];
 };
 
 /** 同意1件と諮問第1〜3号（結合1行）は解説未作成のため除外する。 */
@@ -773,7 +779,7 @@ export function dropUnseededRows(
 
 /**
  * PDFから読んだ表と seed を1行ずつ比べ、食い違いを文章で返す（無ければ空配列）。
- * 区長提出議案は表の先頭から seed と同じ並びで載っている前提で、行の位置で突き合わせる。
+ * 件名を持つ行は位置・件名を照合する。R8-4の結合件名行は固定した施設・指定先で一意に照合する。
  */
 export function compareStanceTable(
   table: ExtractedStanceTable,
@@ -788,12 +794,19 @@ export function compareStanceTable(
     );
   }
   billVotes.forEach((bill, i) => {
-    const row = table.rows[i];
-    if (!row) {
-      problems.push(`${bill.billKey}: PDFに${i + 1}行目がない`);
+    const frozen = R8_4_FACILITY_IDENTITIES[bill.billKey];
+    if (frozen && JSON.stringify(bill.identifyBy) !== JSON.stringify(frozen)) {
+      problems.push(`${bill.billKey}: 施設・指定先の固定識別子が違う`);
+    }
+    const matches = bill.identifyBy
+      ? table.rows.filter((row) => bill.identifyBy?.every((part) => row.overview?.normalize("NFKC").includes(part.normalize("NFKC"))))
+      : [table.rows[i]].filter(Boolean);
+    if (matches.length !== 1) {
+      problems.push(`${bill.billKey}: PDFの一致行が${matches.length}件（1件のはず）`);
       return;
     }
-    if (row.title !== bill.titleInSource) {
+    const row = matches[0];
+    if (!bill.identifyBy && row.title !== bill.titleInSource) {
       problems.push(
         `${bill.billKey}: 議案名が違う\n  PDF : ${row.title}\n  seed: ${bill.titleInSource}`
       );
@@ -803,6 +816,460 @@ export function compareStanceTable(
         `${bill.billKey}: 賛否が違う PDF=${row.marks} seed=${bill.marks}（${row.title}）`
       );
     }
+    const notes = (value: Partial<Record<string, string>> = {}) =>
+      JSON.stringify(Object.entries(value).sort(([a], [b]) => a.localeCompare(b)));
+    if (notes(row.notes) !== notes(bill.notes)) {
+      problems.push(`${bill.billKey}: 注記が違う PDF=${notes(row.notes)} seed=${notes(bill.notes)}`);
+    }
+    if (bill.result && row.result !== bill.result) {
+      problems.push(`${bill.billKey}: 議決結果が違う PDF=${row.result} seed=${bill.result}`);
+    }
   });
   return problems;
 }
+
+// 2026-12-21保存の000473494.pdf。表の順・注記を保持する。
+export const R8_4_VOTE_COLUMNS = [
+  {
+    heading: "自参ク",
+    nameAtVote: "自民・参政クラブ",
+  },
+  {
+    heading: "公明",
+    nameAtVote: "新宿区議会公明党",
+  },
+  {
+    heading: "共産",
+    nameAtVote: "日本共産党新宿区議会議員団",
+  },
+  {
+    heading: "新宿会",
+    nameAtVote: "新宿未来の会",
+  },
+  {
+    heading: "民無ク",
+    nameAtVote: "立憲民主党・無所属クラブ",
+  },
+  {
+    heading: "維新",
+    nameAtVote: "日本維新の会・新宿区議団",
+  },
+  {
+    heading: "現役",
+    nameAtVote: "現役世代に優しい新宿",
+  },
+  {
+    heading: "いのち",
+    nameAtVote: "いのちの党 新宿",
+  },
+  {
+    heading: "新立憲",
+    nameAtVote: "新宿区議会立憲フォーラム",
+  },
+] as const;
+
+export const R8_4_FACILITY_IDENTITIES: Readonly<
+  Record<string, readonly string[]>
+> = {
+  "shinjuku-2026-r4-gian-86": [
+    "新宿ＮＰＯ協働推進センター",
+    "街活性室・クリアソン新宿共同事業体",
+  ],
+  "shinjuku-2026-r4-gian-87": [
+    "四谷地域センター",
+    "四谷地域センター運営委員会",
+  ],
+  "shinjuku-2026-r4-gian-88": [
+    "牛込簞笥地域センター",
+    "牛込簞笥地域センター管理運営委員会",
+  ],
+  "shinjuku-2026-r4-gian-89": [
+    "榎町地域センター",
+    "榎町地域センター管理運営委員会",
+  ],
+  "shinjuku-2026-r4-gian-90": [
+    "若松地域センター",
+    "若松地域センター管理運営委員会",
+  ],
+  "shinjuku-2026-r4-gian-91": [
+    "大久保地域センター",
+    "大久保地域センター管理運営委員会",
+  ],
+  "shinjuku-2026-r4-gian-92": [
+    "戸塚地域センター",
+    "戸塚地域センター管理運営委員会",
+  ],
+  "shinjuku-2026-r4-gian-93": [
+    "落合第一地域センター",
+    "落合第一地域センター管理運営委員会",
+  ],
+  "shinjuku-2026-r4-gian-94": [
+    "落合第二地域センター",
+    "落合第二地域センター管理運営委員会",
+  ],
+  "shinjuku-2026-r4-gian-95": [
+    "柏木地域センター",
+    "柏木地域センター管理運営委員会",
+  ],
+  "shinjuku-2026-r4-gian-96": [
+    "角筈地域センター",
+    "角筈地域センター管理運営委員会",
+  ],
+  "shinjuku-2026-r4-gian-97": [
+    "あゆみの家",
+    "社会福祉法人新宿区障害者福祉協会",
+  ],
+  "shinjuku-2026-r4-gian-98": [
+    "百人町地域交流館",
+    "百人町児童館",
+    "株式会社ポピンズエデュケア",
+  ],
+  "shinjuku-2026-r4-gian-99": [
+    "区民ギャラリー",
+    "環境",
+    "特定非営利活動法人新宿環境活動ネット",
+  ],
+};
+
+export const r8_4BillVotes: SeedBillVotes[] = [
+  {
+    billKey: "shinjuku-2026-r4-gian-81",
+    titleInSource: "令和8年度新宿区一般会計補正予算（第6号）",
+    marks: "○○○○○○○○○",
+    result: "可決",
+  },
+  {
+    billKey: "shinjuku-2026-r4-gian-100",
+    titleInSource: "令和8年度新宿区一般会計補正予算（第7号）",
+    marks: "○○○○○○○○○",
+    result: "可決",
+    notes: {
+      新宿会: "1人棄権",
+    },
+  },
+  {
+    billKey: "shinjuku-2026-r4-gian-82",
+    titleInSource: "令和8年度新宿区国民健康保険特別会計補正予算（第2号）",
+    marks: "○○○○○○○○○",
+    result: "可決",
+  },
+  {
+    billKey: "shinjuku-2026-r4-gian-101",
+    titleInSource: "令和8年度新宿区国民健康保険特別会計補正予算（第3号）",
+    marks: "○○○○○○○○○",
+    result: "可決",
+    notes: {
+      新宿会: "1人棄権",
+    },
+  },
+  {
+    billKey: "shinjuku-2026-r4-gian-102",
+    titleInSource: "令和8年度新宿区介護保険特別会計補正予算（第3号）",
+    marks: "○○○○○○○○○",
+    result: "可決",
+    notes: {
+      新宿会: "1人棄権",
+    },
+  },
+  {
+    billKey: "shinjuku-2026-r4-gian-103",
+    titleInSource: "令和8年度新宿区後期高齢者医療特別会計補正予算（第2号）",
+    marks: "○○○○○○○○○",
+    result: "可決",
+    notes: {
+      新宿会: "1人棄権",
+    },
+  },
+  {
+    billKey: "shinjuku-2026-r4-gian-83",
+    titleInSource: "新宿区次世代育成協議会条例の一部を改正する等の条例",
+    marks: "○○×○○○○×○",
+    result: "可決",
+  },
+  {
+    billKey: "shinjuku-2026-r4-gian-84",
+    titleInSource:
+      "新宿区リサイクル及び一般廃棄物の処理に関する条例の一部を改正する条例",
+    marks: "○○×○○○○×○",
+    result: "可決",
+  },
+  {
+    billKey: "shinjuku-2026-r4-gian-104",
+    titleInSource:
+      "新宿区議会議員の議員報酬及び費用弁償等に関する条例の一部を改正する条例",
+    marks: "○○×○○×○×○",
+    result: "可決",
+    notes: {
+      新宿会: "1人棄権",
+    },
+  },
+  {
+    billKey: "shinjuku-2026-r4-gian-105",
+    titleInSource: "新宿区長及び副区長の給料等及び旅費条例の一部を改正する条例",
+    marks: "○○×○○×○×○",
+    result: "可決",
+    notes: {
+      新宿会: "1人棄権",
+    },
+  },
+  {
+    billKey: "shinjuku-2026-r4-gian-106",
+    titleInSource: "新宿区監査委員の給料等に関する条例の一部を改正する条例",
+    marks: "○○○○○○○○○",
+    result: "可決",
+    notes: {
+      新宿会: "1人棄権",
+    },
+  },
+  {
+    billKey: "shinjuku-2026-r4-gian-107",
+    titleInSource:
+      "新宿区選挙管理委員会の委員等の報酬及び費用弁償に関する条例の一部を改正する条例",
+    marks: "○○○○○○○○○",
+    result: "可決",
+    notes: {
+      新宿会: "1人棄権",
+    },
+  },
+  {
+    billKey: "shinjuku-2026-r4-gian-108",
+    titleInSource:
+      "新宿区教育委員会教育長の給料等及び勤務等に関する条例の一部を改正する条例",
+    marks: "○○○○○○○○○",
+    result: "可決",
+    notes: {
+      新宿会: "1人棄権",
+    },
+  },
+  {
+    billKey: "shinjuku-2026-r4-gian-109",
+    titleInSource:
+      "新宿区教育委員会の委員の報酬及び費用弁償に関する条例の一部を改正する条例",
+    marks: "○○○○○○○○○",
+    result: "可決",
+    notes: {
+      新宿会: "1人棄権",
+    },
+  },
+  {
+    billKey: "shinjuku-2026-r4-gian-110",
+    titleInSource: "新宿区職員の給与に関する条例の一部を改正する条例",
+    marks: "○○○○○○○○○",
+    result: "可決",
+    notes: {
+      新宿会: "1人棄権",
+    },
+  },
+  {
+    billKey: "shinjuku-2026-r4-gian-111",
+    titleInSource:
+      "新宿区一般職の任期付職員の採用及び給与の特例に関する条例の一部を改正する条例",
+    marks: "○○○○○○○○○",
+    result: "可決",
+    notes: {
+      新宿会: "1人棄権",
+    },
+  },
+  {
+    billKey: "shinjuku-2026-r4-gian-112",
+    titleInSource:
+      "新宿区会計年度任用職員の給与及び費用弁償に関する条例の一部を改正する条例",
+    marks: "○○○○○○○○○",
+    result: "可決",
+    notes: {
+      新宿会: "1人棄権",
+    },
+  },
+  {
+    billKey: "shinjuku-2026-r4-gian-113",
+    titleInSource:
+      "新宿区職員の勤務時間、休日、休暇等に関する条例の一部を改正する条例",
+    marks: "○○○○○○○○○",
+    result: "可決",
+  },
+  {
+    billKey: "shinjuku-2026-r4-gian-114",
+    titleInSource: "新宿区幼稚園教育職員の給与に関する条例の一部を改正する条例",
+    marks: "○○○○○○○○○",
+    result: "可決",
+    notes: {
+      新宿会: "1人棄権",
+    },
+  },
+  {
+    billKey: "shinjuku-2026-r4-gian-115",
+    titleInSource:
+      "新宿区幼稚園教育職員の給与等に関する特別措置に関する条例の一部を改正する条例",
+    marks: "○○○○○○○○○",
+    result: "可決",
+  },
+  {
+    billKey: "shinjuku-2026-r4-gian-116",
+    titleInSource:
+      "新宿区幼稚園教育職員の勤務時間、休日、休暇等に関する条例の一部を改正する条例",
+    marks: "○○○○○○○○○",
+    result: "可決",
+  },
+  {
+    billKey: "shinjuku-2026-r4-gian-85",
+    titleInSource:
+      "新宿区立四谷小学校及び四谷子ども園機械設備改修その他工事請負契約",
+    marks: "○○○○○○○○○",
+    result: "可決",
+  },
+  {
+    billKey: "shinjuku-2026-r4-gian-86",
+    titleInSource: "公の施設の指定管理者の指定について",
+    marks: "○○○○○○○○○",
+    result: "可決",
+    identifyBy: [
+      "新宿ＮＰＯ協働推進センター",
+      "街活性室・クリアソン新宿共同事業体",
+    ],
+  },
+  {
+    billKey: "shinjuku-2026-r4-gian-87",
+    titleInSource: "公の施設の指定管理者の指定について",
+    marks: "○○○○○○○○○",
+    result: "可決",
+    identifyBy: ["四谷地域センター", "四谷地域センター運営委員会"],
+  },
+  {
+    billKey: "shinjuku-2026-r4-gian-88",
+    titleInSource: "公の施設の指定管理者の指定について",
+    marks: "○○○○○○○○○",
+    result: "可決",
+    identifyBy: ["牛込簞笥地域センター", "牛込簞笥地域センター管理運営委員会"],
+  },
+  {
+    billKey: "shinjuku-2026-r4-gian-89",
+    titleInSource: "公の施設の指定管理者の指定について",
+    marks: "○○○○○○○○○",
+    result: "可決",
+    identifyBy: ["榎町地域センター", "榎町地域センター管理運営委員会"],
+  },
+  {
+    billKey: "shinjuku-2026-r4-gian-90",
+    titleInSource: "公の施設の指定管理者の指定について",
+    marks: "○○○○○○○○○",
+    result: "可決",
+    identifyBy: ["若松地域センター", "若松地域センター管理運営委員会"],
+  },
+  {
+    billKey: "shinjuku-2026-r4-gian-91",
+    titleInSource: "公の施設の指定管理者の指定について",
+    marks: "○○○○○○○○○",
+    result: "可決",
+    identifyBy: ["大久保地域センター", "大久保地域センター管理運営委員会"],
+  },
+  {
+    billKey: "shinjuku-2026-r4-gian-92",
+    titleInSource: "公の施設の指定管理者の指定について",
+    marks: "○○○○○○○○○",
+    result: "可決",
+    identifyBy: ["戸塚地域センター", "戸塚地域センター管理運営委員会"],
+  },
+  {
+    billKey: "shinjuku-2026-r4-gian-93",
+    titleInSource: "公の施設の指定管理者の指定について",
+    marks: "○○○○○○○○○",
+    result: "可決",
+    identifyBy: ["落合第一地域センター", "落合第一地域センター管理運営委員会"],
+  },
+  {
+    billKey: "shinjuku-2026-r4-gian-94",
+    titleInSource: "公の施設の指定管理者の指定について",
+    marks: "○○○○○○○○○",
+    result: "可決",
+    identifyBy: ["落合第二地域センター", "落合第二地域センター管理運営委員会"],
+  },
+  {
+    billKey: "shinjuku-2026-r4-gian-95",
+    titleInSource: "公の施設の指定管理者の指定について",
+    marks: "○○○○○○○○○",
+    result: "可決",
+    identifyBy: ["柏木地域センター", "柏木地域センター管理運営委員会"],
+  },
+  {
+    billKey: "shinjuku-2026-r4-gian-96",
+    titleInSource: "公の施設の指定管理者の指定について",
+    marks: "○○○○○○○○○",
+    result: "可決",
+    identifyBy: ["角筈地域センター", "角筈地域センター管理運営委員会"],
+  },
+  {
+    billKey: "shinjuku-2026-r4-gian-97",
+    titleInSource: "公の施設の指定管理者の指定について",
+    marks: "○○○○○○○○○",
+    result: "可決",
+    identifyBy: ["あゆみの家", "社会福祉法人新宿区障害者福祉協会"],
+  },
+  {
+    billKey: "shinjuku-2026-r4-gian-98",
+    titleInSource: "公の施設の指定管理者の指定について",
+    marks: "○○○○○○××○",
+    result: "可決",
+    identifyBy: [
+      "百人町地域交流館",
+      "百人町児童館",
+      "株式会社ポピンズエデュケア",
+    ],
+  },
+  {
+    billKey: "shinjuku-2026-r4-gian-99",
+    titleInSource: "公の施設の指定管理者の指定について",
+    marks: "○○○○○○○○○",
+    result: "可決",
+    identifyBy: [
+      "区民ギャラリー",
+      "環境",
+      "特定非営利活動法人新宿環境活動ネット",
+    ],
+  },
+  {
+    billKey: "shinjuku-2026-r4-giin-15",
+    titleInSource: "新宿区立学校における学用品の給付に関する条例",
+    marks: "××○××××○×",
+    result: "否決",
+  },
+  {
+    billKey: "shinjuku-2026-r4-giin-16",
+    titleInSource: "新宿区立学校における修学旅行費の無償化に関する条例",
+    marks: "××○××××○×",
+    result: "否決",
+  },
+  {
+    billKey: "shinjuku-2026-r4-giin-17",
+    titleInSource: "新宿区議会の個人情報の保護に関する条例の一部を改正する条例",
+    marks: "○○○○○○○○○",
+    result: "可決",
+  },
+  {
+    billKey: "shinjuku-2026-r4-giin-18",
+    titleInSource: "火葬場の整備等に対する国の財政支援を求める意見書",
+    marks: "○○○○○○○○○",
+    result: "可決",
+  },
+  {
+    billKey: "shinjuku-2026-r4-giin-19",
+    titleInSource:
+      "地方公共団体の情報システム標準化に伴うセキュリティ対策の強化を求める意見書",
+    marks: "○○○○○○○○○",
+    result: "可決",
+  },
+  {
+    billKey: "shinjuku-2026-r4-giin-20",
+    titleInSource:
+      "医療的ケア児ならびに重症心身障害児者を社会全体で温かく守るための支援の充実を求める意見書",
+    marks: "○○○○○○○○○",
+    result: "可決",
+  },
+];
+
+export const R8_4_UNSEEDED_ROWS = {
+  titles: [
+    "新宿区名誉区民選定の同意について",
+    "人権擁護委員候補者の推薦に関する意見の聴取について",
+  ],
+  tableRows: 44,
+};

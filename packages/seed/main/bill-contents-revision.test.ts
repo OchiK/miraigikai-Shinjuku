@@ -1,3 +1,4 @@
+import { validateVoteText, VOTE_ABSENCE, voteText, unknownSection, statusSection } from "./r8-4-vote-text";
 import { billContentsR8_4 } from "./bill-contents-r8-4-data";
 import {
   buildR8_4ItemKey,
@@ -128,7 +129,10 @@ const R8_4_CLAIM_LEDGER_PATH = ledgerPath(
   "../../../docs/verification/20261202_1500_claim-ledger-r8-4.csv"
 );
 
+const R8_4_GIIN_CLAIM_LEDGER_PATH = ledgerPath("../../../docs/verification/20261221_1800_claim-ledger-r8-4-giin.csv");
+
 const CLAIM_LEDGER_PATHS = [
+  R8_4_GIIN_CLAIM_LEDGER_PATH,
   R8_4_CLAIM_LEDGER_PATH,
   ...NORMAL_CLAIM_LEDGER_PATHS,
   EASY_CLAIM_LEDGER_PATH,
@@ -192,6 +196,41 @@ function contentSha256(c: {
     .digest("hex");
 }
 
+describe("R8-4議員提出議案の台帳", () => {
+  const pins: Record<string, string> = {
+    "https://www.city.shinjuku.lg.jp/content/000473494.pdf": "b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19",
+    // Filled from the archived bytes; never use SES/SES2 for these new claims.
+    "https://www.city.shinjuku.lg.jp/kusei/gikai01_00123620210909_00010.html": "be13a80da627976ea01948d6fc1b4a2caa32ea1052c0c5a1d8cc61626f95f0c8",
+    "https://www.city.shinjuku.lg.jp/content/000473047.pdf": "e8ec976c7da6f26363d46c160ee30427241319a769029780ac3028e462fed14d",
+    "https://www.city.shinjuku.lg.jp/content/000473048.pdf": "06de06a63de1404792bf90de57da924015715c1ededfb5039b5c2f14cb30f9ff",
+    "https://www.city.shinjuku.lg.jp/content/000473049.pdf": "1edba72d9da670833bb2800f115a83dde94829472844a627be4c2fdb23e4c954",
+  };
+  it("18変種をBOM/CRLF・全文章・固定出典・本文ハッシュで結ぶ", () => {
+    const bytes=readFileSync(R8_4_GIIN_CLAIM_LEDGER_PATH);
+    expect([...bytes.subarray(0,3)]).toEqual([239,187,191]);
+    expect(bytes.toString().replace(/\r\n/g, "")).not.toMatch(/[\r\n]/);
+    const rows=readLedger(R8_4_GIIN_CLAIM_LEDGER_PATH);
+    const contents=billContentsWithBillSlug.filter(c=>c.bill_slug.startsWith("shinjuku-2026-r4-giin-"));
+    expect(contents).toHaveLength(18);
+    expect(new Set(rows.map(r=>r.claim_id)).size).toBe(rows.length);
+    for(const c of contents){
+      const matched=rows.filter(r=>r.item_key===c.bill_slug&&r.difficulty===c.difficulty_level);
+      expect(matched.length).toBeGreaterThan(0);
+      for(const row of matched){
+        expect(row.reviewed_content_sha256).toBe(contentSha256(c));
+        expect(row.source_sha256).toBe(pins[row.source_url]);
+        expect(["supported","needs_source"]).toContain(row.verdict);
+        if(row.verdict==="needs_source")expect(row.page_or_section).toBe("出典に記載がない事項");
+      }
+      for(const field of ["title","summary","content"] as const){
+        const expected=c[field].replace(/\s/g, "");
+        expect(matched.filter(r=>r.content_field===field).every(r=>expected.includes(r.final_claim.replace(/\s/g, "")))).toBe(true);
+      }
+    }
+    expect(validateVoteText(contents)).toEqual([]);
+  });
+});
+
 describe("解説の内容ハッシュ", () => {
   it("台帳が突合した本文から変わっていない", () => {
     const reviewedContentSha256 = reviewedContentHashesFromLedger();
@@ -219,7 +258,7 @@ describe("解説の内容ハッシュ", () => {
       .sort();
 
     expect(unpinned).toEqual([]);
-    expect(Object.keys(pinned)).toHaveLength(411);
+    expect(Object.keys(pinned)).toHaveLength(429);
   });
 
   it("台帳に載っている変種はすべて実在する", () => {
@@ -3729,6 +3768,7 @@ const R8_4_DECISIONS_SHA256 =
 const R8_4_COUNCIL_INDEX_URL =
   "https://www.city.shinjuku.lg.jp/kusei/file08_00015.html";
 const R8_4_SOURCE_PINS: Record<string, string> = {
+  "https://www.city.shinjuku.lg.jp/content/000473494.pdf": "b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19",
   [R8_4_DECISIONS_URL]: R8_4_DECISIONS_SHA256,
   [R8_4_COUNCIL_INDEX_URL]:
     "ed474107c364be7378162a8dc640baa2b5e777a0ddcdcbc51473776eda24402a",
@@ -3834,7 +3874,7 @@ function r8_4ExpectedSourcePin(itemKey: string, url: string): string {
 const R8_4_BUDGET_NUMBERS = new Set([81, 82, 100, 101, 102, 103]);
 
 const r8_4Published = r8FourthSessionItems.filter(
-  (item) => item.hasPublishableContent
+  (item) => item.hasPublishableContent && item.itemType === "gian"
 );
 const R8_4_BUDGET_HEADINGS = {
   easy: [
@@ -3896,19 +3936,19 @@ const R8_4_STATUS_LINES = {
     "12月11日（金）に 終わりました。",
     "区の 議決結果の ページで 確かめました。",
     "その ページは 2026年（令和8年）12月11日（金）に 更新されました。",
-    "決まった 日と、会派ごとの 賛成・反対は、その ページに 書いて ありません。",
+    VOTE_ABSENCE.easy,
   ],
   normal: [
     "令和8年第4回定例会に提出された議案です。",
     "会期は令和8年11月27日から令和8年12月11日まででした。",
     "区の議決結果ページ（令和8年12月11日更新）によると、原案可決されました。",
-    "議決日と会派ごとの賛否は、このページに載っていません。",
+    VOTE_ABSENCE.normal,
   ],
   hard: [
     "令和8年第4回定例会に提出された議案である。",
     "会期は令和8年11月27日から令和8年12月11日までであった。",
     "議決結果ページ（最終更新日 令和8年12月11日）によると、「原案可決」と議決された。",
-    "議決日と会派ごとの賛否は議決結果ページに記載がない。",
+    VOTE_ABSENCE.hard,
   ],
 };
 
@@ -3928,22 +3968,13 @@ describe("令和8年第4回定例会の公開対象の解説", () => {
         .sort()
     );
   });
-  it("審議状況と議決結果の出典を除く全57変種は公開時の版と一致する", () => {
-    const protectedFields = billContentsR8_4
-      .filter((c) => Number(c.bill_slug.split("-").at(-1)) <= 99)
-      .map((c) => [
-        c.bill_slug,
-        c.difficulty_level,
-        c.title,
-        c.summary,
-        c.content
-          .replace(r8_4Status(c), "")
-          .replace(`\n\n${R8_4_DECISIONS_REFERENCE}`, ""),
-      ]);
-    // d522a08 の57変種から審議状況の本文だけを除いた値。
-    expect(
-      createHash("sha256").update(JSON.stringify(protectedFields)).digest("hex")
-    ).toBe("bc33f45508b61d59bf8e5098408188df21305c68422b973c5045200cd7e8e8a6");
+  it("全108変種のtitle・summary・保護本文は開始コミットと一致する", () => {
+    const protectedFields = billContentsR8_4.map((c) => [c.bill_slug, c.difficulty_level, c.title, c.summary,
+      c.content.replace(statusSection(c.content, c.difficulty_level), "")
+        .replace(unknownSection(c.content), "")
+        .replace(/^## (?:6\. 一次資料一覧|出典)[\s\S]*$/m, "").trimEnd()]);
+    expect(createHash("sha256").update(JSON.stringify(protectedFields)).digest("hex"))
+      .toBe("c9133070f3fa3699b9b2134cde9e8b50fd2490175f45cee53e9c2db2123960e5");
   });
   it.each(
     billContentsR8_4
@@ -3966,7 +3997,8 @@ describe("令和8年第4回定例会の公開対象の解説", () => {
     expect(
       unknown.split("\n").filter((line) => line.startsWith("- ")).length
     ).toBeGreaterThanOrEqual(2);
-    const status = r8_4Status(c).trim();
+    expect(validateVoteText([c])).toEqual([]);
+    const status = r8_4Status(c).replace(voteText(c.bill_slug, level) + "\n\n", "").trim();
     const expected = R8_4_STATUS_LINES[level];
     if (level === "easy") {
       expect(status).toBe(expected.join("\n"));
@@ -4014,6 +4046,7 @@ describe("令和8年第4回定例会の公開対象の解説", () => {
     if (!item) throw new Error(c.bill_slug);
     const sources = r8_4Section(c.content, "6. 一次資料一覧");
     const urls = [
+      "https://www.city.shinjuku.lg.jp/content/000473494.pdf",
       item.fullTextPdfUrl,
       item.overviewPdfUrl,
       R8_4_SUBMISSIONS_URL,
@@ -4172,12 +4205,12 @@ describe("令和8年第4回定例会36件の主張台帳の構造", () => {
       )
     ).toBe(true);
     expect(
-      decisionRows.some(
+      matched.some(
         (r) =>
           r.content_field === "content" &&
           r.verdict === "needs_source" &&
           /議決日|決まった日/.test(r8_4FactText(r.final_claim)) &&
-          /会派ごとの(?:賛否|賛成・反対)/.test(r8_4FactText(r.final_claim)) &&
+          /議員|投票/.test(r8_4FactText(r.final_claim)) &&
           isStatusClaim(r.final_claim)
       )
     ).toBe(true);

@@ -109,6 +109,14 @@ def main(path):
                             "result": result,
                         }
                     )
+                    notes = {headings[j]: cells[i][1:].strip()
+                             for j, i in enumerate(mark_cols) if cells[i][1:].strip()}
+                    if notes:
+                        rows[-1]["notes"] = notes
+                    # Only R8-4 has nine columns ending in 新立憲. Earlier JSON stays frozen.
+                    if headings[-1] == "新立憲":
+                        rows[-1]["overview"] = title_in_row(
+                            page, row, mark_cols, title_col + 1, x_range)
                 if headings and rows:
                     json.dump({"headings": headings, "rows": rows}, sys.stdout, ensure_ascii=False)
                     return

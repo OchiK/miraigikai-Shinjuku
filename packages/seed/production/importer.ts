@@ -39,6 +39,8 @@ import {
   r8_2BillVotes,
   R8_3_VOTE_COLUMNS,
   r8_3BillVotes,
+  R8_4_VOTE_COLUMNS,
+  r8_4BillVotes,
   toFactionStanceImportRows,
 } from "../main/shinjuku-faction-stances";
 import type { AdminClient } from "../shared/helper";
@@ -118,6 +120,7 @@ export const productionDataset: ImportDataset = {
     ...toFactionStanceImportRows(r8_1BillVotes, factions, R8_1_VOTE_COLUMNS),
     ...toFactionStanceImportRows(r8_2BillVotes, factions, R8_2_VOTE_COLUMNS),
     ...toFactionStanceImportRows(r8_3BillVotes, factions, R8_3_VOTE_COLUMNS),
+    ...toFactionStanceImportRows(r8_4BillVotes, factions, R8_4_VOTE_COLUMNS),
   ],
   bills,
   createBillContents,

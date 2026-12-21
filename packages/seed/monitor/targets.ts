@@ -18,6 +18,7 @@ import {
 } from "../main/shinjuku-r8-3-inventory";
 import {
   R8_4_DECISIONS_URL,
+  R8_4_COUNCIL_RESULTS_PDF,
   R8_4_SUBMISSIONS_URL,
   r8FourthSessionItems,
 } from "../main/shinjuku-r8-4-inventory";
@@ -53,6 +54,7 @@ export const LINK_WATCH_URLS: string[] = [
 
 /** 内容の差し替えを sha256 で見るPDF（議員提出議案の議決結果・会派賛否の出典） */
 export const PDF_WATCH_URLS: string[] = [
+  R8_4_COUNCIL_RESULTS_PDF,
   R8_2_COUNCIL_RESULTS_PDF,
   R8_3_COUNCIL_RESULTS_PDF,
 ];

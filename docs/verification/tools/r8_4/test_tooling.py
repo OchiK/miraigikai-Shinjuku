@@ -262,6 +262,16 @@ class RealSourceNumericTests(unittest.TestCase):
         _, errors = ledger_build.build(self.contents, self.bills, self.texts)
         self.assertEqual(errors, [])
 
+    def test_all_53_easy_decision_rows_quote_heading_and_own_bill(self):
+        rows, errors = ledger_build.build(self.contents, self.bills, self.texts)
+        self.assertEqual(errors, [])
+        decisions=[r for r in rows if r['difficulty']=='easy' and '第4回定例会で 決まりました。' in r['final_claim']]
+        self.assertEqual(len(decisions),53)
+        for row in decisions:
+            self.assertIn('令和8年第4回区議会定例会議決結果',row['evidence_excerpt'])
+            number=row['item_key'].rsplit('-',1)[1]
+            self.assertIn(f'第{number}号議案',row['evidence_excerpt'])
+
     def test_budget_funding_excerpts_include_the_claimed_amounts(self):
         bill = next(b for b in self.bills if b['main'] == 'P100')
         for fact, amount in (('fact19', '1,998千円'),
@@ -339,5 +349,129 @@ class NewExcerptCapTests(unittest.TestCase):
         bill['facts']['fact'] = ('P100', 'p.1', '予算…50,442千円')
         errors = ledger_build.build(fixture.contents, [bill], {'P100': ['予算の金額は50,442千円']})[1]
         self.assertTrue(any('excerpt not found' in e for e in errors), errors)
+
+class GiinCoverageTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        import spec_giin
+        cls.bills=spec_giin.BILLS
+        cls.matrix=spec_giin.COVERAGE_MATRIX
+        cls.texts=ledger_build.load_sources()
+        root=Path(__file__).resolve().parents[4]
+        with tempfile.TemporaryDirectory() as scratch:
+            output=Path(scratch,'giin.json')
+            subprocess.run(['pnpm','exec','node','--import','tsx',
+                            str(Path(__file__).with_name('dump_giin.ts').resolve()),str(output)],
+                           cwd=root/'packages/seed',check=True)
+            cls.contents=json.loads(output.read_text())
+
+    def test_all_18_variants_have_exact_frozen_sentence_mappings(self):
+        self.assertEqual(len(self.contents),18)
+        self.assertEqual(ledger_build.build(self.contents,self.bills,self.texts)[1],[])
+
+    def test_all_giin_variants_have_no_double_blank_lines(self):
+        for c in self.contents:
+            with self.subTest(bill=c['bill_slug'], level=c['difficulty_level']):
+                self.assertNotRegex(c['content'], r'\n[ \t]*\n[ \t]*\n')
+
+    def test_hard_opinion_overviews_are_exact_source_blockquotes(self):
+        for n in (18,19,20):
+            c=next(c for c in self.contents if c['bill_slug'].endswith(f'-{n}') and c['difficulty_level']=='hard')
+            section=c['content'].split('## 3. 概要資料が示す改正の位置づけ\n\n',1)[1].split('\n\n## ',1)[0]
+            overview=self.matrix[str(n)]['overview']
+            self.assertEqual(section, '「議案の概要と審議結果」は、次のように記載している。\n\n> '+overview)
+            self.assertEqual(ledger_build.sentences('> '+overview),ledger_build.sentences(overview))
+
+    def test_request_counts_and_every_level_cover_all_numbered_requests(self):
+        for number,count in ((18,3),(19,8),(20,9)):
+            matrix=self.matrix[str(number)]
+            self.assertEqual(len(matrix['requests']),count)
+            self.assertEqual(sorted(i for group in matrix['easy_groups'] for i in group),list(range(1,count+1)))
+            bill=next(b for b in self.bills if b['slug'].endswith(f'-{number}'))
+            for lv in ('easy','normal','hard'):
+                mapped={fact for level,_,_,fact in bill['claims'] if level==lv}
+                self.assertLessEqual({f'request{i}' for i in range(1,count+1)},mapped)
+                for i,request in enumerate(matrix['requests'],1):
+                    self.assertEqual(bill['facts'][f'request{i}'][2],request)
+                    claim=next(claim for level,_,claim,fact in bill['claims'] if level==lv and fact==f'request{i}')
+                    if lv=='easy': self.assertIn(f'原文の 第{i}項',claim)
+                    else:
+                        # Ignore the authored heading's ordinal; retain all original request words.
+                        heading,body=claim.split('\n\n',1)
+                        self.assertTrue(ledger_build.norm(request).endswith(ledger_build.norm(body)))
+                        self.assertIn(ledger_build.norm(request)[:-len(ledger_build.norm(body))],ledger_build.norm(heading))
+
+    def test_ordinance_purpose_and_measure_are_frozen_at_each_level(self):
+        easy_clauses={
+            15:['保護者が 払う お金の 負担を 減らす','子どもが 等しく 教育を 受ける','区立学校の 教育活動に 必要','【学用品】'],
+            16:['保護者が 払う お金の 負担を 減らす','教育活動を より 充実','区立の 中学校','【修学旅行費】','この お金を 無料にする'],
+            17:['個人情報の保護に関する法律等の一部を改正する法律','その 一部が 始まり','個人情報の 法律が 変わりました','区議会が 持つ 個人情報を 不正に 渡すことなど','【罰則】','厳しくします'],
+        }
+        for n,clauses in easy_clauses.items():
+            for lv in ('easy','normal','hard'):
+                c=next(c for c in self.contents if c['bill_slug'].endswith(f'-{n}') and c['difficulty_level']==lv)
+                if lv=='easy':
+                    for clause in clauses:self.assertIn(clause,c['content'])
+                else:self.assertIn(self.matrix[str(n)]['overview'],c['content'])
+
+    def test_dropping_any_opinion_request_fails_coverage(self):
+        for c in self.contents:
+            number=int(c['bill_slug'].rsplit('-',1)[1])
+            if number<18:continue
+            bill=next(b for b in self.bills if b['slug']==c['bill_slug'])
+            fragment=next(claim for lv,field,claim,fact in bill['claims'] if lv==c['difficulty_level'] and fact=='request1')
+            changed=[{**item,'content':item['content'].replace(fragment,'')} if item is c else item for item in self.contents]
+            self.assertTrue(ledger_build.build(changed,self.bills,self.texts)[1])
+
+    def test_vote_counts_do_not_license_new_budget_quantities(self):
+        import spec_c
+        bill=next(b for b in spec_c.BILLS if b['main']=='P101')
+        c={'bill_slug':bill['slug'],'difficulty_level':'easy','title':'','summary':'','content':'987654321円を使います。'}
+        self.assertTrue(numcheck.check([c],[bill],self.texts))
+
+    def test_giin_numeric_and_date_checks_reject_unsupported_values(self):
+        for bill in self.bills:
+            c=next(c for c in self.contents if c['bill_slug']==bill['slug'] and c['difficulty_level']=='easy')
+            self.assertEqual(numcheck.check([c],[bill],self.texts),[])
+            self.assertEqual(datecheck.check([c],[bill],self.texts),[])
+            changed={**c,'content':c['content']+'\n987654321円を使います。'}
+            self.assertTrue(numcheck.check([changed],[bill],self.texts))
+            changed={**c,'content':c['content']+'\n令和8年12月30日に決まりました。'}
+            self.assertTrue(datecheck.check([changed],[bill],self.texts))
+
+    def test_giin_sections_identify_full_text_overview_and_unknowns(self):
+        for c in self.contents:
+            n=int(c['bill_slug'].rsplit('-',1)[1]);lv=c['difficulty_level']
+            unknown_heading={'easy':'## わからない こと','normal':'## 分からないこと','hard':'## 5. 資料から読み取れない事項'}[lv]
+            unknown=c['content'].split(unknown_heading,1)[1].split('\n## ',1)[0]
+            self.assertIn('投票',unknown)
+            self.assertIn('決まった 日' if lv=='easy' else '議決日',unknown)
+            if lv=='normal':
+                self.assertNotIn('https://',unknown)
+                self.assertIn('## 一次資料',c['content'])
+            if lv=='hard':
+                s2=c['content'].split('## 2. 改め文・条文の内容',1)[1].split('\n## ',1)[0]
+                s3=c['content'].split('## 3. 概要資料が示す改正の位置づけ',1)[1].split('\n## ',1)[0]
+                self.assertIn(self.matrix[str(n)]['overview'],s3)
+                if n<=17:self.assertIn('条例全文は公表されていない',s2)
+                else:
+                    self.assertNotIn('### 第1項',s3)
+                    for i in range(1,len(self.matrix[str(n)]['requests'])+1):self.assertIn(f'### 第{i}項 ',s2)
+
+    def test_abstainer_absence_rows_cite_results_pdf_and_keep_needs_source(self):
+        import spec_c,spec_d
+        bills=[*spec_c.BILLS,*spec_d.BILLS]
+        # Actual mayor contents are not needed to inspect the frozen absence source routing.
+        claims=[claim for b in bills for claim in b['claims'] if claim[3]=='vote_absence']
+        self.assertEqual(len(claims),42)
+        fixture=ToolingTests()
+        fixture.setUp()
+        lv,field,claim,fact=fixture.bill['claims'][2]
+        fixture.bill['claims'][2]=(lv,field,claim,'vote_absence')
+        rows,errors=ledger_build.build(fixture.contents,[fixture.bill],fixture.texts)
+        self.assertEqual(errors,[])
+        row=next(row for row in rows if row['claim_id']=='FIX-E-01')
+        self.assertEqual(row['source_url'],'https://www.city.shinjuku.lg.jp/content/000473494.pdf')
+        self.assertEqual(row['verdict'],'needs_source')
 
 if __name__=='__main__': unittest.main()

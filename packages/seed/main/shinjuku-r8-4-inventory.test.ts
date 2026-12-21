@@ -107,6 +107,22 @@ const DECISIONS_ONLY_ITEMS: R8_4SessionItem[] = [
 const PDF_ORIGIN = "https://www.city.shinjuku.lg.jp/content";
 
 describe("令和8年第4回定例会インベントリ", () => {
+  it("議員提出15〜20号の出典・判定・公開対象を固定する", () => {
+    const giin = r8FourthSessionItems.filter((item) => item.itemType === "giin");
+    expect(giin).toHaveLength(6);
+    for (const [i, item] of giin.entries()) {
+      const n = 15 + i;
+      expect(item.itemNumber).toBe(n);
+      expect(item.officialLabel).toBe(`議員提出議案第${n}号`);
+      expect(item.decision).toBe(n < 17 ? "否決" : "原案可決");
+      expect(item.decisionSourceUrl).toBe(`${PDF_ORIGIN}/000473494.pdf`);
+      expect(item.fullTextPdfUrl).toBe(n < 18 ? null : `${PDF_ORIGIN}/0004730${n + 29}.pdf`);
+      expect(item.overviewPdfUrl).toBe(n < 18 ? `${PDF_ORIGIN}/000473494.pdf` : null);
+      expect(item.sourcePageUrl).toBe(R8_4_COUNCIL_SESSION_URL);
+      expect(item.hasPublishableContent).toBe(true);
+      expect(item.reviewCompleted).toBe(true);
+    }
+  });
   it("会期と一次資料URLは公式ページの記載どおりで、アクティブ", () => {
     expect(R8_4_SUBMISSIONS_URL).toBe(
       "https://www.city.shinjuku.lg.jp/kusei/kuseijoho01_001109.html"
@@ -128,7 +144,7 @@ describe("令和8年第4回定例会インベントリ", () => {
   });
 
   it("第81〜116号議案、同意第2号、諮問第4号の順に公式の内容で登録する", () => {
-    expect(r8FourthSessionItems).toHaveLength(38);
+    expect(r8FourthSessionItems).toHaveLength(44);
     expect(new Set(FULL_TEXT_IDS).size).toBe(36);
     const mayorItems = r8FourthSessionItems.slice(0, 36);
     const overviewId = (n: number) => {
@@ -154,14 +170,14 @@ describe("令和8年第4回定例会インベントリ", () => {
         reviewCompleted: true,
       });
     }
-    expect(r8FourthSessionItems.slice(36)).toStrictEqual(DECISIONS_ONLY_ITEMS);
+    expect(r8FourthSessionItems.slice(36, 38)).toStrictEqual(DECISIONS_ONLY_ITEMS);
   });
 
   it("36議案を原案可決のDB行に変換し、第81〜116号を公開する", () => {
     const bills = toR8_4BillInserts();
     expect(R8_4_KEY_NAMESPACE).toBe("shinjuku-2026-r4");
-    expect(bills).toHaveLength(38);
-    expect(new Set(bills.map((bill) => bill.slug)).size).toBe(38);
+    expect(bills).toHaveLength(44);
+    expect(new Set(bills.map((bill) => bill.slug)).size).toBe(44);
     for (const [i, bill] of bills.slice(0, 36).entries()) {
       const n = 81 + i;
       expect(bill).toEqual({
@@ -184,7 +200,7 @@ describe("令和8年第4回定例会インベントリ", () => {
   });
 
   it("同意と諮問の公式結果・出典を持つ準備中のDB行を作る", () => {
-    const bills = toR8_4BillInserts().slice(36);
+    const bills = toR8_4BillInserts().slice(36, 38);
     expect(bills).toHaveLength(2);
     expect(bills[0]).toMatchObject({
       slug: "shinjuku-2026-r4-doui-2",
