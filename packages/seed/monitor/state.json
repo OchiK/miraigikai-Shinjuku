@@ -2,6 +2,10 @@
   "linkPages": {
     "https://www.city.shinjuku.lg.jp/kusei/file08_00015.html": [
       {
+        "text": "令和8年第4回定例会結果",
+        "href": "https://www.city.shinjuku.lg.jp/kusei/gikai01_00123620210909_00010.html"
+      },
+      {
         "text": "インターネット中継",
         "href": "https://www.city.shinjuku.lg.jp/kusei/file08_00023.html"
       },
@@ -512,6 +516,18 @@
     ],
     "https://www.city.shinjuku.lg.jp/kusei/file08_05_0004020210118_00006.html": [
       {
+        "text": "火葬場の整備等に対する国の財政支援を求める意見書",
+        "href": "https://www.city.shinjuku.lg.jp/content/000473047.pdf"
+      },
+      {
+        "text": "地方公共団体の情報システム標準化に伴うセキュリティ対策の強化を求める意見書",
+        "href": "https://www.city.shinjuku.lg.jp/content/000473048.pdf"
+      },
+      {
+        "text": "医療的ケア児ならびに重症心身障害児者を社会全体で温かく守るための支援の充実を 求める意見書",
+        "href": "https://www.city.shinjuku.lg.jp/content/000473049.pdf"
+      },
+      {
         "text": "「防災庁」発足を見据えた地方自治体との連携強化および防災体制の抜本的強化を求める意見書",
         "href": "https://www.city.shinjuku.lg.jp/content/000468813.pdf"
       },
@@ -555,7 +571,7 @@
       "lastUpdated": "2026年11月26日"
     },
     "https://www.city.shinjuku.lg.jp/kusei/gikai01_000112.html": {
-      "sha256": "8a8c160054873cb16fd8dc9923be0141e7247d5b09f5276d3f02db95797e18c9",
+      "sha256": "32618b8fb7813560797ec69c1f74fb5d23bcbf1968b100f1353c177f2e9a7887",
       "lastUpdated": "2026年11月26日"
     }
   }
