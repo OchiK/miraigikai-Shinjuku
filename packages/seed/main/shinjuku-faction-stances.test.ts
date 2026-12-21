@@ -456,6 +456,6 @@ describe("compareStanceTable", () => {
     expect(problems).toHaveLength(3);
     expect(problems[0]).toContain("列見出しが違う");
     expect(problems[1]).toContain("議案名が違う");
-    expect(problems[2]).toContain("bill-2: PDFに2行目がない");
+    expect(problems[2]).toContain("bill-2: PDFの一致行が0件");
   });
 });

@@ -80,7 +80,7 @@ const easyContents = billContentsWithBillSlug.filter(
 describe("やさしい日本語版の整備状況", () => {
   it("全137件に easy 版がある", () => {
     const slugs = easyContents.map((content) => content.bill_slug);
-    expect(slugs).toHaveLength(137);
+    expect(slugs).toHaveLength(143);
 
     expect(slugs.sort()).toEqual([...ALL_BILL_SLUGS].sort());
   });
@@ -3261,6 +3261,13 @@ describe("やさしい日本語版が行政用語のアンカーを保ってい�
 });
 
 const r8_4RequiredAnchors: Record<string, string[]> = {
+  "shinjuku-2026-r4-giin-15": ["学用品"],
+  "shinjuku-2026-r4-giin-16": ["修学旅行費"],
+  "shinjuku-2026-r4-giin-17": ["可決", "個人情報の保護に関する法律等の一部を改正する法律", "罰則"],
+  "shinjuku-2026-r4-giin-18": ["可決", "火葬場", "意見書"],
+  "shinjuku-2026-r4-giin-19": ["可決", "意見書"],
+  "shinjuku-2026-r4-giin-20": ["可決", "医療的ケア児", "意見書"],
+
   "shinjuku-2026-r4-gian-86": [
     "原案可決",
     "指定管理者",

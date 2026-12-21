@@ -15,13 +15,17 @@ type CouncilSessionInsert =
  * 第100〜116号の解説は2026-12-12の保存資料に基づく。
  * 台帳: docs/verification/20261202_1500_claim-ledger-r8-4.csv
  * 議決結果ページには議決日と会派ごとの賛否の記載がない。
- * 議員提出議案第15〜20号は「議案の概要と審議結果」PDFの公表後に扱う。
+ * 議員提出議案第15〜20号は2026-12-21保存の審議結果PDF・会期ページ・意見書全文に基づく。
+ * 18変種の台帳: docs/verification/20261221_1800_claim-ledger-r8-4-giin.csv。
+ * 会議録で補う事項は不明と明記し、独立監査PASS後の公開を前提とする。
  * 提出議案ページは毎年再利用されるため、翌年のURL差し替えに注意する。
  */
 export const R8_4_SUBMISSIONS_URL =
   "https://www.city.shinjuku.lg.jp/kusei/kuseijoho01_001109.html";
 export const R8_4_DECISIONS_URL =
   "https://www.city.shinjuku.lg.jp/kusei/soumu01_002090_00019.html";
+export const R8_4_COUNCIL_RESULTS_PDF =
+  "https://www.city.shinjuku.lg.jp/content/000473494.pdf";
 export const R8_4_COUNCIL_SESSION_URL =
   "https://www.city.shinjuku.lg.jp/kusei/gikai01_00123620210909_00010.html";
 
@@ -468,6 +472,92 @@ export const r8FourthSessionItems: R8_4SessionItem[] = [
     decision: "決定",
     hasPublishableContent: false,
     reviewCompleted: false,
+  },
+  {
+    itemType: "giin",
+    itemNumber: 15,
+    officialLabel: "議員提出議案第15号",
+    officialTitle: "新宿区立学校における学用品の給付に関する条例",
+    fullTextPdfUrl: null,
+    overviewPdfUrl: "https://www.city.shinjuku.lg.jp/content/000473494.pdf",
+    decision: "否決",
+    decisionSourceUrl: "https://www.city.shinjuku.lg.jp/content/000473494.pdf",
+    sourcePageUrl:
+      "https://www.city.shinjuku.lg.jp/kusei/gikai01_00123620210909_00010.html",
+    hasPublishableContent: true,
+    reviewCompleted: true,
+  },
+  {
+    itemType: "giin",
+    itemNumber: 16,
+    officialLabel: "議員提出議案第16号",
+    officialTitle: "新宿区立学校における修学旅行費の無償化に関する条例",
+    fullTextPdfUrl: null,
+    overviewPdfUrl: "https://www.city.shinjuku.lg.jp/content/000473494.pdf",
+    decision: "否決",
+    decisionSourceUrl: "https://www.city.shinjuku.lg.jp/content/000473494.pdf",
+    sourcePageUrl:
+      "https://www.city.shinjuku.lg.jp/kusei/gikai01_00123620210909_00010.html",
+    hasPublishableContent: true,
+    reviewCompleted: true,
+  },
+  {
+    itemType: "giin",
+    itemNumber: 17,
+    officialLabel: "議員提出議案第17号",
+    officialTitle: "新宿区議会の個人情報の保護に関する条例の一部を改正する条例",
+    fullTextPdfUrl: null,
+    overviewPdfUrl: "https://www.city.shinjuku.lg.jp/content/000473494.pdf",
+    decision: "原案可決",
+    decisionSourceUrl: "https://www.city.shinjuku.lg.jp/content/000473494.pdf",
+    sourcePageUrl:
+      "https://www.city.shinjuku.lg.jp/kusei/gikai01_00123620210909_00010.html",
+    hasPublishableContent: true,
+    reviewCompleted: true,
+  },
+  {
+    itemType: "giin",
+    itemNumber: 18,
+    officialLabel: "議員提出議案第18号",
+    officialTitle: "火葬場の整備等に対する国の財政支援を求める意見書",
+    fullTextPdfUrl: "https://www.city.shinjuku.lg.jp/content/000473047.pdf",
+    overviewPdfUrl: null,
+    decision: "原案可決",
+    decisionSourceUrl: "https://www.city.shinjuku.lg.jp/content/000473494.pdf",
+    sourcePageUrl:
+      "https://www.city.shinjuku.lg.jp/kusei/gikai01_00123620210909_00010.html",
+    hasPublishableContent: true,
+    reviewCompleted: true,
+  },
+  {
+    itemType: "giin",
+    itemNumber: 19,
+    officialLabel: "議員提出議案第19号",
+    officialTitle:
+      "地方公共団体の情報システム標準化に伴うセキュリティ対策の強化を求める意見書",
+    fullTextPdfUrl: "https://www.city.shinjuku.lg.jp/content/000473048.pdf",
+    overviewPdfUrl: null,
+    decision: "原案可決",
+    decisionSourceUrl: "https://www.city.shinjuku.lg.jp/content/000473494.pdf",
+    sourcePageUrl:
+      "https://www.city.shinjuku.lg.jp/kusei/gikai01_00123620210909_00010.html",
+    hasPublishableContent: true,
+    reviewCompleted: true,
+  },
+  {
+    itemType: "giin",
+    itemNumber: 20,
+    officialLabel: "議員提出議案第20号",
+    officialTitle:
+      "医療的ケア児ならびに重症心身障害児者を社会全体で温かく守るための支援の充実を求める意見書",
+    fullTextPdfUrl: "https://www.city.shinjuku.lg.jp/content/000473049.pdf",
+    overviewPdfUrl: null,
+    decision: "原案可決",
+    decisionSourceUrl: "https://www.city.shinjuku.lg.jp/content/000473494.pdf",
+    sourcePageUrl:
+      "https://www.city.shinjuku.lg.jp/kusei/gikai01_00123620210909_00010.html",
+    hasPublishableContent: true,
+    reviewCompleted: true,
   },
 ];
 

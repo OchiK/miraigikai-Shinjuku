@@ -122,6 +122,11 @@ def check(contents, bills, texts):
         for c in contents:
             if c['bill_slug']!=b['slug']: continue
             exempt={s for lv,field,claim,f in b['claims'] if lv==c['difficulty_level'] and f is None for s in sentences(claim)}
+            vote_sentences={s for lv,field,claim,f in b['claims'] if lv==c['difficulty_level'] and f == 'vote_table' for s in sentences(claim)}
+            # Only generated vote sentences may use counts derived from the pinned row.
+            vote_excerpt=b['facts'].get('vote_table', ('', '', ''))[2]
+            marks=re.search(r'[○×]{9}', vote_excerpt)
+            derived={str(len(marks[0])), str(marks[0].count('○')), str(marks[0].count('×'))} if marks else set()
             for field in ('title','summary','content'):
                 # Headings delimit fiscal context. In easy Japanese the year
                 # and its bonus amount may be split across consecutive sentences.
@@ -132,7 +137,7 @@ def check(contents, bills, texts):
                         previous_sentence = s
                         if s in exempt: continue
                         # Era years are present in the sources; Gregorian paired years normalize above.
-                        missing=numbers(s)-allowed
+                        missing=numbers(s)-(allowed | derived if s in vote_sentences else allowed)
                         if missing: errors.append(f"{b['slug']}:{c['difficulty_level']}: unlicensed numbers {missing}: {s}")
                         if new_bill and int(b['main'][1:]) >= 104:
                             section = overview_section(texts['OJ2'][-1], int(b['main'][1:]))

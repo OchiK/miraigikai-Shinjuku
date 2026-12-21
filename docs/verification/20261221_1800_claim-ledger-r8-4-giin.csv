@@ -1,0 +1,818 @@
+﻿item_key,difficulty,content_field,claim_id,final_claim,source_url,source_sha256,page_or_section,evidence_excerpt,verdict,reviewed_content_sha256
+shinjuku-2026-r4-giin-15,easy,title,R84-G15-ET-01,学校で 使うものを 渡す 案,https://www.city.shinjuku.lg.jp/kusei/gikai01_00123620210909_00010.html,be13a80da627976ea01948d6fc1b4a2caa32ea1052c0c5a1d8cc61626f95f0c8,議員提出議案第15号,新宿区立学校における学用品の給付に関する条例,supported,08fe7a5254d44e92a7e89821256d3dbe81a80a77c1a3196edcdb2a9dc7458b7b
+shinjuku-2026-r4-giin-15,easy,summary,R84-G15-ES-01,保護者の 負担を 減らすため、学校の 学用品を 渡す 案です。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,p.1 議員提出議案第15号の概要,保護者の経済的負担を軽減し、教育の機会均等を図る必要があるため、区立学校における教育活動に必要な学用品を給付する。,supported,08fe7a5254d44e92a7e89821256d3dbe81a80a77c1a3196edcdb2a9dc7458b7b
+shinjuku-2026-r4-giin-15,easy,content,R84-G15-E-01,2026年（令和8年）第4回定例会の 議案です。,https://www.city.shinjuku.lg.jp/kusei/gikai01_00123620210909_00010.html,be13a80da627976ea01948d6fc1b4a2caa32ea1052c0c5a1d8cc61626f95f0c8,会期,令和8年第4回定例会,supported,08fe7a5254d44e92a7e89821256d3dbe81a80a77c1a3196edcdb2a9dc7458b7b
+shinjuku-2026-r4-giin-15,easy,content,R84-G15-E-02,"会期は 2026年（令和8年）11月27日（金）に 始まりました。
+12月11日（金）に 終わりました。",https://www.city.shinjuku.lg.jp/kusei/gikai01_00123620210909_00010.html,be13a80da627976ea01948d6fc1b4a2caa32ea1052c0c5a1d8cc61626f95f0c8,会期,令和8年11月27日（金曜日）から12月11日（金曜日）まで,supported,08fe7a5254d44e92a7e89821256d3dbe81a80a77c1a3196edcdb2a9dc7458b7b
+shinjuku-2026-r4-giin-15,easy,content,R84-G15-E-03,"保護者が 払う お金の 負担を 減らす 案です。
+子どもが 等しく 教育を 受けるための 案です。",https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,p.1 議員提出議案第15号の概要,保護者の経済的負担を軽減し、教育の機会均等を図る必要があるため、区立学校における教育活動に必要な学用品を給付する。,supported,08fe7a5254d44e92a7e89821256d3dbe81a80a77c1a3196edcdb2a9dc7458b7b
+shinjuku-2026-r4-giin-15,easy,content,R84-G15-E-04,"区立学校の 教育活動に 必要なものが 対象です。
+【学用品】［がくようひん］（＝学校の 勉強で 使うもの）を 渡す 内容です。",https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,p.1 議員提出議案第15号の概要,保護者の経済的負担を軽減し、教育の機会均等を図る必要があるため、区立学校における教育活動に必要な学用品を給付する。,supported,08fe7a5254d44e92a7e89821256d3dbe81a80a77c1a3196edcdb2a9dc7458b7b
+shinjuku-2026-r4-giin-15,easy,content,R84-G15-E-05,始める 日は、確認した 資料では わかりません。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,出典に記載がない事項,（本件は解説本文が「一次資料に記載がない」と明示している箇所であり、事実主張ではない）,needs_source,08fe7a5254d44e92a7e89821256d3dbe81a80a77c1a3196edcdb2a9dc7458b7b
+shinjuku-2026-r4-giin-15,easy,content,R84-G15-E-06,【否決】［ひけつ］（＝案が 認められないこと）でした。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,p.1 議員提出議案第15号,新宿区立学校における学用品の給付に関する条例…××○××××○×…否決,supported,08fe7a5254d44e92a7e89821256d3dbe81a80a77c1a3196edcdb2a9dc7458b7b
+shinjuku-2026-r4-giin-15,easy,content,R84-G15-E-07,"「議案の 概要と 審議結果」で 確かめました。
+会派は 9つです。
+賛成は 2つ、反対は 7つでした。
+
+- 自民・参政クラブは 反対でした。
+- 新宿区議会公明党は 反対でした。
+- 日本共産党新宿区議会議員団は 賛成でした。
+- 新宿未来の会は 反対でした。
+- 立憲民主党・無所属クラブは 反対でした。
+- 日本維新の会・新宿区議団は 反対でした。
+- 現役世代に優しい新宿は 反対でした。
+- いのちの党 新宿は 賛成でした。
+- 新宿区議会立憲フォーラムは 反対でした。
+
+これは 会派ごとの 態度です。",https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,p.1 議員提出議案第15号,新宿区立学校における学用品の給付に関する条例…××○××××○×…否決,supported,08fe7a5254d44e92a7e89821256d3dbe81a80a77c1a3196edcdb2a9dc7458b7b
+shinjuku-2026-r4-giin-15,easy,content,R84-G15-E-08,決まった 日と 議員 一人ひとりの 投票は、資料に ありません。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,出典に記載がない事項,（本件は解説本文が「一次資料に記載がない」と明示している箇所であり、事実主張ではない）,needs_source,08fe7a5254d44e92a7e89821256d3dbe81a80a77c1a3196edcdb2a9dc7458b7b
+shinjuku-2026-r4-giin-15,easy,content,R84-G15-E-09,"会派の 賛否の 理由は わかりません。
+討論と 委員会で 話し合った 内容も わかりません。",https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,出典に記載がない事項,（本件は解説本文が「一次資料に記載がない」と明示している箇所であり、事実主張ではない）,needs_source,08fe7a5254d44e92a7e89821256d3dbe81a80a77c1a3196edcdb2a9dc7458b7b
+shinjuku-2026-r4-giin-15,easy,content,R84-G15-E-10,案を 出した 人と、賛成者の 名前は わかりません。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,出典に記載がない事項,（本件は解説本文が「一次資料に記載がない」と明示している箇所であり、事実主張ではない）,needs_source,08fe7a5254d44e92a7e89821256d3dbe81a80a77c1a3196edcdb2a9dc7458b7b
+shinjuku-2026-r4-giin-15,easy,content,R84-G15-E-11,"条例の 全文と、始める 日は わかりません。
+概要に ない 細かい 内容も わかりません。",https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,出典に記載がない事項,（本件は解説本文が「一次資料に記載がない」と明示している箇所であり、事実主張ではない）,needs_source,08fe7a5254d44e92a7e89821256d3dbe81a80a77c1a3196edcdb2a9dc7458b7b
+shinjuku-2026-r4-giin-15,normal,title,R84-G15-NT-01,議員提出議案第15号 新宿区立学校における学用品の給付に関する条例,https://www.city.shinjuku.lg.jp/kusei/gikai01_00123620210909_00010.html,be13a80da627976ea01948d6fc1b4a2caa32ea1052c0c5a1d8cc61626f95f0c8,議員提出議案第15号,新宿区立学校における学用品の給付に関する条例,supported,4d9d038719fd64af4c220b6f48c0deadc789664a350924a4a269733b310b8312
+shinjuku-2026-r4-giin-15,normal,summary,R84-G15-NS-01,保護者の経済的負担を軽減し、教育の機会均等を図る必要があるため、区立学校における教育活動に必要な学用品を給付する。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,p.1 議員提出議案第15号の概要,保護者の経済的負担を軽減し、教育の機会均等を図る必要があるため、区立学校における教育活動に必要な学用品を給付する。,supported,4d9d038719fd64af4c220b6f48c0deadc789664a350924a4a269733b310b8312
+shinjuku-2026-r4-giin-15,normal,content,R84-G15-N-01,令和8年第4回定例会の議員提出議案第15号です。,https://www.city.shinjuku.lg.jp/kusei/gikai01_00123620210909_00010.html,be13a80da627976ea01948d6fc1b4a2caa32ea1052c0c5a1d8cc61626f95f0c8,会期,令和8年第4回定例会,supported,4d9d038719fd64af4c220b6f48c0deadc789664a350924a4a269733b310b8312
+shinjuku-2026-r4-giin-15,normal,content,R84-G15-N-02,保護者の経済的負担を軽減し、教育の機会均等を図る必要があるため、区立学校における教育活動に必要な学用品を給付する。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,p.1 議員提出議案第15号の概要,保護者の経済的負担を軽減し、教育の機会均等を図る必要があるため、区立学校における教育活動に必要な学用品を給付する。,supported,4d9d038719fd64af4c220b6f48c0deadc789664a350924a4a269733b310b8312
+shinjuku-2026-r4-giin-15,normal,content,R84-G15-N-03,概要資料が示す目的と措置は上記のとおりです。条例全文は確認できません。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,出典に記載がない事項,（本件は解説本文が「一次資料に記載がない」と明示している箇所であり、事実主張ではない）,needs_source,4d9d038719fd64af4c220b6f48c0deadc789664a350924a4a269733b310b8312
+shinjuku-2026-r4-giin-15,normal,content,R84-G15-N-04,施行期日や実施時期は、確認した資料では分かりません。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,出典に記載がない事項,（本件は解説本文が「一次資料に記載がない」と明示している箇所であり、事実主張ではない）,needs_source,4d9d038719fd64af4c220b6f48c0deadc789664a350924a4a269733b310b8312
+shinjuku-2026-r4-giin-15,normal,content,R84-G15-N-05,議決結果は否決でした。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,p.1 議員提出議案第15号,新宿区立学校における学用品の給付に関する条例…××○××××○×…否決,supported,4d9d038719fd64af4c220b6f48c0deadc789664a350924a4a269733b310b8312
+shinjuku-2026-r4-giin-15,normal,content,R84-G15-N-06,"「議案の概要と審議結果」による会派ごとの態度は次のとおりです。
+
+- 自民・参政クラブ: 反対（×）
+- 新宿区議会公明党: 反対（×）
+- 日本共産党新宿区議会議員団: 賛成（○）
+- 新宿未来の会: 反対（×）
+- 立憲民主党・無所属クラブ: 反対（×）
+- 日本維新の会・新宿区議団: 反対（×）
+- 現役世代に優しい新宿: 反対（×）
+- いのちの党 新宿: 賛成（○）
+- 新宿区議会立憲フォーラム: 反対（×）
+
+これは会派ごとの態度です。",https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,p.1 議員提出議案第15号,新宿区立学校における学用品の給付に関する条例…××○××××○×…否決,supported,4d9d038719fd64af4c220b6f48c0deadc789664a350924a4a269733b310b8312
+shinjuku-2026-r4-giin-15,normal,content,R84-G15-N-07,議決日と所属議員ごとの投票は、確認した一次資料に載っていません。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,出典に記載がない事項,（本件は解説本文が「一次資料に記載がない」と明示している箇所であり、事実主張ではない）,needs_source,4d9d038719fd64af4c220b6f48c0deadc789664a350924a4a269733b310b8312
+shinjuku-2026-r4-giin-15,normal,content,R84-G15-N-08,各会派の賛否の理由・討論と、委員会での審査の内容は確認できません。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,出典に記載がない事項,（本件は解説本文が「一次資料に記載がない」と明示している箇所であり、事実主張ではない）,needs_source,4d9d038719fd64af4c220b6f48c0deadc789664a350924a4a269733b310b8312
+shinjuku-2026-r4-giin-15,normal,content,R84-G15-N-09,提出者・賛成者の氏名は確認できません。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,出典に記載がない事項,（本件は解説本文が「一次資料に記載がない」と明示している箇所であり、事実主張ではない）,needs_source,4d9d038719fd64af4c220b6f48c0deadc789664a350924a4a269733b310b8312
+shinjuku-2026-r4-giin-15,normal,content,R84-G15-N-10,条例全文、施行期日、概要を超える細目は確認できません。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,出典に記載がない事項,（本件は解説本文が「一次資料に記載がない」と明示している箇所であり、事実主張ではない）,needs_source,4d9d038719fd64af4c220b6f48c0deadc789664a350924a4a269733b310b8312
+shinjuku-2026-r4-giin-15,normal,content,R84-G15-N-11,"- https://www.city.shinjuku.lg.jp/content/000473494.pdf
+  SHA-256: `b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19`",https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,p.1,議案の概要と審議結果,supported,4d9d038719fd64af4c220b6f48c0deadc789664a350924a4a269733b310b8312
+shinjuku-2026-r4-giin-15,normal,content,R84-G15-N-12,"- https://www.city.shinjuku.lg.jp/kusei/gikai01_00123620210909_00010.html
+  SHA-256: `be13a80da627976ea01948d6fc1b4a2caa32ea1052c0c5a1d8cc61626f95f0c8`",https://www.city.shinjuku.lg.jp/kusei/gikai01_00123620210909_00010.html,be13a80da627976ea01948d6fc1b4a2caa32ea1052c0c5a1d8cc61626f95f0c8,議員提出議案,新宿区立学校における学用品の給付に関する条例,supported,4d9d038719fd64af4c220b6f48c0deadc789664a350924a4a269733b310b8312
+shinjuku-2026-r4-giin-15,hard,title,R84-G15-HT-01,議員提出議案第15号 新宿区立学校における学用品の給付に関する条例,https://www.city.shinjuku.lg.jp/kusei/gikai01_00123620210909_00010.html,be13a80da627976ea01948d6fc1b4a2caa32ea1052c0c5a1d8cc61626f95f0c8,議員提出議案第15号,新宿区立学校における学用品の給付に関する条例,supported,c56f3db714eba44b6e959488419e266a93299058e5b377303f083b07ba0539bd
+shinjuku-2026-r4-giin-15,hard,summary,R84-G15-HS-01,保護者の経済的負担を軽減し、教育の機会均等を図る必要があるため、区立学校における教育活動に必要な学用品を給付する。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,p.1 議員提出議案第15号の概要,保護者の経済的負担を軽減し、教育の機会均等を図る必要があるため、区立学校における教育活動に必要な学用品を給付する。,supported,c56f3db714eba44b6e959488419e266a93299058e5b377303f083b07ba0539bd
+shinjuku-2026-r4-giin-15,hard,content,R84-G15-H-01,令和8年第4回定例会の議員提出議案第15号である。,https://www.city.shinjuku.lg.jp/kusei/gikai01_00123620210909_00010.html,be13a80da627976ea01948d6fc1b4a2caa32ea1052c0c5a1d8cc61626f95f0c8,会期,令和8年第4回定例会,supported,c56f3db714eba44b6e959488419e266a93299058e5b377303f083b07ba0539bd
+shinjuku-2026-r4-giin-15,hard,content,R84-G15-H-02,保護者の経済的負担を軽減し、教育の機会均等を図る必要があるため、区立学校における教育活動に必要な学用品を給付する。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,p.1 議員提出議案第15号の概要,保護者の経済的負担を軽減し、教育の機会均等を図る必要があるため、区立学校における教育活動に必要な学用品を給付する。,supported,c56f3db714eba44b6e959488419e266a93299058e5b377303f083b07ba0539bd
+shinjuku-2026-r4-giin-15,hard,content,R84-G15-H-03,保存された一次資料では、条例全文は公表されていない。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,出典に記載がない事項,（本件は解説本文が「一次資料に記載がない」と明示している箇所であり、事実主張ではない）,needs_source,c56f3db714eba44b6e959488419e266a93299058e5b377303f083b07ba0539bd
+shinjuku-2026-r4-giin-15,hard,content,R84-G15-H-04,施行期日・経過措置は確認した資料では不明である。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,出典に記載がない事項,（本件は解説本文が「一次資料に記載がない」と明示している箇所であり、事実主張ではない）,needs_source,c56f3db714eba44b6e959488419e266a93299058e5b377303f083b07ba0539bd
+shinjuku-2026-r4-giin-15,hard,content,R84-G15-H-05,議決結果は「否決」である。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,p.1 議員提出議案第15号,新宿区立学校における学用品の給付に関する条例…××○××××○×…否決,supported,c56f3db714eba44b6e959488419e266a93299058e5b377303f083b07ba0539bd
+shinjuku-2026-r4-giin-15,hard,content,R84-G15-H-06,"「議案の概要と審議結果」の会派態度は次のとおりである。
+
+| 会派（表の略称） | 態度 |
+|------|------|
+| 自参ク（自民・参政クラブ） | 反対（×） |
+| 公明（新宿区議会公明党） | 反対（×） |
+| 共産（日本共産党新宿区議会議員団） | 賛成（○） |
+| 新宿会（新宿未来の会） | 反対（×） |
+| 民無ク（立憲民主党・無所属クラブ） | 反対（×） |
+| 維新（日本維新の会・新宿区議団） | 反対（×） |
+| 現役（現役世代に優しい新宿） | 反対（×） |
+| いのち（いのちの党 新宿） | 賛成（○） |
+| 新立憲（新宿区議会立憲フォーラム） | 反対（×） |
+
+これは会派ごとの態度である。",https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,p.1 議員提出議案第15号,新宿区立学校における学用品の給付に関する条例…××○××××○×…否決,supported,c56f3db714eba44b6e959488419e266a93299058e5b377303f083b07ba0539bd
+shinjuku-2026-r4-giin-15,hard,content,R84-G15-H-07,議決日と所属議員ごとの投票は、確認した一次資料に記載がない。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,出典に記載がない事項,（本件は解説本文が「一次資料に記載がない」と明示している箇所であり、事実主張ではない）,needs_source,c56f3db714eba44b6e959488419e266a93299058e5b377303f083b07ba0539bd
+shinjuku-2026-r4-giin-15,hard,content,R84-G15-H-08,各会派の賛否の理由・討論と、委員会での審査の内容は確認できない。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,出典に記載がない事項,（本件は解説本文が「一次資料に記載がない」と明示している箇所であり、事実主張ではない）,needs_source,c56f3db714eba44b6e959488419e266a93299058e5b377303f083b07ba0539bd
+shinjuku-2026-r4-giin-15,hard,content,R84-G15-H-09,提出者・賛成者の氏名は確認できない。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,出典に記載がない事項,（本件は解説本文が「一次資料に記載がない」と明示している箇所であり、事実主張ではない）,needs_source,c56f3db714eba44b6e959488419e266a93299058e5b377303f083b07ba0539bd
+shinjuku-2026-r4-giin-15,hard,content,R84-G15-H-10,条例全文、施行期日、概要を超える細目は確認できない。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,出典に記載がない事項,（本件は解説本文が「一次資料に記載がない」と明示している箇所であり、事実主張ではない）,needs_source,c56f3db714eba44b6e959488419e266a93299058e5b377303f083b07ba0539bd
+shinjuku-2026-r4-giin-15,hard,content,R84-G15-H-11,"- https://www.city.shinjuku.lg.jp/content/000473494.pdf
+  SHA-256: `b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19`",https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,p.1,議案の概要と審議結果,supported,c56f3db714eba44b6e959488419e266a93299058e5b377303f083b07ba0539bd
+shinjuku-2026-r4-giin-15,hard,content,R84-G15-H-12,"- https://www.city.shinjuku.lg.jp/kusei/gikai01_00123620210909_00010.html
+  SHA-256: `be13a80da627976ea01948d6fc1b4a2caa32ea1052c0c5a1d8cc61626f95f0c8`",https://www.city.shinjuku.lg.jp/kusei/gikai01_00123620210909_00010.html,be13a80da627976ea01948d6fc1b4a2caa32ea1052c0c5a1d8cc61626f95f0c8,議員提出議案,新宿区立学校における学用品の給付に関する条例,supported,c56f3db714eba44b6e959488419e266a93299058e5b377303f083b07ba0539bd
+shinjuku-2026-r4-giin-16,easy,title,R84-G16-ET-01,中学校の 修学旅行を 無料にする 案,https://www.city.shinjuku.lg.jp/kusei/gikai01_00123620210909_00010.html,be13a80da627976ea01948d6fc1b4a2caa32ea1052c0c5a1d8cc61626f95f0c8,議員提出議案第16号,新宿区立学校における修学旅行費の無償化に関する条例,supported,99a90b962cf6874b6594961c027534f89962ee9efcc74d807e63f19839297caf
+shinjuku-2026-r4-giin-16,easy,summary,R84-G16-ES-01,"保護者の 負担を 減らす 案です。
+区立の 中学校の 修学旅行費を 無料にします。",https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,p.1 議員提出議案第16号の概要,保護者の経済的負担を軽減し、教育活動の充実を図る必要があるため、区立の中学校における修学旅行費を無償化する。,supported,99a90b962cf6874b6594961c027534f89962ee9efcc74d807e63f19839297caf
+shinjuku-2026-r4-giin-16,easy,content,R84-G16-E-01,2026年（令和8年）第4回定例会の 議案です。,https://www.city.shinjuku.lg.jp/kusei/gikai01_00123620210909_00010.html,be13a80da627976ea01948d6fc1b4a2caa32ea1052c0c5a1d8cc61626f95f0c8,会期,令和8年第4回定例会,supported,99a90b962cf6874b6594961c027534f89962ee9efcc74d807e63f19839297caf
+shinjuku-2026-r4-giin-16,easy,content,R84-G16-E-02,"会期は 2026年（令和8年）11月27日（金）に 始まりました。
+12月11日（金）に 終わりました。",https://www.city.shinjuku.lg.jp/kusei/gikai01_00123620210909_00010.html,be13a80da627976ea01948d6fc1b4a2caa32ea1052c0c5a1d8cc61626f95f0c8,会期,令和8年11月27日（金曜日）から12月11日（金曜日）まで,supported,99a90b962cf6874b6594961c027534f89962ee9efcc74d807e63f19839297caf
+shinjuku-2026-r4-giin-16,easy,content,R84-G16-E-03,"保護者が 払う お金の 負担を 減らす 案です。
+教育活動を より 充実させるための 案です。",https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,p.1 議員提出議案第16号の概要,保護者の経済的負担を軽減し、教育活動の充実を図る必要があるため、区立の中学校における修学旅行費を無償化する。,supported,99a90b962cf6874b6594961c027534f89962ee9efcc74d807e63f19839297caf
+shinjuku-2026-r4-giin-16,easy,content,R84-G16-E-04,"区立の 中学校の 【修学旅行費】［しゅうがくりょこうひ］（＝学校で 行く 旅行の お金）が 対象です。
+この お金を 無料にする 内容です。",https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,p.1 議員提出議案第16号の概要,保護者の経済的負担を軽減し、教育活動の充実を図る必要があるため、区立の中学校における修学旅行費を無償化する。,supported,99a90b962cf6874b6594961c027534f89962ee9efcc74d807e63f19839297caf
+shinjuku-2026-r4-giin-16,easy,content,R84-G16-E-05,始める 日は、確認した 資料では わかりません。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,出典に記載がない事項,（本件は解説本文が「一次資料に記載がない」と明示している箇所であり、事実主張ではない）,needs_source,99a90b962cf6874b6594961c027534f89962ee9efcc74d807e63f19839297caf
+shinjuku-2026-r4-giin-16,easy,content,R84-G16-E-06,【否決】［ひけつ］（＝案が 認められないこと）でした。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,p.1 議員提出議案第16号,新宿区立学校における修学旅行費の無償化に関する条例…××○××××○×…否決,supported,99a90b962cf6874b6594961c027534f89962ee9efcc74d807e63f19839297caf
+shinjuku-2026-r4-giin-16,easy,content,R84-G16-E-07,"「議案の 概要と 審議結果」で 確かめました。
+会派は 9つです。
+賛成は 2つ、反対は 7つでした。
+
+- 自民・参政クラブは 反対でした。
+- 新宿区議会公明党は 反対でした。
+- 日本共産党新宿区議会議員団は 賛成でした。
+- 新宿未来の会は 反対でした。
+- 立憲民主党・無所属クラブは 反対でした。
+- 日本維新の会・新宿区議団は 反対でした。
+- 現役世代に優しい新宿は 反対でした。
+- いのちの党 新宿は 賛成でした。
+- 新宿区議会立憲フォーラムは 反対でした。
+
+これは 会派ごとの 態度です。",https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,p.1 議員提出議案第16号,新宿区立学校における修学旅行費の無償化に関する条例…××○××××○×…否決,supported,99a90b962cf6874b6594961c027534f89962ee9efcc74d807e63f19839297caf
+shinjuku-2026-r4-giin-16,easy,content,R84-G16-E-08,決まった 日と 議員 一人ひとりの 投票は、資料に ありません。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,出典に記載がない事項,（本件は解説本文が「一次資料に記載がない」と明示している箇所であり、事実主張ではない）,needs_source,99a90b962cf6874b6594961c027534f89962ee9efcc74d807e63f19839297caf
+shinjuku-2026-r4-giin-16,easy,content,R84-G16-E-09,"会派の 賛否の 理由は わかりません。
+討論と 委員会で 話し合った 内容も わかりません。",https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,出典に記載がない事項,（本件は解説本文が「一次資料に記載がない」と明示している箇所であり、事実主張ではない）,needs_source,99a90b962cf6874b6594961c027534f89962ee9efcc74d807e63f19839297caf
+shinjuku-2026-r4-giin-16,easy,content,R84-G16-E-10,案を 出した 人と、賛成者の 名前は わかりません。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,出典に記載がない事項,（本件は解説本文が「一次資料に記載がない」と明示している箇所であり、事実主張ではない）,needs_source,99a90b962cf6874b6594961c027534f89962ee9efcc74d807e63f19839297caf
+shinjuku-2026-r4-giin-16,easy,content,R84-G16-E-11,"条例の 全文と、始める 日は わかりません。
+概要に ない 細かい 内容も わかりません。",https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,出典に記載がない事項,（本件は解説本文が「一次資料に記載がない」と明示している箇所であり、事実主張ではない）,needs_source,99a90b962cf6874b6594961c027534f89962ee9efcc74d807e63f19839297caf
+shinjuku-2026-r4-giin-16,normal,title,R84-G16-NT-01,議員提出議案第16号 新宿区立学校における修学旅行費の無償化に関する条例,https://www.city.shinjuku.lg.jp/kusei/gikai01_00123620210909_00010.html,be13a80da627976ea01948d6fc1b4a2caa32ea1052c0c5a1d8cc61626f95f0c8,議員提出議案第16号,新宿区立学校における修学旅行費の無償化に関する条例,supported,d936d4695027f249a94e06e861848d4bfbf91b56a37e9a4947112541b0790d0c
+shinjuku-2026-r4-giin-16,normal,summary,R84-G16-NS-01,保護者の経済的負担を軽減し、教育活動の充実を図る必要があるため、区立の中学校における修学旅行費を無償化する。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,p.1 議員提出議案第16号の概要,保護者の経済的負担を軽減し、教育活動の充実を図る必要があるため、区立の中学校における修学旅行費を無償化する。,supported,d936d4695027f249a94e06e861848d4bfbf91b56a37e9a4947112541b0790d0c
+shinjuku-2026-r4-giin-16,normal,content,R84-G16-N-01,令和8年第4回定例会の議員提出議案第16号です。,https://www.city.shinjuku.lg.jp/kusei/gikai01_00123620210909_00010.html,be13a80da627976ea01948d6fc1b4a2caa32ea1052c0c5a1d8cc61626f95f0c8,会期,令和8年第4回定例会,supported,d936d4695027f249a94e06e861848d4bfbf91b56a37e9a4947112541b0790d0c
+shinjuku-2026-r4-giin-16,normal,content,R84-G16-N-02,保護者の経済的負担を軽減し、教育活動の充実を図る必要があるため、区立の中学校における修学旅行費を無償化する。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,p.1 議員提出議案第16号の概要,保護者の経済的負担を軽減し、教育活動の充実を図る必要があるため、区立の中学校における修学旅行費を無償化する。,supported,d936d4695027f249a94e06e861848d4bfbf91b56a37e9a4947112541b0790d0c
+shinjuku-2026-r4-giin-16,normal,content,R84-G16-N-03,概要資料が示す目的と措置は上記のとおりです。条例全文は確認できません。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,出典に記載がない事項,（本件は解説本文が「一次資料に記載がない」と明示している箇所であり、事実主張ではない）,needs_source,d936d4695027f249a94e06e861848d4bfbf91b56a37e9a4947112541b0790d0c
+shinjuku-2026-r4-giin-16,normal,content,R84-G16-N-04,施行期日や実施時期は、確認した資料では分かりません。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,出典に記載がない事項,（本件は解説本文が「一次資料に記載がない」と明示している箇所であり、事実主張ではない）,needs_source,d936d4695027f249a94e06e861848d4bfbf91b56a37e9a4947112541b0790d0c
+shinjuku-2026-r4-giin-16,normal,content,R84-G16-N-05,議決結果は否決でした。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,p.1 議員提出議案第16号,新宿区立学校における修学旅行費の無償化に関する条例…××○××××○×…否決,supported,d936d4695027f249a94e06e861848d4bfbf91b56a37e9a4947112541b0790d0c
+shinjuku-2026-r4-giin-16,normal,content,R84-G16-N-06,"「議案の概要と審議結果」による会派ごとの態度は次のとおりです。
+
+- 自民・参政クラブ: 反対（×）
+- 新宿区議会公明党: 反対（×）
+- 日本共産党新宿区議会議員団: 賛成（○）
+- 新宿未来の会: 反対（×）
+- 立憲民主党・無所属クラブ: 反対（×）
+- 日本維新の会・新宿区議団: 反対（×）
+- 現役世代に優しい新宿: 反対（×）
+- いのちの党 新宿: 賛成（○）
+- 新宿区議会立憲フォーラム: 反対（×）
+
+これは会派ごとの態度です。",https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,p.1 議員提出議案第16号,新宿区立学校における修学旅行費の無償化に関する条例…××○××××○×…否決,supported,d936d4695027f249a94e06e861848d4bfbf91b56a37e9a4947112541b0790d0c
+shinjuku-2026-r4-giin-16,normal,content,R84-G16-N-07,議決日と所属議員ごとの投票は、確認した一次資料に載っていません。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,出典に記載がない事項,（本件は解説本文が「一次資料に記載がない」と明示している箇所であり、事実主張ではない）,needs_source,d936d4695027f249a94e06e861848d4bfbf91b56a37e9a4947112541b0790d0c
+shinjuku-2026-r4-giin-16,normal,content,R84-G16-N-08,各会派の賛否の理由・討論と、委員会での審査の内容は確認できません。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,出典に記載がない事項,（本件は解説本文が「一次資料に記載がない」と明示している箇所であり、事実主張ではない）,needs_source,d936d4695027f249a94e06e861848d4bfbf91b56a37e9a4947112541b0790d0c
+shinjuku-2026-r4-giin-16,normal,content,R84-G16-N-09,提出者・賛成者の氏名は確認できません。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,出典に記載がない事項,（本件は解説本文が「一次資料に記載がない」と明示している箇所であり、事実主張ではない）,needs_source,d936d4695027f249a94e06e861848d4bfbf91b56a37e9a4947112541b0790d0c
+shinjuku-2026-r4-giin-16,normal,content,R84-G16-N-10,条例全文、施行期日、概要を超える細目は確認できません。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,出典に記載がない事項,（本件は解説本文が「一次資料に記載がない」と明示している箇所であり、事実主張ではない）,needs_source,d936d4695027f249a94e06e861848d4bfbf91b56a37e9a4947112541b0790d0c
+shinjuku-2026-r4-giin-16,normal,content,R84-G16-N-11,"- https://www.city.shinjuku.lg.jp/content/000473494.pdf
+  SHA-256: `b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19`",https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,p.1,議案の概要と審議結果,supported,d936d4695027f249a94e06e861848d4bfbf91b56a37e9a4947112541b0790d0c
+shinjuku-2026-r4-giin-16,normal,content,R84-G16-N-12,"- https://www.city.shinjuku.lg.jp/kusei/gikai01_00123620210909_00010.html
+  SHA-256: `be13a80da627976ea01948d6fc1b4a2caa32ea1052c0c5a1d8cc61626f95f0c8`",https://www.city.shinjuku.lg.jp/kusei/gikai01_00123620210909_00010.html,be13a80da627976ea01948d6fc1b4a2caa32ea1052c0c5a1d8cc61626f95f0c8,議員提出議案,新宿区立学校における修学旅行費の無償化に関する条例,supported,d936d4695027f249a94e06e861848d4bfbf91b56a37e9a4947112541b0790d0c
+shinjuku-2026-r4-giin-16,hard,title,R84-G16-HT-01,議員提出議案第16号 新宿区立学校における修学旅行費の無償化に関する条例,https://www.city.shinjuku.lg.jp/kusei/gikai01_00123620210909_00010.html,be13a80da627976ea01948d6fc1b4a2caa32ea1052c0c5a1d8cc61626f95f0c8,議員提出議案第16号,新宿区立学校における修学旅行費の無償化に関する条例,supported,dab1ffca6311fd0a4c75681616023fc5e7f237a0a9d849afa54bf69550004440
+shinjuku-2026-r4-giin-16,hard,summary,R84-G16-HS-01,保護者の経済的負担を軽減し、教育活動の充実を図る必要があるため、区立の中学校における修学旅行費を無償化する。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,p.1 議員提出議案第16号の概要,保護者の経済的負担を軽減し、教育活動の充実を図る必要があるため、区立の中学校における修学旅行費を無償化する。,supported,dab1ffca6311fd0a4c75681616023fc5e7f237a0a9d849afa54bf69550004440
+shinjuku-2026-r4-giin-16,hard,content,R84-G16-H-01,令和8年第4回定例会の議員提出議案第16号である。,https://www.city.shinjuku.lg.jp/kusei/gikai01_00123620210909_00010.html,be13a80da627976ea01948d6fc1b4a2caa32ea1052c0c5a1d8cc61626f95f0c8,会期,令和8年第4回定例会,supported,dab1ffca6311fd0a4c75681616023fc5e7f237a0a9d849afa54bf69550004440
+shinjuku-2026-r4-giin-16,hard,content,R84-G16-H-02,保護者の経済的負担を軽減し、教育活動の充実を図る必要があるため、区立の中学校における修学旅行費を無償化する。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,p.1 議員提出議案第16号の概要,保護者の経済的負担を軽減し、教育活動の充実を図る必要があるため、区立の中学校における修学旅行費を無償化する。,supported,dab1ffca6311fd0a4c75681616023fc5e7f237a0a9d849afa54bf69550004440
+shinjuku-2026-r4-giin-16,hard,content,R84-G16-H-03,保存された一次資料では、条例全文は公表されていない。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,出典に記載がない事項,（本件は解説本文が「一次資料に記載がない」と明示している箇所であり、事実主張ではない）,needs_source,dab1ffca6311fd0a4c75681616023fc5e7f237a0a9d849afa54bf69550004440
+shinjuku-2026-r4-giin-16,hard,content,R84-G16-H-04,施行期日・経過措置は確認した資料では不明である。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,出典に記載がない事項,（本件は解説本文が「一次資料に記載がない」と明示している箇所であり、事実主張ではない）,needs_source,dab1ffca6311fd0a4c75681616023fc5e7f237a0a9d849afa54bf69550004440
+shinjuku-2026-r4-giin-16,hard,content,R84-G16-H-05,議決結果は「否決」である。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,p.1 議員提出議案第16号,新宿区立学校における修学旅行費の無償化に関する条例…××○××××○×…否決,supported,dab1ffca6311fd0a4c75681616023fc5e7f237a0a9d849afa54bf69550004440
+shinjuku-2026-r4-giin-16,hard,content,R84-G16-H-06,"「議案の概要と審議結果」の会派態度は次のとおりである。
+
+| 会派（表の略称） | 態度 |
+|------|------|
+| 自参ク（自民・参政クラブ） | 反対（×） |
+| 公明（新宿区議会公明党） | 反対（×） |
+| 共産（日本共産党新宿区議会議員団） | 賛成（○） |
+| 新宿会（新宿未来の会） | 反対（×） |
+| 民無ク（立憲民主党・無所属クラブ） | 反対（×） |
+| 維新（日本維新の会・新宿区議団） | 反対（×） |
+| 現役（現役世代に優しい新宿） | 反対（×） |
+| いのち（いのちの党 新宿） | 賛成（○） |
+| 新立憲（新宿区議会立憲フォーラム） | 反対（×） |
+
+これは会派ごとの態度である。",https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,p.1 議員提出議案第16号,新宿区立学校における修学旅行費の無償化に関する条例…××○××××○×…否決,supported,dab1ffca6311fd0a4c75681616023fc5e7f237a0a9d849afa54bf69550004440
+shinjuku-2026-r4-giin-16,hard,content,R84-G16-H-07,議決日と所属議員ごとの投票は、確認した一次資料に記載がない。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,出典に記載がない事項,（本件は解説本文が「一次資料に記載がない」と明示している箇所であり、事実主張ではない）,needs_source,dab1ffca6311fd0a4c75681616023fc5e7f237a0a9d849afa54bf69550004440
+shinjuku-2026-r4-giin-16,hard,content,R84-G16-H-08,各会派の賛否の理由・討論と、委員会での審査の内容は確認できない。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,出典に記載がない事項,（本件は解説本文が「一次資料に記載がない」と明示している箇所であり、事実主張ではない）,needs_source,dab1ffca6311fd0a4c75681616023fc5e7f237a0a9d849afa54bf69550004440
+shinjuku-2026-r4-giin-16,hard,content,R84-G16-H-09,提出者・賛成者の氏名は確認できない。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,出典に記載がない事項,（本件は解説本文が「一次資料に記載がない」と明示している箇所であり、事実主張ではない）,needs_source,dab1ffca6311fd0a4c75681616023fc5e7f237a0a9d849afa54bf69550004440
+shinjuku-2026-r4-giin-16,hard,content,R84-G16-H-10,条例全文、施行期日、概要を超える細目は確認できない。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,出典に記載がない事項,（本件は解説本文が「一次資料に記載がない」と明示している箇所であり、事実主張ではない）,needs_source,dab1ffca6311fd0a4c75681616023fc5e7f237a0a9d849afa54bf69550004440
+shinjuku-2026-r4-giin-16,hard,content,R84-G16-H-11,"- https://www.city.shinjuku.lg.jp/content/000473494.pdf
+  SHA-256: `b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19`",https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,p.1,議案の概要と審議結果,supported,dab1ffca6311fd0a4c75681616023fc5e7f237a0a9d849afa54bf69550004440
+shinjuku-2026-r4-giin-16,hard,content,R84-G16-H-12,"- https://www.city.shinjuku.lg.jp/kusei/gikai01_00123620210909_00010.html
+  SHA-256: `be13a80da627976ea01948d6fc1b4a2caa32ea1052c0c5a1d8cc61626f95f0c8`",https://www.city.shinjuku.lg.jp/kusei/gikai01_00123620210909_00010.html,be13a80da627976ea01948d6fc1b4a2caa32ea1052c0c5a1d8cc61626f95f0c8,議員提出議案,新宿区立学校における修学旅行費の無償化に関する条例,supported,dab1ffca6311fd0a4c75681616023fc5e7f237a0a9d849afa54bf69550004440
+shinjuku-2026-r4-giin-17,easy,title,R84-G17-ET-01,区議会の 個人情報の 罰を 厳しくする 案,https://www.city.shinjuku.lg.jp/kusei/gikai01_00123620210909_00010.html,be13a80da627976ea01948d6fc1b4a2caa32ea1052c0c5a1d8cc61626f95f0c8,議員提出議案第17号,新宿区議会の個人情報の保護に関する条例の一部を改正する条例,supported,2fe4e29846c7843dbee739d6a714f423d532d031de745e252df4adc9837bc454
+shinjuku-2026-r4-giin-17,easy,summary,R84-G17-ES-01,区議会の 個人情報の 罰則を 変える 案です。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,p.1 議員提出議案第17号の概要,『個人情報の保護に関する法律等の一部を改正する法律』の一部の施行による『個人情報の保護に関する法律』の改正を踏まえ、保有個人情報の不正な提供等に係る罰則を強化する。,supported,2fe4e29846c7843dbee739d6a714f423d532d031de745e252df4adc9837bc454
+shinjuku-2026-r4-giin-17,easy,content,R84-G17-E-01,2026年（令和8年）第4回定例会の 議案です。,https://www.city.shinjuku.lg.jp/kusei/gikai01_00123620210909_00010.html,be13a80da627976ea01948d6fc1b4a2caa32ea1052c0c5a1d8cc61626f95f0c8,会期,令和8年第4回定例会,supported,2fe4e29846c7843dbee739d6a714f423d532d031de745e252df4adc9837bc454
+shinjuku-2026-r4-giin-17,easy,content,R84-G17-E-02,"会期は 2026年（令和8年）11月27日（金）に 始まりました。
+12月11日（金）に 終わりました。",https://www.city.shinjuku.lg.jp/kusei/gikai01_00123620210909_00010.html,be13a80da627976ea01948d6fc1b4a2caa32ea1052c0c5a1d8cc61626f95f0c8,会期,令和8年11月27日（金曜日）から12月11日（金曜日）まで,supported,2fe4e29846c7843dbee739d6a714f423d532d031de745e252df4adc9837bc454
+shinjuku-2026-r4-giin-17,easy,content,R84-G17-E-03,"【個人情報の保護に関する法律等の一部を改正する法律】［こじんじょうほうのほごにかんするほうりつとうのいちぶをかいせいするほうりつ］（＝個人情報などの 法律を 変える 法律）の 話です。
+その 一部が 始まり、個人情報の 法律が 変わりました。
+これを 受けて、区議会の 条例を 変える 案です。",https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,p.1 議員提出議案第17号の概要,『個人情報の保護に関する法律等の一部を改正する法律』の一部の施行による『個人情報の保護に関する法律』の改正を踏まえ、保有個人情報の不正な提供等に係る罰則を強化する。,supported,2fe4e29846c7843dbee739d6a714f423d532d031de745e252df4adc9837bc454
+shinjuku-2026-r4-giin-17,easy,content,R84-G17-E-04,"区議会が 持つ 個人情報を 不正に 渡すことなどが 対象です。
+その 【罰則】［ばっそく］（＝違反したときの 罰の 決まり）を 厳しくします。",https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,p.1 議員提出議案第17号の概要,『個人情報の保護に関する法律等の一部を改正する法律』の一部の施行による『個人情報の保護に関する法律』の改正を踏まえ、保有個人情報の不正な提供等に係る罰則を強化する。,supported,2fe4e29846c7843dbee739d6a714f423d532d031de745e252df4adc9837bc454
+shinjuku-2026-r4-giin-17,easy,content,R84-G17-E-05,始める 日は、確認した 資料では わかりません。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,出典に記載がない事項,（本件は解説本文が「一次資料に記載がない」と明示している箇所であり、事実主張ではない）,needs_source,2fe4e29846c7843dbee739d6a714f423d532d031de745e252df4adc9837bc454
+shinjuku-2026-r4-giin-17,easy,content,R84-G17-E-06,【可決】［かけつ］（＝案を 認める こと）でした。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,p.1 議員提出議案第17号,新宿区議会の個人情報の保護に関する条例の一部を改正する条例…○○○○○○○○○…可決,supported,2fe4e29846c7843dbee739d6a714f423d532d031de745e252df4adc9837bc454
+shinjuku-2026-r4-giin-17,easy,content,R84-G17-E-07,"「議案の 概要と 審議結果」で 確かめました。
+会派は 9つです。
+9つの 会派 すべてが 賛成しました。
+
+- 自民・参政クラブは 賛成でした。
+- 新宿区議会公明党は 賛成でした。
+- 日本共産党新宿区議会議員団は 賛成でした。
+- 新宿未来の会は 賛成でした。
+- 立憲民主党・無所属クラブは 賛成でした。
+- 日本維新の会・新宿区議団は 賛成でした。
+- 現役世代に優しい新宿は 賛成でした。
+- いのちの党 新宿は 賛成でした。
+- 新宿区議会立憲フォーラムは 賛成でした。
+
+これは 会派ごとの 態度です。",https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,p.1 議員提出議案第17号,新宿区議会の個人情報の保護に関する条例の一部を改正する条例…○○○○○○○○○…可決,supported,2fe4e29846c7843dbee739d6a714f423d532d031de745e252df4adc9837bc454
+shinjuku-2026-r4-giin-17,easy,content,R84-G17-E-08,決まった 日と 議員 一人ひとりの 投票は、資料に ありません。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,出典に記載がない事項,（本件は解説本文が「一次資料に記載がない」と明示している箇所であり、事実主張ではない）,needs_source,2fe4e29846c7843dbee739d6a714f423d532d031de745e252df4adc9837bc454
+shinjuku-2026-r4-giin-17,easy,content,R84-G17-E-09,"会派の 賛否の 理由は わかりません。
+討論と 委員会で 話し合った 内容も わかりません。",https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,出典に記載がない事項,（本件は解説本文が「一次資料に記載がない」と明示している箇所であり、事実主張ではない）,needs_source,2fe4e29846c7843dbee739d6a714f423d532d031de745e252df4adc9837bc454
+shinjuku-2026-r4-giin-17,easy,content,R84-G17-E-10,案を 出した 人と、賛成者の 名前は わかりません。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,出典に記載がない事項,（本件は解説本文が「一次資料に記載がない」と明示している箇所であり、事実主張ではない）,needs_source,2fe4e29846c7843dbee739d6a714f423d532d031de745e252df4adc9837bc454
+shinjuku-2026-r4-giin-17,easy,content,R84-G17-E-11,"条例の 全文と、始める 日は わかりません。
+概要に ない 細かい 内容も わかりません。",https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,出典に記載がない事項,（本件は解説本文が「一次資料に記載がない」と明示している箇所であり、事実主張ではない）,needs_source,2fe4e29846c7843dbee739d6a714f423d532d031de745e252df4adc9837bc454
+shinjuku-2026-r4-giin-17,normal,title,R84-G17-NT-01,議員提出議案第17号 新宿区議会の個人情報の保護に関する条例の一部を改正する条例,https://www.city.shinjuku.lg.jp/kusei/gikai01_00123620210909_00010.html,be13a80da627976ea01948d6fc1b4a2caa32ea1052c0c5a1d8cc61626f95f0c8,議員提出議案第17号,新宿区議会の個人情報の保護に関する条例の一部を改正する条例,supported,0b6deb0f1836445cf3cb16514fd3dc272441a3e4ec0109dcbd3971916c8481d0
+shinjuku-2026-r4-giin-17,normal,summary,R84-G17-NS-01,『個人情報の保護に関する法律等の一部を改正する法律』の一部の施行による『個人情報の保護に関する法律』の改正を踏まえ、保有個人情報の不正な提供等に係る罰則を強化する。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,p.1 議員提出議案第17号の概要,『個人情報の保護に関する法律等の一部を改正する法律』の一部の施行による『個人情報の保護に関する法律』の改正を踏まえ、保有個人情報の不正な提供等に係る罰則を強化する。,supported,0b6deb0f1836445cf3cb16514fd3dc272441a3e4ec0109dcbd3971916c8481d0
+shinjuku-2026-r4-giin-17,normal,content,R84-G17-N-01,令和8年第4回定例会の議員提出議案第17号です。,https://www.city.shinjuku.lg.jp/kusei/gikai01_00123620210909_00010.html,be13a80da627976ea01948d6fc1b4a2caa32ea1052c0c5a1d8cc61626f95f0c8,会期,令和8年第4回定例会,supported,0b6deb0f1836445cf3cb16514fd3dc272441a3e4ec0109dcbd3971916c8481d0
+shinjuku-2026-r4-giin-17,normal,content,R84-G17-N-02,『個人情報の保護に関する法律等の一部を改正する法律』の一部の施行による『個人情報の保護に関する法律』の改正を踏まえ、保有個人情報の不正な提供等に係る罰則を強化する。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,p.1 議員提出議案第17号の概要,『個人情報の保護に関する法律等の一部を改正する法律』の一部の施行による『個人情報の保護に関する法律』の改正を踏まえ、保有個人情報の不正な提供等に係る罰則を強化する。,supported,0b6deb0f1836445cf3cb16514fd3dc272441a3e4ec0109dcbd3971916c8481d0
+shinjuku-2026-r4-giin-17,normal,content,R84-G17-N-03,概要資料が示す目的と措置は上記のとおりです。条例全文は確認できません。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,出典に記載がない事項,（本件は解説本文が「一次資料に記載がない」と明示している箇所であり、事実主張ではない）,needs_source,0b6deb0f1836445cf3cb16514fd3dc272441a3e4ec0109dcbd3971916c8481d0
+shinjuku-2026-r4-giin-17,normal,content,R84-G17-N-04,施行期日や実施時期は、確認した資料では分かりません。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,出典に記載がない事項,（本件は解説本文が「一次資料に記載がない」と明示している箇所であり、事実主張ではない）,needs_source,0b6deb0f1836445cf3cb16514fd3dc272441a3e4ec0109dcbd3971916c8481d0
+shinjuku-2026-r4-giin-17,normal,content,R84-G17-N-05,議決結果は可決でした。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,p.1 議員提出議案第17号,新宿区議会の個人情報の保護に関する条例の一部を改正する条例…○○○○○○○○○…可決,supported,0b6deb0f1836445cf3cb16514fd3dc272441a3e4ec0109dcbd3971916c8481d0
+shinjuku-2026-r4-giin-17,normal,content,R84-G17-N-06,"「議案の概要と審議結果」による会派ごとの態度は次のとおりです。
+
+- 自民・参政クラブ: 賛成（○）
+- 新宿区議会公明党: 賛成（○）
+- 日本共産党新宿区議会議員団: 賛成（○）
+- 新宿未来の会: 賛成（○）
+- 立憲民主党・無所属クラブ: 賛成（○）
+- 日本維新の会・新宿区議団: 賛成（○）
+- 現役世代に優しい新宿: 賛成（○）
+- いのちの党 新宿: 賛成（○）
+- 新宿区議会立憲フォーラム: 賛成（○）
+
+これは会派ごとの態度です。",https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,p.1 議員提出議案第17号,新宿区議会の個人情報の保護に関する条例の一部を改正する条例…○○○○○○○○○…可決,supported,0b6deb0f1836445cf3cb16514fd3dc272441a3e4ec0109dcbd3971916c8481d0
+shinjuku-2026-r4-giin-17,normal,content,R84-G17-N-07,議決日と所属議員ごとの投票は、確認した一次資料に載っていません。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,出典に記載がない事項,（本件は解説本文が「一次資料に記載がない」と明示している箇所であり、事実主張ではない）,needs_source,0b6deb0f1836445cf3cb16514fd3dc272441a3e4ec0109dcbd3971916c8481d0
+shinjuku-2026-r4-giin-17,normal,content,R84-G17-N-08,各会派の賛否の理由・討論と、委員会での審査の内容は確認できません。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,出典に記載がない事項,（本件は解説本文が「一次資料に記載がない」と明示している箇所であり、事実主張ではない）,needs_source,0b6deb0f1836445cf3cb16514fd3dc272441a3e4ec0109dcbd3971916c8481d0
+shinjuku-2026-r4-giin-17,normal,content,R84-G17-N-09,提出者・賛成者の氏名は確認できません。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,出典に記載がない事項,（本件は解説本文が「一次資料に記載がない」と明示している箇所であり、事実主張ではない）,needs_source,0b6deb0f1836445cf3cb16514fd3dc272441a3e4ec0109dcbd3971916c8481d0
+shinjuku-2026-r4-giin-17,normal,content,R84-G17-N-10,条例全文、施行期日、概要を超える細目は確認できません。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,出典に記載がない事項,（本件は解説本文が「一次資料に記載がない」と明示している箇所であり、事実主張ではない）,needs_source,0b6deb0f1836445cf3cb16514fd3dc272441a3e4ec0109dcbd3971916c8481d0
+shinjuku-2026-r4-giin-17,normal,content,R84-G17-N-11,"- https://www.city.shinjuku.lg.jp/content/000473494.pdf
+  SHA-256: `b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19`",https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,p.1,議案の概要と審議結果,supported,0b6deb0f1836445cf3cb16514fd3dc272441a3e4ec0109dcbd3971916c8481d0
+shinjuku-2026-r4-giin-17,normal,content,R84-G17-N-12,"- https://www.city.shinjuku.lg.jp/kusei/gikai01_00123620210909_00010.html
+  SHA-256: `be13a80da627976ea01948d6fc1b4a2caa32ea1052c0c5a1d8cc61626f95f0c8`",https://www.city.shinjuku.lg.jp/kusei/gikai01_00123620210909_00010.html,be13a80da627976ea01948d6fc1b4a2caa32ea1052c0c5a1d8cc61626f95f0c8,議員提出議案,新宿区議会の個人情報の保護に関する条例の一部を改正する条例,supported,0b6deb0f1836445cf3cb16514fd3dc272441a3e4ec0109dcbd3971916c8481d0
+shinjuku-2026-r4-giin-17,hard,title,R84-G17-HT-01,議員提出議案第17号 新宿区議会の個人情報の保護に関する条例の一部を改正する条例,https://www.city.shinjuku.lg.jp/kusei/gikai01_00123620210909_00010.html,be13a80da627976ea01948d6fc1b4a2caa32ea1052c0c5a1d8cc61626f95f0c8,議員提出議案第17号,新宿区議会の個人情報の保護に関する条例の一部を改正する条例,supported,a7461abfa274376e457fe3d605a94cce6de2d0571b6927263f4c1f71e4de2a33
+shinjuku-2026-r4-giin-17,hard,summary,R84-G17-HS-01,『個人情報の保護に関する法律等の一部を改正する法律』の一部の施行による『個人情報の保護に関する法律』の改正を踏まえ、保有個人情報の不正な提供等に係る罰則を強化する。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,p.1 議員提出議案第17号の概要,『個人情報の保護に関する法律等の一部を改正する法律』の一部の施行による『個人情報の保護に関する法律』の改正を踏まえ、保有個人情報の不正な提供等に係る罰則を強化する。,supported,a7461abfa274376e457fe3d605a94cce6de2d0571b6927263f4c1f71e4de2a33
+shinjuku-2026-r4-giin-17,hard,content,R84-G17-H-01,令和8年第4回定例会の議員提出議案第17号である。,https://www.city.shinjuku.lg.jp/kusei/gikai01_00123620210909_00010.html,be13a80da627976ea01948d6fc1b4a2caa32ea1052c0c5a1d8cc61626f95f0c8,会期,令和8年第4回定例会,supported,a7461abfa274376e457fe3d605a94cce6de2d0571b6927263f4c1f71e4de2a33
+shinjuku-2026-r4-giin-17,hard,content,R84-G17-H-02,『個人情報の保護に関する法律等の一部を改正する法律』の一部の施行による『個人情報の保護に関する法律』の改正を踏まえ、保有個人情報の不正な提供等に係る罰則を強化する。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,p.1 議員提出議案第17号の概要,『個人情報の保護に関する法律等の一部を改正する法律』の一部の施行による『個人情報の保護に関する法律』の改正を踏まえ、保有個人情報の不正な提供等に係る罰則を強化する。,supported,a7461abfa274376e457fe3d605a94cce6de2d0571b6927263f4c1f71e4de2a33
+shinjuku-2026-r4-giin-17,hard,content,R84-G17-H-03,保存された一次資料では、条例全文は公表されていない。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,出典に記載がない事項,（本件は解説本文が「一次資料に記載がない」と明示している箇所であり、事実主張ではない）,needs_source,a7461abfa274376e457fe3d605a94cce6de2d0571b6927263f4c1f71e4de2a33
+shinjuku-2026-r4-giin-17,hard,content,R84-G17-H-04,施行期日・経過措置は確認した資料では不明である。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,出典に記載がない事項,（本件は解説本文が「一次資料に記載がない」と明示している箇所であり、事実主張ではない）,needs_source,a7461abfa274376e457fe3d605a94cce6de2d0571b6927263f4c1f71e4de2a33
+shinjuku-2026-r4-giin-17,hard,content,R84-G17-H-05,議決結果は「可決」である。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,p.1 議員提出議案第17号,新宿区議会の個人情報の保護に関する条例の一部を改正する条例…○○○○○○○○○…可決,supported,a7461abfa274376e457fe3d605a94cce6de2d0571b6927263f4c1f71e4de2a33
+shinjuku-2026-r4-giin-17,hard,content,R84-G17-H-06,"「議案の概要と審議結果」の会派態度は次のとおりである。
+
+| 会派（表の略称） | 態度 |
+|------|------|
+| 自参ク（自民・参政クラブ） | 賛成（○） |
+| 公明（新宿区議会公明党） | 賛成（○） |
+| 共産（日本共産党新宿区議会議員団） | 賛成（○） |
+| 新宿会（新宿未来の会） | 賛成（○） |
+| 民無ク（立憲民主党・無所属クラブ） | 賛成（○） |
+| 維新（日本維新の会・新宿区議団） | 賛成（○） |
+| 現役（現役世代に優しい新宿） | 賛成（○） |
+| いのち（いのちの党 新宿） | 賛成（○） |
+| 新立憲（新宿区議会立憲フォーラム） | 賛成（○） |
+
+これは会派ごとの態度である。",https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,p.1 議員提出議案第17号,新宿区議会の個人情報の保護に関する条例の一部を改正する条例…○○○○○○○○○…可決,supported,a7461abfa274376e457fe3d605a94cce6de2d0571b6927263f4c1f71e4de2a33
+shinjuku-2026-r4-giin-17,hard,content,R84-G17-H-07,議決日と所属議員ごとの投票は、確認した一次資料に記載がない。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,出典に記載がない事項,（本件は解説本文が「一次資料に記載がない」と明示している箇所であり、事実主張ではない）,needs_source,a7461abfa274376e457fe3d605a94cce6de2d0571b6927263f4c1f71e4de2a33
+shinjuku-2026-r4-giin-17,hard,content,R84-G17-H-08,各会派の賛否の理由・討論と、委員会での審査の内容は確認できない。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,出典に記載がない事項,（本件は解説本文が「一次資料に記載がない」と明示している箇所であり、事実主張ではない）,needs_source,a7461abfa274376e457fe3d605a94cce6de2d0571b6927263f4c1f71e4de2a33
+shinjuku-2026-r4-giin-17,hard,content,R84-G17-H-09,提出者・賛成者の氏名は確認できない。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,出典に記載がない事項,（本件は解説本文が「一次資料に記載がない」と明示している箇所であり、事実主張ではない）,needs_source,a7461abfa274376e457fe3d605a94cce6de2d0571b6927263f4c1f71e4de2a33
+shinjuku-2026-r4-giin-17,hard,content,R84-G17-H-10,条例全文、施行期日、概要を超える細目は確認できない。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,出典に記載がない事項,（本件は解説本文が「一次資料に記載がない」と明示している箇所であり、事実主張ではない）,needs_source,a7461abfa274376e457fe3d605a94cce6de2d0571b6927263f4c1f71e4de2a33
+shinjuku-2026-r4-giin-17,hard,content,R84-G17-H-11,"- https://www.city.shinjuku.lg.jp/content/000473494.pdf
+  SHA-256: `b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19`",https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,p.1,議案の概要と審議結果,supported,a7461abfa274376e457fe3d605a94cce6de2d0571b6927263f4c1f71e4de2a33
+shinjuku-2026-r4-giin-17,hard,content,R84-G17-H-12,"- https://www.city.shinjuku.lg.jp/kusei/gikai01_00123620210909_00010.html
+  SHA-256: `be13a80da627976ea01948d6fc1b4a2caa32ea1052c0c5a1d8cc61626f95f0c8`",https://www.city.shinjuku.lg.jp/kusei/gikai01_00123620210909_00010.html,be13a80da627976ea01948d6fc1b4a2caa32ea1052c0c5a1d8cc61626f95f0c8,議員提出議案,新宿区議会の個人情報の保護に関する条例の一部を改正する条例,supported,a7461abfa274376e457fe3d605a94cce6de2d0571b6927263f4c1f71e4de2a33
+shinjuku-2026-r4-giin-18,easy,title,R84-G18-ET-01,火葬場の お金を 国に 求める 案,https://www.city.shinjuku.lg.jp/kusei/gikai01_00123620210909_00010.html,be13a80da627976ea01948d6fc1b4a2caa32ea1052c0c5a1d8cc61626f95f0c8,議員提出議案第18号,火葬場の整備等に対する国の財政支援を求める意見書,supported,0a29a64b31f3c945bf3d6ad95618bb4378d353f704e07bcbb291aea709d23774
+shinjuku-2026-r4-giin-18,easy,summary,R84-G18-ES-01,火葬場の お金を 国に 求める 案です。,https://www.city.shinjuku.lg.jp/kusei/gikai01_00123620210909_00010.html,be13a80da627976ea01948d6fc1b4a2caa32ea1052c0c5a1d8cc61626f95f0c8,議員提出議案第18号,火葬場の整備等に対する国の財政支援を求める意見書,supported,0a29a64b31f3c945bf3d6ad95618bb4378d353f704e07bcbb291aea709d23774
+shinjuku-2026-r4-giin-18,easy,content,R84-G18-E-01,2026年（令和8年）第4回定例会の 議案です。,https://www.city.shinjuku.lg.jp/kusei/gikai01_00123620210909_00010.html,be13a80da627976ea01948d6fc1b4a2caa32ea1052c0c5a1d8cc61626f95f0c8,会期,令和8年第4回定例会,supported,0a29a64b31f3c945bf3d6ad95618bb4378d353f704e07bcbb291aea709d23774
+shinjuku-2026-r4-giin-18,easy,content,R84-G18-E-02,"会期は 2026年（令和8年）11月27日（金）に 始まりました。
+12月11日（金）に 終わりました。",https://www.city.shinjuku.lg.jp/kusei/gikai01_00123620210909_00010.html,be13a80da627976ea01948d6fc1b4a2caa32ea1052c0c5a1d8cc61626f95f0c8,会期,令和8年11月27日（金曜日）から12月11日（金曜日）まで,supported,0a29a64b31f3c945bf3d6ad95618bb4378d353f704e07bcbb291aea709d23774
+shinjuku-2026-r4-giin-18,easy,content,R84-G18-E-03,【火葬場】［かそうば］（＝亡くなった 人を 火葬する 施設）を 整えるための 案です。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,p.1 議員提出議案第18号の概要,我が国は、高齢化の進行に伴い、本格的な多死社会を迎えており、火葬需要の増大に施設の供給が追い付かない状況が、今後一層深刻化することが懸念されています。火葬場は公衆衛生の確保と尊厳ある葬送を支える住民生活に不可欠な施設ですが、老朽化が進み、設備の更新等による火葬能力の確保・強化が急務となっています。一方、整備に要する費用は各地方公共団体の財政を大きく圧迫しています。よって、住民が安心して火葬を行える体制を将来にわたり確保するため、国会及び政府に対して措置を講じるよう強く求めました。,supported,0a29a64b31f3c945bf3d6ad95618bb4378d353f704e07bcbb291aea709d23774
+shinjuku-2026-r4-giin-18,easy,content,R84-G18-E-04,【意見書】［いけんしょ］（＝国などに 考えを 伝える 文書）で 求める 内容です。,https://www.city.shinjuku.lg.jp/kusei/gikai01_00123620210909_00010.html,be13a80da627976ea01948d6fc1b4a2caa32ea1052c0c5a1d8cc61626f95f0c8,議員提出議案第18号,火葬場の整備等に対する国の財政支援を求める意見書,supported,0a29a64b31f3c945bf3d6ad95618bb4378d353f704e07bcbb291aea709d23774
+shinjuku-2026-r4-giin-18,easy,content,R84-G18-E-05,"### 原文の 第1項
+
+【火葬場】を 整える お金を、国が 助ける 制度を 求めます。
+新しく 作ることや、広げることが 対象です。
+建てかえ、直すこと、火葬炉の 更新も 含みます。
+地震や 波への 備えも 含みます。",https://www.city.shinjuku.lg.jp/content/000473047.pdf,e8ec976c7da6f26363d46c160ee30427241319a769029780ac3028e462fed14d,要望第1項,火葬場の整備等に対する国庫補助制度の創設火葬場の整備等（新設、増設、建替え、改修、火葬炉等の設備更新、耐震化及び耐浪化を含む。）に対する国庫補助制度を創設すること。,supported,0a29a64b31f3c945bf3d6ad95618bb4378d353f704e07bcbb291aea709d23774
+shinjuku-2026-r4-giin-18,easy,content,R84-G18-E-06,"### 原文の 第2項
+
+【火葬場】を 整えるために 借りた お金の 話です。
+返す お金や 利息を、国が 財政で 助けるよう 求めます。",https://www.city.shinjuku.lg.jp/content/000473047.pdf,e8ec976c7da6f26363d46c160ee30427241319a769029780ac3028e462fed14d,要望第2項,地方財政措置の充実火葬場の整備に係る地方債の元利償還金に対する交付税措置など、地方財政措置の充実を図ること。,supported,0a29a64b31f3c945bf3d6ad95618bb4378d353f704e07bcbb291aea709d23774
+shinjuku-2026-r4-giin-18,easy,content,R84-G18-E-07,"### 原文の 第3項
+
+だれが 【火葬場】を 整えるかを、法律などで 明らかにします。
+国と 自治体の お金の 分担も 明らかにするよう 求めます。
+国が お金を 助ける 根拠を 整えるよう 求めます。",https://www.city.shinjuku.lg.jp/content/000473047.pdf,e8ec976c7da6f26363d46c160ee30427241319a769029780ac3028e462fed14d,要望第3項,整備主体と費用負担の在り方の法令上の明確化火葬場の整備等を行う主体並びに国と地方公共団体の費用負担の在り方を法令上明確にし、国の財政支援の根拠を整備すること。,supported,0a29a64b31f3c945bf3d6ad95618bb4378d353f704e07bcbb291aea709d23774
+shinjuku-2026-r4-giin-18,easy,content,R84-G18-E-08,"宛先は 次の 人たちです。
+- 衆議院議長です。
+- 参議院議長です。
+- 内閣総理大臣です。
+- 総務大臣です。
+- 財務大臣です。
+- 厚生労働大臣です。",https://www.city.shinjuku.lg.jp/content/000473047.pdf,e8ec976c7da6f26363d46c160ee30427241319a769029780ac3028e462fed14d,末尾の宛先,衆議院議長…参議院議長…内閣総理大臣…総務大臣…財務大臣…厚生労働大臣,supported,0a29a64b31f3c945bf3d6ad95618bb4378d353f704e07bcbb291aea709d23774
+shinjuku-2026-r4-giin-18,easy,content,R84-G18-E-09,条例のように 始まる 日は ありません。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,出典に記載がない事項,（本件は解説本文が「一次資料に記載がない」と明示している箇所であり、事実主張ではない）,needs_source,0a29a64b31f3c945bf3d6ad95618bb4378d353f704e07bcbb291aea709d23774
+shinjuku-2026-r4-giin-18,easy,content,R84-G18-E-10,【可決】［かけつ］（＝案を 認める こと）でした。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,p.1 議員提出議案第18号,火葬場の整備等に対する国の財政支援を求める意見書…○○○○○○○○○…可決,supported,0a29a64b31f3c945bf3d6ad95618bb4378d353f704e07bcbb291aea709d23774
+shinjuku-2026-r4-giin-18,easy,content,R84-G18-E-11,"「議案の 概要と 審議結果」で 確かめました。
+会派は 9つです。
+9つの 会派 すべてが 賛成しました。
+
+- 自民・参政クラブは 賛成でした。
+- 新宿区議会公明党は 賛成でした。
+- 日本共産党新宿区議会議員団は 賛成でした。
+- 新宿未来の会は 賛成でした。
+- 立憲民主党・無所属クラブは 賛成でした。
+- 日本維新の会・新宿区議団は 賛成でした。
+- 現役世代に優しい新宿は 賛成でした。
+- いのちの党 新宿は 賛成でした。
+- 新宿区議会立憲フォーラムは 賛成でした。
+
+これは 会派ごとの 態度です。",https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,p.1 議員提出議案第18号,火葬場の整備等に対する国の財政支援を求める意見書…○○○○○○○○○…可決,supported,0a29a64b31f3c945bf3d6ad95618bb4378d353f704e07bcbb291aea709d23774
+shinjuku-2026-r4-giin-18,easy,content,R84-G18-E-12,決まった 日と 議員 一人ひとりの 投票は、資料に ありません。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,出典に記載がない事項,（本件は解説本文が「一次資料に記載がない」と明示している箇所であり、事実主張ではない）,needs_source,0a29a64b31f3c945bf3d6ad95618bb4378d353f704e07bcbb291aea709d23774
+shinjuku-2026-r4-giin-18,easy,content,R84-G18-E-13,"会派の 賛否の 理由は わかりません。
+討論と 委員会で 話し合った 内容も わかりません。",https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,出典に記載がない事項,（本件は解説本文が「一次資料に記載がない」と明示している箇所であり、事実主張ではない）,needs_source,0a29a64b31f3c945bf3d6ad95618bb4378d353f704e07bcbb291aea709d23774
+shinjuku-2026-r4-giin-18,easy,content,R84-G18-E-14,案を 出した 人と、賛成者の 名前は わかりません。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,出典に記載がない事項,（本件は解説本文が「一次資料に記載がない」と明示している箇所であり、事実主張ではない）,needs_source,0a29a64b31f3c945bf3d6ad95618bb4378d353f704e07bcbb291aea709d23774
+shinjuku-2026-r4-giin-18,easy,content,R84-G18-E-15,"【意見書】の PDFの 末尾に 日付が あります。
+2026年（令和8年）12月11日です。",https://www.city.shinjuku.lg.jp/content/000473047.pdf,e8ec976c7da6f26363d46c160ee30427241319a769029780ac3028e462fed14d,末尾の日付,令和８年１２月１１日,supported,0a29a64b31f3c945bf3d6ad95618bb4378d353f704e07bcbb291aea709d23774
+shinjuku-2026-r4-giin-18,easy,content,R84-G18-E-16,これは 議決日を 示す 記載では ありません。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,出典に記載がない事項,（本件は解説本文が「一次資料に記載がない」と明示している箇所であり、事実主張ではない）,needs_source,0a29a64b31f3c945bf3d6ad95618bb4378d353f704e07bcbb291aea709d23774
+shinjuku-2026-r4-giin-18,normal,title,R84-G18-NT-01,議員提出議案第18号 火葬場の整備等に対する国の財政支援を求める意見書,https://www.city.shinjuku.lg.jp/kusei/gikai01_00123620210909_00010.html,be13a80da627976ea01948d6fc1b4a2caa32ea1052c0c5a1d8cc61626f95f0c8,議員提出議案第18号,火葬場の整備等に対する国の財政支援を求める意見書,supported,8328796eb586851236b011828005465e0e4c0cf1c223baad5ffd0d2be04a3eda
+shinjuku-2026-r4-giin-18,normal,summary,R84-G18-NS-01,火葬場の整備等に対する国の財政支援を求める意見書です。,https://www.city.shinjuku.lg.jp/kusei/gikai01_00123620210909_00010.html,be13a80da627976ea01948d6fc1b4a2caa32ea1052c0c5a1d8cc61626f95f0c8,議員提出議案第18号,火葬場の整備等に対する国の財政支援を求める意見書,supported,8328796eb586851236b011828005465e0e4c0cf1c223baad5ffd0d2be04a3eda
+shinjuku-2026-r4-giin-18,normal,content,R84-G18-N-01,令和8年第4回定例会の議員提出議案第18号です。,https://www.city.shinjuku.lg.jp/kusei/gikai01_00123620210909_00010.html,be13a80da627976ea01948d6fc1b4a2caa32ea1052c0c5a1d8cc61626f95f0c8,会期,令和8年第4回定例会,supported,8328796eb586851236b011828005465e0e4c0cf1c223baad5ffd0d2be04a3eda
+shinjuku-2026-r4-giin-18,normal,content,R84-G18-N-02,この意見書は、次に掲げる措置を求めています。,https://www.city.shinjuku.lg.jp/kusei/gikai01_00123620210909_00010.html,be13a80da627976ea01948d6fc1b4a2caa32ea1052c0c5a1d8cc61626f95f0c8,議員提出議案第18号,火葬場の整備等に対する国の財政支援を求める意見書,supported,8328796eb586851236b011828005465e0e4c0cf1c223baad5ffd0d2be04a3eda
+shinjuku-2026-r4-giin-18,normal,content,R84-G18-N-03,"### 第1項 火葬場の整備等に対する国庫補助制度の創設
+
+火葬場の整備等（新設、増設、建替え、改修、火葬炉等の設備更新、耐震化及び耐浪化を含む。）に対する国庫補助制度を創設すること。",https://www.city.shinjuku.lg.jp/content/000473047.pdf,e8ec976c7da6f26363d46c160ee30427241319a769029780ac3028e462fed14d,要望第1項,火葬場の整備等に対する国庫補助制度の創設火葬場の整備等（新設、増設、建替え、改修、火葬炉等の設備更新、耐震化及び耐浪化を含む。）に対する国庫補助制度を創設すること。,supported,8328796eb586851236b011828005465e0e4c0cf1c223baad5ffd0d2be04a3eda
+shinjuku-2026-r4-giin-18,normal,content,R84-G18-N-04,"### 第2項 地方財政措置の充実
+
+火葬場の整備に係る地方債の元利償還金に対する交付税措置など、地方財政措置の充実を図ること。",https://www.city.shinjuku.lg.jp/content/000473047.pdf,e8ec976c7da6f26363d46c160ee30427241319a769029780ac3028e462fed14d,要望第2項,地方財政措置の充実火葬場の整備に係る地方債の元利償還金に対する交付税措置など、地方財政措置の充実を図ること。,supported,8328796eb586851236b011828005465e0e4c0cf1c223baad5ffd0d2be04a3eda
+shinjuku-2026-r4-giin-18,normal,content,R84-G18-N-05,"### 第3項 整備主体と費用負担の在り方の法令上の明確化
+
+火葬場の整備等を行う主体並びに国と地方公共団体の費用負担の在り方を法令上明確にし、国の財政支援の根拠を整備すること。",https://www.city.shinjuku.lg.jp/content/000473047.pdf,e8ec976c7da6f26363d46c160ee30427241319a769029780ac3028e462fed14d,要望第3項,整備主体と費用負担の在り方の法令上の明確化火葬場の整備等を行う主体並びに国と地方公共団体の費用負担の在り方を法令上明確にし、国の財政支援の根拠を整備すること。,supported,8328796eb586851236b011828005465e0e4c0cf1c223baad5ffd0d2be04a3eda
+shinjuku-2026-r4-giin-18,normal,content,R84-G18-N-06,宛先は衆議院議長、参議院議長、内閣総理大臣、総務大臣、財務大臣、厚生労働大臣です。,https://www.city.shinjuku.lg.jp/content/000473047.pdf,e8ec976c7da6f26363d46c160ee30427241319a769029780ac3028e462fed14d,末尾の宛先,衆議院議長…参議院議長…内閣総理大臣…総務大臣…財務大臣…厚生労働大臣,supported,8328796eb586851236b011828005465e0e4c0cf1c223baad5ffd0d2be04a3eda
+shinjuku-2026-r4-giin-18,normal,content,R84-G18-N-07,意見書のため、条例としての施行期日はありません。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,出典に記載がない事項,（本件は解説本文が「一次資料に記載がない」と明示している箇所であり、事実主張ではない）,needs_source,8328796eb586851236b011828005465e0e4c0cf1c223baad5ffd0d2be04a3eda
+shinjuku-2026-r4-giin-18,normal,content,R84-G18-N-08,議決結果は可決でした。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,p.1 議員提出議案第18号,火葬場の整備等に対する国の財政支援を求める意見書…○○○○○○○○○…可決,supported,8328796eb586851236b011828005465e0e4c0cf1c223baad5ffd0d2be04a3eda
+shinjuku-2026-r4-giin-18,normal,content,R84-G18-N-09,"「議案の概要と審議結果」による会派ごとの態度は次のとおりです。
+
+- 自民・参政クラブ: 賛成（○）
+- 新宿区議会公明党: 賛成（○）
+- 日本共産党新宿区議会議員団: 賛成（○）
+- 新宿未来の会: 賛成（○）
+- 立憲民主党・無所属クラブ: 賛成（○）
+- 日本維新の会・新宿区議団: 賛成（○）
+- 現役世代に優しい新宿: 賛成（○）
+- いのちの党 新宿: 賛成（○）
+- 新宿区議会立憲フォーラム: 賛成（○）
+
+これは会派ごとの態度です。",https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,p.1 議員提出議案第18号,火葬場の整備等に対する国の財政支援を求める意見書…○○○○○○○○○…可決,supported,8328796eb586851236b011828005465e0e4c0cf1c223baad5ffd0d2be04a3eda
+shinjuku-2026-r4-giin-18,normal,content,R84-G18-N-10,議決日と所属議員ごとの投票は、確認した一次資料に載っていません。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,出典に記載がない事項,（本件は解説本文が「一次資料に記載がない」と明示している箇所であり、事実主張ではない）,needs_source,8328796eb586851236b011828005465e0e4c0cf1c223baad5ffd0d2be04a3eda
+shinjuku-2026-r4-giin-18,normal,content,R84-G18-N-11,各会派の賛否の理由・討論と、委員会での審査の内容は確認できません。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,出典に記載がない事項,（本件は解説本文が「一次資料に記載がない」と明示している箇所であり、事実主張ではない）,needs_source,8328796eb586851236b011828005465e0e4c0cf1c223baad5ffd0d2be04a3eda
+shinjuku-2026-r4-giin-18,normal,content,R84-G18-N-12,提出者・賛成者の氏名は確認できません。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,出典に記載がない事項,（本件は解説本文が「一次資料に記載がない」と明示している箇所であり、事実主張ではない）,needs_source,8328796eb586851236b011828005465e0e4c0cf1c223baad5ffd0d2be04a3eda
+shinjuku-2026-r4-giin-18,normal,content,R84-G18-N-13,"- https://www.city.shinjuku.lg.jp/content/000473494.pdf
+  SHA-256: `b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19`",https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,p.1,議案の概要と審議結果,supported,8328796eb586851236b011828005465e0e4c0cf1c223baad5ffd0d2be04a3eda
+shinjuku-2026-r4-giin-18,normal,content,R84-G18-N-14,"- https://www.city.shinjuku.lg.jp/kusei/gikai01_00123620210909_00010.html
+  SHA-256: `be13a80da627976ea01948d6fc1b4a2caa32ea1052c0c5a1d8cc61626f95f0c8`",https://www.city.shinjuku.lg.jp/kusei/gikai01_00123620210909_00010.html,be13a80da627976ea01948d6fc1b4a2caa32ea1052c0c5a1d8cc61626f95f0c8,議員提出議案,火葬場の整備等に対する国の財政支援を求める意見書,supported,8328796eb586851236b011828005465e0e4c0cf1c223baad5ffd0d2be04a3eda
+shinjuku-2026-r4-giin-18,normal,content,R84-G18-N-15,"- https://www.city.shinjuku.lg.jp/content/000473047.pdf
+  SHA-256: `e8ec976c7da6f26363d46c160ee30427241319a769029780ac3028e462fed14d`",https://www.city.shinjuku.lg.jp/content/000473047.pdf,e8ec976c7da6f26363d46c160ee30427241319a769029780ac3028e462fed14d,表題,火葬場の整備等に対する国の財政支援を求める意見書,supported,8328796eb586851236b011828005465e0e4c0cf1c223baad5ffd0d2be04a3eda
+shinjuku-2026-r4-giin-18,normal,content,R84-G18-N-16,意見書PDF末尾の日付は、令和8年12月11日です。,https://www.city.shinjuku.lg.jp/content/000473047.pdf,e8ec976c7da6f26363d46c160ee30427241319a769029780ac3028e462fed14d,末尾の日付,令和８年１２月１１日,supported,8328796eb586851236b011828005465e0e4c0cf1c223baad5ffd0d2be04a3eda
+shinjuku-2026-r4-giin-18,normal,content,R84-G18-N-17,これは議決日を示す記載ではありません。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,出典に記載がない事項,（本件は解説本文が「一次資料に記載がない」と明示している箇所であり、事実主張ではない）,needs_source,8328796eb586851236b011828005465e0e4c0cf1c223baad5ffd0d2be04a3eda
+shinjuku-2026-r4-giin-18,normal,content,R84-G18-N-18,意見書は、火葬場の老朽化が進み、整備費用が地方公共団体の財政を圧迫しているとしています。,https://www.city.shinjuku.lg.jp/content/000473047.pdf,e8ec976c7da6f26363d46c160ee30427241319a769029780ac3028e462fed14d,本文冒頭の背景,こうした中、多くの火葬場で老朽化が進み…地方公共団体の財政を大きく圧迫しています。,supported,8328796eb586851236b011828005465e0e4c0cf1c223baad5ffd0d2be04a3eda
+shinjuku-2026-r4-giin-18,hard,title,R84-G18-HT-01,議員提出議案第18号 火葬場の整備等に対する国の財政支援を求める意見書,https://www.city.shinjuku.lg.jp/kusei/gikai01_00123620210909_00010.html,be13a80da627976ea01948d6fc1b4a2caa32ea1052c0c5a1d8cc61626f95f0c8,議員提出議案第18号,火葬場の整備等に対する国の財政支援を求める意見書,supported,fac6b348ad9cefc098b0f4ab1de2b7cc72c2e1523d6b5c723192beb5076d0687
+shinjuku-2026-r4-giin-18,hard,summary,R84-G18-HS-01,火葬場の整備等に対する国の財政支援を求める意見書です。,https://www.city.shinjuku.lg.jp/kusei/gikai01_00123620210909_00010.html,be13a80da627976ea01948d6fc1b4a2caa32ea1052c0c5a1d8cc61626f95f0c8,議員提出議案第18号,火葬場の整備等に対する国の財政支援を求める意見書,supported,fac6b348ad9cefc098b0f4ab1de2b7cc72c2e1523d6b5c723192beb5076d0687
+shinjuku-2026-r4-giin-18,hard,content,R84-G18-H-01,令和8年第4回定例会の議員提出議案第18号である。,https://www.city.shinjuku.lg.jp/kusei/gikai01_00123620210909_00010.html,be13a80da627976ea01948d6fc1b4a2caa32ea1052c0c5a1d8cc61626f95f0c8,会期,令和8年第4回定例会,supported,fac6b348ad9cefc098b0f4ab1de2b7cc72c2e1523d6b5c723192beb5076d0687
+shinjuku-2026-r4-giin-18,hard,content,R84-G18-H-02,この意見書は、次に掲げる措置を求めている。,https://www.city.shinjuku.lg.jp/kusei/gikai01_00123620210909_00010.html,be13a80da627976ea01948d6fc1b4a2caa32ea1052c0c5a1d8cc61626f95f0c8,議員提出議案第18号,火葬場の整備等に対する国の財政支援を求める意見書,supported,fac6b348ad9cefc098b0f4ab1de2b7cc72c2e1523d6b5c723192beb5076d0687
+shinjuku-2026-r4-giin-18,hard,content,R84-G18-H-03,"### 第1項 火葬場の整備等に対する国庫補助制度の創設
+
+火葬場の整備等（新設、増設、建替え、改修、火葬炉等の設備更新、耐震化及び耐浪化を含む。）に対する国庫補助制度を創設すること。",https://www.city.shinjuku.lg.jp/content/000473047.pdf,e8ec976c7da6f26363d46c160ee30427241319a769029780ac3028e462fed14d,要望第1項,火葬場の整備等に対する国庫補助制度の創設火葬場の整備等（新設、増設、建替え、改修、火葬炉等の設備更新、耐震化及び耐浪化を含む。）に対する国庫補助制度を創設すること。,supported,fac6b348ad9cefc098b0f4ab1de2b7cc72c2e1523d6b5c723192beb5076d0687
+shinjuku-2026-r4-giin-18,hard,content,R84-G18-H-04,"### 第2項 地方財政措置の充実
+
+火葬場の整備に係る地方債の元利償還金に対する交付税措置など、地方財政措置の充実を図ること。",https://www.city.shinjuku.lg.jp/content/000473047.pdf,e8ec976c7da6f26363d46c160ee30427241319a769029780ac3028e462fed14d,要望第2項,地方財政措置の充実火葬場の整備に係る地方債の元利償還金に対する交付税措置など、地方財政措置の充実を図ること。,supported,fac6b348ad9cefc098b0f4ab1de2b7cc72c2e1523d6b5c723192beb5076d0687
+shinjuku-2026-r4-giin-18,hard,content,R84-G18-H-05,"### 第3項 整備主体と費用負担の在り方の法令上の明確化
+
+火葬場の整備等を行う主体並びに国と地方公共団体の費用負担の在り方を法令上明確にし、国の財政支援の根拠を整備すること。",https://www.city.shinjuku.lg.jp/content/000473047.pdf,e8ec976c7da6f26363d46c160ee30427241319a769029780ac3028e462fed14d,要望第3項,整備主体と費用負担の在り方の法令上の明確化火葬場の整備等を行う主体並びに国と地方公共団体の費用負担の在り方を法令上明確にし、国の財政支援の根拠を整備すること。,supported,fac6b348ad9cefc098b0f4ab1de2b7cc72c2e1523d6b5c723192beb5076d0687
+shinjuku-2026-r4-giin-18,hard,content,R84-G18-H-06,宛先は衆議院議長、参議院議長、内閣総理大臣、総務大臣、財務大臣、厚生労働大臣である。,https://www.city.shinjuku.lg.jp/content/000473047.pdf,e8ec976c7da6f26363d46c160ee30427241319a769029780ac3028e462fed14d,末尾の宛先,衆議院議長…参議院議長…内閣総理大臣…総務大臣…財務大臣…厚生労働大臣,supported,fac6b348ad9cefc098b0f4ab1de2b7cc72c2e1523d6b5c723192beb5076d0687
+shinjuku-2026-r4-giin-18,hard,content,R84-G18-H-07,意見書であり、条例としての施行期日・経過措置はない。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,出典に記載がない事項,（本件は解説本文が「一次資料に記載がない」と明示している箇所であり、事実主張ではない）,needs_source,fac6b348ad9cefc098b0f4ab1de2b7cc72c2e1523d6b5c723192beb5076d0687
+shinjuku-2026-r4-giin-18,hard,content,R84-G18-H-08,議決結果は「可決」である。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,p.1 議員提出議案第18号,火葬場の整備等に対する国の財政支援を求める意見書…○○○○○○○○○…可決,supported,fac6b348ad9cefc098b0f4ab1de2b7cc72c2e1523d6b5c723192beb5076d0687
+shinjuku-2026-r4-giin-18,hard,content,R84-G18-H-09,"「議案の概要と審議結果」の会派態度は次のとおりである。
+
+| 会派（表の略称） | 態度 |
+|------|------|
+| 自参ク（自民・参政クラブ） | 賛成（○） |
+| 公明（新宿区議会公明党） | 賛成（○） |
+| 共産（日本共産党新宿区議会議員団） | 賛成（○） |
+| 新宿会（新宿未来の会） | 賛成（○） |
+| 民無ク（立憲民主党・無所属クラブ） | 賛成（○） |
+| 維新（日本維新の会・新宿区議団） | 賛成（○） |
+| 現役（現役世代に優しい新宿） | 賛成（○） |
+| いのち（いのちの党 新宿） | 賛成（○） |
+| 新立憲（新宿区議会立憲フォーラム） | 賛成（○） |
+
+これは会派ごとの態度である。",https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,p.1 議員提出議案第18号,火葬場の整備等に対する国の財政支援を求める意見書…○○○○○○○○○…可決,supported,fac6b348ad9cefc098b0f4ab1de2b7cc72c2e1523d6b5c723192beb5076d0687
+shinjuku-2026-r4-giin-18,hard,content,R84-G18-H-10,議決日と所属議員ごとの投票は、確認した一次資料に記載がない。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,出典に記載がない事項,（本件は解説本文が「一次資料に記載がない」と明示している箇所であり、事実主張ではない）,needs_source,fac6b348ad9cefc098b0f4ab1de2b7cc72c2e1523d6b5c723192beb5076d0687
+shinjuku-2026-r4-giin-18,hard,content,R84-G18-H-11,各会派の賛否の理由・討論と、委員会での審査の内容は確認できない。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,出典に記載がない事項,（本件は解説本文が「一次資料に記載がない」と明示している箇所であり、事実主張ではない）,needs_source,fac6b348ad9cefc098b0f4ab1de2b7cc72c2e1523d6b5c723192beb5076d0687
+shinjuku-2026-r4-giin-18,hard,content,R84-G18-H-12,提出者・賛成者の氏名は確認できない。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,出典に記載がない事項,（本件は解説本文が「一次資料に記載がない」と明示している箇所であり、事実主張ではない）,needs_source,fac6b348ad9cefc098b0f4ab1de2b7cc72c2e1523d6b5c723192beb5076d0687
+shinjuku-2026-r4-giin-18,hard,content,R84-G18-H-13,"- https://www.city.shinjuku.lg.jp/content/000473494.pdf
+  SHA-256: `b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19`",https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,p.1,議案の概要と審議結果,supported,fac6b348ad9cefc098b0f4ab1de2b7cc72c2e1523d6b5c723192beb5076d0687
+shinjuku-2026-r4-giin-18,hard,content,R84-G18-H-14,"- https://www.city.shinjuku.lg.jp/kusei/gikai01_00123620210909_00010.html
+  SHA-256: `be13a80da627976ea01948d6fc1b4a2caa32ea1052c0c5a1d8cc61626f95f0c8`",https://www.city.shinjuku.lg.jp/kusei/gikai01_00123620210909_00010.html,be13a80da627976ea01948d6fc1b4a2caa32ea1052c0c5a1d8cc61626f95f0c8,議員提出議案,火葬場の整備等に対する国の財政支援を求める意見書,supported,fac6b348ad9cefc098b0f4ab1de2b7cc72c2e1523d6b5c723192beb5076d0687
+shinjuku-2026-r4-giin-18,hard,content,R84-G18-H-15,"- https://www.city.shinjuku.lg.jp/content/000473047.pdf
+  SHA-256: `e8ec976c7da6f26363d46c160ee30427241319a769029780ac3028e462fed14d`",https://www.city.shinjuku.lg.jp/content/000473047.pdf,e8ec976c7da6f26363d46c160ee30427241319a769029780ac3028e462fed14d,表題,火葬場の整備等に対する国の財政支援を求める意見書,supported,fac6b348ad9cefc098b0f4ab1de2b7cc72c2e1523d6b5c723192beb5076d0687
+shinjuku-2026-r4-giin-18,hard,content,R84-G18-H-16,"「議案の概要と審議結果」は、次のように記載している。
+
+> 我が国は、高齢化の進行に伴い、本格的な多死社会を迎えており、火葬需要の増大に施設の供給が追い付かない状況が、今後一層深刻化することが懸念されています。火葬場は公衆衛生の確保と尊厳ある葬送を支える住民生活に不可欠な施設ですが、老朽化が進み、設備の更新等による火葬能力の確保・強化が急務となっています。一方、整備に要する費用は各地方公共団体の財政を大きく圧迫しています。よって、住民が安心して火葬を行える体制を将来にわたり確保するため、国会及び政府に対して措置を講じるよう強く求めました。",https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,p.1 議員提出議案第18号の概要,我が国は、高齢化の進行に伴い、本格的な多死社会を迎えており、火葬需要の増大に施設の供給が追い付かない状況が、今後一層深刻化することが懸念されています。火葬場は公衆衛生の確保と尊厳ある葬送を支える住民生活に不可欠な施設ですが、老朽化が進み、設備の更新等による火葬能力の確保・強化が急務となっています。一方、整備に要する費用は各地方公共団体の財政を大きく圧迫しています。よって、住民が安心して火葬を行える体制を将来にわたり確保するため、国会及び政府に対して措置を講じるよう強く求めました。,supported,fac6b348ad9cefc098b0f4ab1de2b7cc72c2e1523d6b5c723192beb5076d0687
+shinjuku-2026-r4-giin-18,hard,content,R84-G18-H-17,意見書PDF末尾の日付は、令和8年12月11日である。,https://www.city.shinjuku.lg.jp/content/000473047.pdf,e8ec976c7da6f26363d46c160ee30427241319a769029780ac3028e462fed14d,末尾の日付,令和８年１２月１１日,supported,fac6b348ad9cefc098b0f4ab1de2b7cc72c2e1523d6b5c723192beb5076d0687
+shinjuku-2026-r4-giin-18,hard,content,R84-G18-H-18,これは議決日を示す記載ではない。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,出典に記載がない事項,（本件は解説本文が「一次資料に記載がない」と明示している箇所であり、事実主張ではない）,needs_source,fac6b348ad9cefc098b0f4ab1de2b7cc72c2e1523d6b5c723192beb5076d0687
+shinjuku-2026-r4-giin-19,easy,title,R84-G19-ET-01,自治体の 情報の 安全を 求める 案,https://www.city.shinjuku.lg.jp/kusei/gikai01_00123620210909_00010.html,be13a80da627976ea01948d6fc1b4a2caa32ea1052c0c5a1d8cc61626f95f0c8,議員提出議案第19号,地方公共団体の情報システム標準化に伴うセキュリティ対策の強化を求める意見書,supported,d41b196420393bd6699a545a609a6f76870dd92e2d9ba7f8bf5b32e8bcc7b9aa
+shinjuku-2026-r4-giin-19,easy,summary,R84-G19-ES-01,自治体の 情報の 安全を 求める 案です。,https://www.city.shinjuku.lg.jp/kusei/gikai01_00123620210909_00010.html,be13a80da627976ea01948d6fc1b4a2caa32ea1052c0c5a1d8cc61626f95f0c8,議員提出議案第19号,地方公共団体の情報システム標準化に伴うセキュリティ対策の強化を求める意見書,supported,d41b196420393bd6699a545a609a6f76870dd92e2d9ba7f8bf5b32e8bcc7b9aa
+shinjuku-2026-r4-giin-19,easy,content,R84-G19-E-01,2026年（令和8年）第4回定例会の 議案です。,https://www.city.shinjuku.lg.jp/kusei/gikai01_00123620210909_00010.html,be13a80da627976ea01948d6fc1b4a2caa32ea1052c0c5a1d8cc61626f95f0c8,会期,令和8年第4回定例会,supported,d41b196420393bd6699a545a609a6f76870dd92e2d9ba7f8bf5b32e8bcc7b9aa
+shinjuku-2026-r4-giin-19,easy,content,R84-G19-E-02,"会期は 2026年（令和8年）11月27日（金）に 始まりました。
+12月11日（金）に 終わりました。",https://www.city.shinjuku.lg.jp/kusei/gikai01_00123620210909_00010.html,be13a80da627976ea01948d6fc1b4a2caa32ea1052c0c5a1d8cc61626f95f0c8,会期,令和8年11月27日（金曜日）から12月11日（金曜日）まで,supported,d41b196420393bd6699a545a609a6f76870dd92e2d9ba7f8bf5b32e8bcc7b9aa
+shinjuku-2026-r4-giin-19,easy,content,R84-G19-E-03,自治体の 情報システムを 安全にするための 案です。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,p.1 議員提出議案第19号の概要,政府においては、地方公共団体の情報システムの標準化・共通化を進めるため、ガバメントクラウドの利用が推進されています。ガバメントクラウドは、行政サービスの効率化や利便性向上に資する一方、サイバー攻撃やシステム障害が発生した場合には広範囲に影響が及ぶおそれがあります。また、各地方公共団体が単独で高度なセキュリティ対策を講じることには限界があります。よって、国会及び政府に対して統一的かつ実効性のある安全対策を速やかに実施するよう強く求めました。,supported,d41b196420393bd6699a545a609a6f76870dd92e2d9ba7f8bf5b32e8bcc7b9aa
+shinjuku-2026-r4-giin-19,easy,content,R84-G19-E-04,【意見書】［いけんしょ］（＝国などに 考えを 伝える 文書）で 求める 内容です。,https://www.city.shinjuku.lg.jp/kusei/gikai01_00123620210909_00010.html,be13a80da627976ea01948d6fc1b4a2caa32ea1052c0c5a1d8cc61626f95f0c8,議員提出議案第19号,地方公共団体の情報システム標準化に伴うセキュリティ対策の強化を求める意見書,supported,d41b196420393bd6699a545a609a6f76870dd92e2d9ba7f8bf5b32e8bcc7b9aa
+shinjuku-2026-r4-giin-19,easy,content,R84-G19-E-05,"### 原文の 第1項
+
+安全を 何重にも 確かめる 対策を 求めます。
+利用者を 複数の 方法で 確かめます。
+情報を 見られる 権限を 必要な 範囲に 絞ります。
+通信と データを 暗号で 守ります。
+端末を 管理し、おかしな 通信を 見張ります。",https://www.city.shinjuku.lg.jp/content/000473048.pdf,06de06a63de1404792bf90de57da924015715c1ededfb5039b5c2f14cb30f9ff,要望第1項,多層的なセキュリティ対策の徹底ゼロトラストの考え方に基づき、多要素認証、アクセス権限の最小化、通信・データの暗号化、端末管理及び異常通信の監視を徹底すること。,supported,d41b196420393bd6699a545a609a6f76870dd92e2d9ba7f8bf5b32e8bcc7b9aa
+shinjuku-2026-r4-giin-19,easy,content,R84-G19-E-06,"### 原文の 第2項
+
+別の 専門家が、定期的に 安全を 調べるよう 求めます。
+弱いところや 不正に 入れるかを 調べます。
+結果と 直した 状況を 公表するよう 求めます。",https://www.city.shinjuku.lg.jp/content/000473048.pdf,06de06a63de1404792bf90de57da924015715c1ededfb5039b5c2f14cb30f9ff,要望第2項,第三者による監査・検証の強化ガバメントクラウドの提供事業者及び関連システムについて、独立した第三者による定期的なセキュリティ監査、脆弱性診断及び侵入テストを実施し、その結果と改善状況を適切に公表すること。,supported,d41b196420393bd6699a545a609a6f76870dd92e2d9ba7f8bf5b32e8bcc7b9aa
+shinjuku-2026-r4-giin-19,easy,content,R84-G19-E-07,"### 原文の 第3項
+
+故障や 攻撃への 備えを 求めます。
+データを 複数の 場所に 保存します。
+早く 戻す 体制と、別の 作業方法を 整えます。
+定期的な 訓練も 求めます。",https://www.city.shinjuku.lg.jp/content/000473048.pdf,06de06a63de1404792bf90de57da924015715c1ededfb5039b5c2f14cb30f9ff,要望第3項,障害・サイバー攻撃への備えの強化大規模障害、ランサムウェア、通信遮断及びデータ破損等を想定し、複数拠点へのバックアップ、迅速な復旧体制、代替運用手段及び定期的な訓練を整備すること。,supported,d41b196420393bd6699a545a609a6f76870dd92e2d9ba7f8bf5b32e8bcc7b9aa
+shinjuku-2026-r4-giin-19,easy,content,R84-G19-E-08,"### 原文の 第4項
+
+国、自治体、事業者の 責任を 明らかにするよう 求めます。
+報告や 復旧、損害が 出たときの 対応を 決めます。
+契約と 運用の 決まりに 書くよう 求めます。",https://www.city.shinjuku.lg.jp/content/000473048.pdf,06de06a63de1404792bf90de57da924015715c1ededfb5039b5c2f14cb30f9ff,要望第4項,障害発生時の責任分担の明確化国、地方公共団体、クラウド事業者及びシステム開発事業者の責任範囲、報告義務、復旧手順及び損害発生時の対応を、契約及び運用規程において明確化すること。,supported,d41b196420393bd6699a545a609a6f76870dd92e2d9ba7f8bf5b32e8bcc7b9aa
+shinjuku-2026-r4-giin-19,easy,content,R84-G19-E-09,"### 原文の 第5項
+
+自治体の 安全対策の 差を 減らすよう 求めます。
+専門家を 送り、育て、相談先を 充実させます。
+監視と 記録の 分析を 共同で 使えるようにします。
+必要な お金の 支援も 求めます。",https://www.city.shinjuku.lg.jp/content/000473048.pdf,06de06a63de1404792bf90de57da924015715c1ededfb5039b5c2f14cb30f9ff,要望第5項,地方公共団体への支援強化地方公共団体ごとのセキュリティ格差を解消するため、専門人材の派遣・育成、相談窓口の充実、監視・ログ分析機能の共同利用及び必要な財政措置を講じること。,supported,d41b196420393bd6699a545a609a6f76870dd92e2d9ba7f8bf5b32e8bcc7b9aa
+shinjuku-2026-r4-giin-19,easy,content,R84-G19-E-10,"### 原文の 第6項
+
+個人情報などを 置く 場所を 明らかにするよう 求めます。
+利用の 権限や、仕事を 頼む 先の 管理も 対象です。
+外国に 情報を 移すかどうかも 明らかにします。
+住民が わかる 形で 公開するよう 求めます。",https://www.city.shinjuku.lg.jp/content/000473048.pdf,06de06a63de1404792bf90de57da924015715c1ededfb5039b5c2f14cb30f9ff,要望第6項,個人情報保護とデータ主権の確保個人情報及び重要行政情報について、保存場所、アクセス権限、委託先管理及び国外移転の有無を明確にし、住民が理解できる形で情報公開を行うこと。,supported,d41b196420393bd6699a545a609a6f76870dd92e2d9ba7f8bf5b32e8bcc7b9aa
+shinjuku-2026-r4-giin-19,easy,content,R84-G19-E-11,"### 原文の 第7項
+
+安全の 基準や、問題が 起きた 状況の 公表を 求めます。
+再び 起こさない 方法や、仕事を 続ける 計画も 対象です。
+できる 範囲で、わかりやすく 公表するよう 求めます。",https://www.city.shinjuku.lg.jp/content/000473048.pdf,06de06a63de1404792bf90de57da924015715c1ededfb5039b5c2f14cb30f9ff,要望第7項,透明性と住民への説明責任の確保セキュリティ基準、インシデントの発生状況、再発防止策及びサービス継続計画について、可能な範囲で分かりやすく公表すること。,supported,d41b196420393bd6699a545a609a6f76870dd92e2d9ba7f8bf5b32e8bcc7b9aa
+shinjuku-2026-r4-giin-19,easy,content,R84-G19-E-12,"### 原文の 第8項
+
+期限だけを 優先しない 移行の 支援を 求めます。
+自治体の 準備に 合わせて 柔軟に 助けます。
+十分に 確かめる 期間も 確保するよう 求めます。",https://www.city.shinjuku.lg.jp/content/000473048.pdf,06de06a63de1404792bf90de57da924015715c1ededfb5039b5c2f14cb30f9ff,要望第8項,導入スケジュールと安全性の両立移行期限を優先するあまり、検証不足や現場への過度な負担が生じないよう、地方公共団体の準備状況を踏まえた柔軟な移行支援と、十分な検証期間を確保すること。,supported,d41b196420393bd6699a545a609a6f76870dd92e2d9ba7f8bf5b32e8bcc7b9aa
+shinjuku-2026-r4-giin-19,easy,content,R84-G19-E-13,"宛先は 次の 人たちです。
+- 衆議院議長です。
+- 参議院議長です。
+- 内閣総理大臣です。
+- 総務大臣です。
+- デジタル大臣です。
+- 経済産業大臣です。",https://www.city.shinjuku.lg.jp/content/000473048.pdf,06de06a63de1404792bf90de57da924015715c1ededfb5039b5c2f14cb30f9ff,末尾の宛先,衆議院議長…参議院議長…内閣総理大臣…総務大臣…デジタル大臣…経済産業大臣,supported,d41b196420393bd6699a545a609a6f76870dd92e2d9ba7f8bf5b32e8bcc7b9aa
+shinjuku-2026-r4-giin-19,easy,content,R84-G19-E-14,条例のように 始まる 日は ありません。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,出典に記載がない事項,（本件は解説本文が「一次資料に記載がない」と明示している箇所であり、事実主張ではない）,needs_source,d41b196420393bd6699a545a609a6f76870dd92e2d9ba7f8bf5b32e8bcc7b9aa
+shinjuku-2026-r4-giin-19,easy,content,R84-G19-E-15,【可決】［かけつ］（＝案を 認める こと）でした。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,p.1 議員提出議案第19号,地方公共団体の情報システム標準化に伴うセキュリティ対策の強化を求める意見書…○○○○○○○○○…可決,supported,d41b196420393bd6699a545a609a6f76870dd92e2d9ba7f8bf5b32e8bcc7b9aa
+shinjuku-2026-r4-giin-19,easy,content,R84-G19-E-16,"「議案の 概要と 審議結果」で 確かめました。
+会派は 9つです。
+9つの 会派 すべてが 賛成しました。
+
+- 自民・参政クラブは 賛成でした。
+- 新宿区議会公明党は 賛成でした。
+- 日本共産党新宿区議会議員団は 賛成でした。
+- 新宿未来の会は 賛成でした。
+- 立憲民主党・無所属クラブは 賛成でした。
+- 日本維新の会・新宿区議団は 賛成でした。
+- 現役世代に優しい新宿は 賛成でした。
+- いのちの党 新宿は 賛成でした。
+- 新宿区議会立憲フォーラムは 賛成でした。
+
+これは 会派ごとの 態度です。",https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,p.1 議員提出議案第19号,地方公共団体の情報システム標準化に伴うセキュリティ対策の強化を求める意見書…○○○○○○○○○…可決,supported,d41b196420393bd6699a545a609a6f76870dd92e2d9ba7f8bf5b32e8bcc7b9aa
+shinjuku-2026-r4-giin-19,easy,content,R84-G19-E-17,決まった 日と 議員 一人ひとりの 投票は、資料に ありません。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,出典に記載がない事項,（本件は解説本文が「一次資料に記載がない」と明示している箇所であり、事実主張ではない）,needs_source,d41b196420393bd6699a545a609a6f76870dd92e2d9ba7f8bf5b32e8bcc7b9aa
+shinjuku-2026-r4-giin-19,easy,content,R84-G19-E-18,"会派の 賛否の 理由は わかりません。
+討論と 委員会で 話し合った 内容も わかりません。",https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,出典に記載がない事項,（本件は解説本文が「一次資料に記載がない」と明示している箇所であり、事実主張ではない）,needs_source,d41b196420393bd6699a545a609a6f76870dd92e2d9ba7f8bf5b32e8bcc7b9aa
+shinjuku-2026-r4-giin-19,easy,content,R84-G19-E-19,案を 出した 人と、賛成者の 名前は わかりません。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,出典に記載がない事項,（本件は解説本文が「一次資料に記載がない」と明示している箇所であり、事実主張ではない）,needs_source,d41b196420393bd6699a545a609a6f76870dd92e2d9ba7f8bf5b32e8bcc7b9aa
+shinjuku-2026-r4-giin-19,easy,content,R84-G19-E-20,"【意見書】の PDFの 末尾に 日付が あります。
+2026年（令和8年）12月11日です。",https://www.city.shinjuku.lg.jp/content/000473048.pdf,06de06a63de1404792bf90de57da924015715c1ededfb5039b5c2f14cb30f9ff,末尾の日付,令和８年１２月１１日,supported,d41b196420393bd6699a545a609a6f76870dd92e2d9ba7f8bf5b32e8bcc7b9aa
+shinjuku-2026-r4-giin-19,easy,content,R84-G19-E-21,これは 議決日を 示す 記載では ありません。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,出典に記載がない事項,（本件は解説本文が「一次資料に記載がない」と明示している箇所であり、事実主張ではない）,needs_source,d41b196420393bd6699a545a609a6f76870dd92e2d9ba7f8bf5b32e8bcc7b9aa
+shinjuku-2026-r4-giin-19,normal,title,R84-G19-NT-01,議員提出議案第19号 地方公共団体の情報システム標準化に伴うセキュリティ対策の強化を求める意見書,https://www.city.shinjuku.lg.jp/kusei/gikai01_00123620210909_00010.html,be13a80da627976ea01948d6fc1b4a2caa32ea1052c0c5a1d8cc61626f95f0c8,議員提出議案第19号,地方公共団体の情報システム標準化に伴うセキュリティ対策の強化を求める意見書,supported,6f3f0db484497cd89938a0b593c332a4131b535eb151c64d4de4dac7efab584a
+shinjuku-2026-r4-giin-19,normal,summary,R84-G19-NS-01,地方公共団体の情報システム標準化に伴うセキュリティ対策の強化を求める意見書です。,https://www.city.shinjuku.lg.jp/kusei/gikai01_00123620210909_00010.html,be13a80da627976ea01948d6fc1b4a2caa32ea1052c0c5a1d8cc61626f95f0c8,議員提出議案第19号,地方公共団体の情報システム標準化に伴うセキュリティ対策の強化を求める意見書,supported,6f3f0db484497cd89938a0b593c332a4131b535eb151c64d4de4dac7efab584a
+shinjuku-2026-r4-giin-19,normal,content,R84-G19-N-01,令和8年第4回定例会の議員提出議案第19号です。,https://www.city.shinjuku.lg.jp/kusei/gikai01_00123620210909_00010.html,be13a80da627976ea01948d6fc1b4a2caa32ea1052c0c5a1d8cc61626f95f0c8,会期,令和8年第4回定例会,supported,6f3f0db484497cd89938a0b593c332a4131b535eb151c64d4de4dac7efab584a
+shinjuku-2026-r4-giin-19,normal,content,R84-G19-N-02,この意見書は、次に掲げる措置を求めています。,https://www.city.shinjuku.lg.jp/kusei/gikai01_00123620210909_00010.html,be13a80da627976ea01948d6fc1b4a2caa32ea1052c0c5a1d8cc61626f95f0c8,議員提出議案第19号,地方公共団体の情報システム標準化に伴うセキュリティ対策の強化を求める意見書,supported,6f3f0db484497cd89938a0b593c332a4131b535eb151c64d4de4dac7efab584a
+shinjuku-2026-r4-giin-19,normal,content,R84-G19-N-03,"### 第1項 多層的なセキュリティ対策の徹底
+
+ゼロトラストの考え方に基づき、多要素認証、アクセス権限の最小化、通信・データの暗号化、端末管理及び異常通信の監視を徹底すること。",https://www.city.shinjuku.lg.jp/content/000473048.pdf,06de06a63de1404792bf90de57da924015715c1ededfb5039b5c2f14cb30f9ff,要望第1項,多層的なセキュリティ対策の徹底ゼロトラストの考え方に基づき、多要素認証、アクセス権限の最小化、通信・データの暗号化、端末管理及び異常通信の監視を徹底すること。,supported,6f3f0db484497cd89938a0b593c332a4131b535eb151c64d4de4dac7efab584a
+shinjuku-2026-r4-giin-19,normal,content,R84-G19-N-04,"### 第2項 第三者による監査・検証の強化
+
+ガバメントクラウドの提供事業者及び関連システムについて、独立した第三者による定期的なセキュリティ監査、脆弱性診断及び侵入テストを実施し、その結果と改善状況を適切に公表すること。",https://www.city.shinjuku.lg.jp/content/000473048.pdf,06de06a63de1404792bf90de57da924015715c1ededfb5039b5c2f14cb30f9ff,要望第2項,第三者による監査・検証の強化ガバメントクラウドの提供事業者及び関連システムについて、独立した第三者による定期的なセキュリティ監査、脆弱性診断及び侵入テストを実施し、その結果と改善状況を適切に公表すること。,supported,6f3f0db484497cd89938a0b593c332a4131b535eb151c64d4de4dac7efab584a
+shinjuku-2026-r4-giin-19,normal,content,R84-G19-N-05,"### 第3項 障害・サイバー攻撃への備えの強化
+
+大規模障害、ランサムウェア、通信遮断及びデータ破損等を想定し、複数拠点へのバックアップ、迅速な復旧体制、代替運用手段及び定期的な訓練を整備すること。",https://www.city.shinjuku.lg.jp/content/000473048.pdf,06de06a63de1404792bf90de57da924015715c1ededfb5039b5c2f14cb30f9ff,要望第3項,障害・サイバー攻撃への備えの強化大規模障害、ランサムウェア、通信遮断及びデータ破損等を想定し、複数拠点へのバックアップ、迅速な復旧体制、代替運用手段及び定期的な訓練を整備すること。,supported,6f3f0db484497cd89938a0b593c332a4131b535eb151c64d4de4dac7efab584a
+shinjuku-2026-r4-giin-19,normal,content,R84-G19-N-06,"### 第4項 障害発生時の責任分担の明確化
+
+国、地方公共団体、クラウド事業者及びシステム開発事業者の責任範囲、報告義務、復旧手順及び損害発生時の対応を、契約及び運用規程において明確化すること。",https://www.city.shinjuku.lg.jp/content/000473048.pdf,06de06a63de1404792bf90de57da924015715c1ededfb5039b5c2f14cb30f9ff,要望第4項,障害発生時の責任分担の明確化国、地方公共団体、クラウド事業者及びシステム開発事業者の責任範囲、報告義務、復旧手順及び損害発生時の対応を、契約及び運用規程において明確化すること。,supported,6f3f0db484497cd89938a0b593c332a4131b535eb151c64d4de4dac7efab584a
+shinjuku-2026-r4-giin-19,normal,content,R84-G19-N-07,"### 第5項 地方公共団体への支援強化
+
+地方公共団体ごとのセキュリティ格差を解消するため、専門人材の派遣・育成、相談窓口の充実、監視・ログ分析機能の共同利用及び必要な財政措置を講じること。",https://www.city.shinjuku.lg.jp/content/000473048.pdf,06de06a63de1404792bf90de57da924015715c1ededfb5039b5c2f14cb30f9ff,要望第5項,地方公共団体への支援強化地方公共団体ごとのセキュリティ格差を解消するため、専門人材の派遣・育成、相談窓口の充実、監視・ログ分析機能の共同利用及び必要な財政措置を講じること。,supported,6f3f0db484497cd89938a0b593c332a4131b535eb151c64d4de4dac7efab584a
+shinjuku-2026-r4-giin-19,normal,content,R84-G19-N-08,"### 第6項 個人情報保護とデータ主権の確保
+
+個人情報及び重要行政情報について、保存場所、アクセス権限、委託先管理及び国外移転の有無を明確にし、住民が理解できる形で情報公開を行うこと。",https://www.city.shinjuku.lg.jp/content/000473048.pdf,06de06a63de1404792bf90de57da924015715c1ededfb5039b5c2f14cb30f9ff,要望第6項,個人情報保護とデータ主権の確保個人情報及び重要行政情報について、保存場所、アクセス権限、委託先管理及び国外移転の有無を明確にし、住民が理解できる形で情報公開を行うこと。,supported,6f3f0db484497cd89938a0b593c332a4131b535eb151c64d4de4dac7efab584a
+shinjuku-2026-r4-giin-19,normal,content,R84-G19-N-09,"### 第7項 透明性と住民への説明責任の確保
+
+セキュリティ基準、インシデントの発生状況、再発防止策及びサービス継続計画について、可能な範囲で分かりやすく公表すること。",https://www.city.shinjuku.lg.jp/content/000473048.pdf,06de06a63de1404792bf90de57da924015715c1ededfb5039b5c2f14cb30f9ff,要望第7項,透明性と住民への説明責任の確保セキュリティ基準、インシデントの発生状況、再発防止策及びサービス継続計画について、可能な範囲で分かりやすく公表すること。,supported,6f3f0db484497cd89938a0b593c332a4131b535eb151c64d4de4dac7efab584a
+shinjuku-2026-r4-giin-19,normal,content,R84-G19-N-10,"### 第8項 導入スケジュールと安全性の両立
+
+移行期限を優先するあまり、検証不足や現場への過度な負担が生じないよう、地方公共団体の準備状況を踏まえた柔軟な移行支援と、十分な検証期間を確保すること。",https://www.city.shinjuku.lg.jp/content/000473048.pdf,06de06a63de1404792bf90de57da924015715c1ededfb5039b5c2f14cb30f9ff,要望第8項,導入スケジュールと安全性の両立移行期限を優先するあまり、検証不足や現場への過度な負担が生じないよう、地方公共団体の準備状況を踏まえた柔軟な移行支援と、十分な検証期間を確保すること。,supported,6f3f0db484497cd89938a0b593c332a4131b535eb151c64d4de4dac7efab584a
+shinjuku-2026-r4-giin-19,normal,content,R84-G19-N-11,宛先は衆議院議長、参議院議長、内閣総理大臣、総務大臣、デジタル大臣、経済産業大臣です。,https://www.city.shinjuku.lg.jp/content/000473048.pdf,06de06a63de1404792bf90de57da924015715c1ededfb5039b5c2f14cb30f9ff,末尾の宛先,衆議院議長…参議院議長…内閣総理大臣…総務大臣…デジタル大臣…経済産業大臣,supported,6f3f0db484497cd89938a0b593c332a4131b535eb151c64d4de4dac7efab584a
+shinjuku-2026-r4-giin-19,normal,content,R84-G19-N-12,意見書のため、条例としての施行期日はありません。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,出典に記載がない事項,（本件は解説本文が「一次資料に記載がない」と明示している箇所であり、事実主張ではない）,needs_source,6f3f0db484497cd89938a0b593c332a4131b535eb151c64d4de4dac7efab584a
+shinjuku-2026-r4-giin-19,normal,content,R84-G19-N-13,議決結果は可決でした。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,p.1 議員提出議案第19号,地方公共団体の情報システム標準化に伴うセキュリティ対策の強化を求める意見書…○○○○○○○○○…可決,supported,6f3f0db484497cd89938a0b593c332a4131b535eb151c64d4de4dac7efab584a
+shinjuku-2026-r4-giin-19,normal,content,R84-G19-N-14,"「議案の概要と審議結果」による会派ごとの態度は次のとおりです。
+
+- 自民・参政クラブ: 賛成（○）
+- 新宿区議会公明党: 賛成（○）
+- 日本共産党新宿区議会議員団: 賛成（○）
+- 新宿未来の会: 賛成（○）
+- 立憲民主党・無所属クラブ: 賛成（○）
+- 日本維新の会・新宿区議団: 賛成（○）
+- 現役世代に優しい新宿: 賛成（○）
+- いのちの党 新宿: 賛成（○）
+- 新宿区議会立憲フォーラム: 賛成（○）
+
+これは会派ごとの態度です。",https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,p.1 議員提出議案第19号,地方公共団体の情報システム標準化に伴うセキュリティ対策の強化を求める意見書…○○○○○○○○○…可決,supported,6f3f0db484497cd89938a0b593c332a4131b535eb151c64d4de4dac7efab584a
+shinjuku-2026-r4-giin-19,normal,content,R84-G19-N-15,議決日と所属議員ごとの投票は、確認した一次資料に載っていません。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,出典に記載がない事項,（本件は解説本文が「一次資料に記載がない」と明示している箇所であり、事実主張ではない）,needs_source,6f3f0db484497cd89938a0b593c332a4131b535eb151c64d4de4dac7efab584a
+shinjuku-2026-r4-giin-19,normal,content,R84-G19-N-16,各会派の賛否の理由・討論と、委員会での審査の内容は確認できません。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,出典に記載がない事項,（本件は解説本文が「一次資料に記載がない」と明示している箇所であり、事実主張ではない）,needs_source,6f3f0db484497cd89938a0b593c332a4131b535eb151c64d4de4dac7efab584a
+shinjuku-2026-r4-giin-19,normal,content,R84-G19-N-17,提出者・賛成者の氏名は確認できません。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,出典に記載がない事項,（本件は解説本文が「一次資料に記載がない」と明示している箇所であり、事実主張ではない）,needs_source,6f3f0db484497cd89938a0b593c332a4131b535eb151c64d4de4dac7efab584a
+shinjuku-2026-r4-giin-19,normal,content,R84-G19-N-18,"- https://www.city.shinjuku.lg.jp/content/000473494.pdf
+  SHA-256: `b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19`",https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,p.1,議案の概要と審議結果,supported,6f3f0db484497cd89938a0b593c332a4131b535eb151c64d4de4dac7efab584a
+shinjuku-2026-r4-giin-19,normal,content,R84-G19-N-19,"- https://www.city.shinjuku.lg.jp/kusei/gikai01_00123620210909_00010.html
+  SHA-256: `be13a80da627976ea01948d6fc1b4a2caa32ea1052c0c5a1d8cc61626f95f0c8`",https://www.city.shinjuku.lg.jp/kusei/gikai01_00123620210909_00010.html,be13a80da627976ea01948d6fc1b4a2caa32ea1052c0c5a1d8cc61626f95f0c8,議員提出議案,地方公共団体の情報システム標準化に伴うセキュリティ対策の強化を求める意見書,supported,6f3f0db484497cd89938a0b593c332a4131b535eb151c64d4de4dac7efab584a
+shinjuku-2026-r4-giin-19,normal,content,R84-G19-N-20,"- https://www.city.shinjuku.lg.jp/content/000473048.pdf
+  SHA-256: `06de06a63de1404792bf90de57da924015715c1ededfb5039b5c2f14cb30f9ff`",https://www.city.shinjuku.lg.jp/content/000473048.pdf,06de06a63de1404792bf90de57da924015715c1ededfb5039b5c2f14cb30f9ff,表題,地方公共団体の情報システム標準化に伴うセキュリティ対策の強化を求める意見書,supported,6f3f0db484497cd89938a0b593c332a4131b535eb151c64d4de4dac7efab584a
+shinjuku-2026-r4-giin-19,normal,content,R84-G19-N-21,意見書PDF末尾の日付は、令和8年12月11日です。,https://www.city.shinjuku.lg.jp/content/000473048.pdf,06de06a63de1404792bf90de57da924015715c1ededfb5039b5c2f14cb30f9ff,末尾の日付,令和８年１２月１１日,supported,6f3f0db484497cd89938a0b593c332a4131b535eb151c64d4de4dac7efab584a
+shinjuku-2026-r4-giin-19,normal,content,R84-G19-N-22,これは議決日を示す記載ではありません。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,出典に記載がない事項,（本件は解説本文が「一次資料に記載がない」と明示している箇所であり、事実主張ではない）,needs_source,6f3f0db484497cd89938a0b593c332a4131b535eb151c64d4de4dac7efab584a
+shinjuku-2026-r4-giin-19,normal,content,R84-G19-N-23,意見書は、ガバメントクラウドでサイバー攻撃やシステム障害が発生すると、広範囲に影響が及ぶおそれがあるとしています。,https://www.city.shinjuku.lg.jp/content/000473048.pdf,06de06a63de1404792bf90de57da924015715c1ededfb5039b5c2f14cb30f9ff,本文冒頭の背景,サイバー攻撃やシステム障害が発生した場合には、広範囲に影響が及ぶおそれがあります。,supported,6f3f0db484497cd89938a0b593c332a4131b535eb151c64d4de4dac7efab584a
+shinjuku-2026-r4-giin-19,hard,title,R84-G19-HT-01,議員提出議案第19号 地方公共団体の情報システム標準化に伴うセキュリティ対策の強化を求める意見書,https://www.city.shinjuku.lg.jp/kusei/gikai01_00123620210909_00010.html,be13a80da627976ea01948d6fc1b4a2caa32ea1052c0c5a1d8cc61626f95f0c8,議員提出議案第19号,地方公共団体の情報システム標準化に伴うセキュリティ対策の強化を求める意見書,supported,155d27420f28555c3507632bf8f85284f4dc0ad599a75274359c84979d6a44e8
+shinjuku-2026-r4-giin-19,hard,summary,R84-G19-HS-01,地方公共団体の情報システム標準化に伴うセキュリティ対策の強化を求める意見書です。,https://www.city.shinjuku.lg.jp/kusei/gikai01_00123620210909_00010.html,be13a80da627976ea01948d6fc1b4a2caa32ea1052c0c5a1d8cc61626f95f0c8,議員提出議案第19号,地方公共団体の情報システム標準化に伴うセキュリティ対策の強化を求める意見書,supported,155d27420f28555c3507632bf8f85284f4dc0ad599a75274359c84979d6a44e8
+shinjuku-2026-r4-giin-19,hard,content,R84-G19-H-01,令和8年第4回定例会の議員提出議案第19号である。,https://www.city.shinjuku.lg.jp/kusei/gikai01_00123620210909_00010.html,be13a80da627976ea01948d6fc1b4a2caa32ea1052c0c5a1d8cc61626f95f0c8,会期,令和8年第4回定例会,supported,155d27420f28555c3507632bf8f85284f4dc0ad599a75274359c84979d6a44e8
+shinjuku-2026-r4-giin-19,hard,content,R84-G19-H-02,この意見書は、次に掲げる措置を求めている。,https://www.city.shinjuku.lg.jp/kusei/gikai01_00123620210909_00010.html,be13a80da627976ea01948d6fc1b4a2caa32ea1052c0c5a1d8cc61626f95f0c8,議員提出議案第19号,地方公共団体の情報システム標準化に伴うセキュリティ対策の強化を求める意見書,supported,155d27420f28555c3507632bf8f85284f4dc0ad599a75274359c84979d6a44e8
+shinjuku-2026-r4-giin-19,hard,content,R84-G19-H-03,"### 第1項 多層的なセキュリティ対策の徹底
+
+ゼロトラストの考え方に基づき、多要素認証、アクセス権限の最小化、通信・データの暗号化、端末管理及び異常通信の監視を徹底すること。",https://www.city.shinjuku.lg.jp/content/000473048.pdf,06de06a63de1404792bf90de57da924015715c1ededfb5039b5c2f14cb30f9ff,要望第1項,多層的なセキュリティ対策の徹底ゼロトラストの考え方に基づき、多要素認証、アクセス権限の最小化、通信・データの暗号化、端末管理及び異常通信の監視を徹底すること。,supported,155d27420f28555c3507632bf8f85284f4dc0ad599a75274359c84979d6a44e8
+shinjuku-2026-r4-giin-19,hard,content,R84-G19-H-04,"### 第2項 第三者による監査・検証の強化
+
+ガバメントクラウドの提供事業者及び関連システムについて、独立した第三者による定期的なセキュリティ監査、脆弱性診断及び侵入テストを実施し、その結果と改善状況を適切に公表すること。",https://www.city.shinjuku.lg.jp/content/000473048.pdf,06de06a63de1404792bf90de57da924015715c1ededfb5039b5c2f14cb30f9ff,要望第2項,第三者による監査・検証の強化ガバメントクラウドの提供事業者及び関連システムについて、独立した第三者による定期的なセキュリティ監査、脆弱性診断及び侵入テストを実施し、その結果と改善状況を適切に公表すること。,supported,155d27420f28555c3507632bf8f85284f4dc0ad599a75274359c84979d6a44e8
+shinjuku-2026-r4-giin-19,hard,content,R84-G19-H-05,"### 第3項 障害・サイバー攻撃への備えの強化
+
+大規模障害、ランサムウェア、通信遮断及びデータ破損等を想定し、複数拠点へのバックアップ、迅速な復旧体制、代替運用手段及び定期的な訓練を整備すること。",https://www.city.shinjuku.lg.jp/content/000473048.pdf,06de06a63de1404792bf90de57da924015715c1ededfb5039b5c2f14cb30f9ff,要望第3項,障害・サイバー攻撃への備えの強化大規模障害、ランサムウェア、通信遮断及びデータ破損等を想定し、複数拠点へのバックアップ、迅速な復旧体制、代替運用手段及び定期的な訓練を整備すること。,supported,155d27420f28555c3507632bf8f85284f4dc0ad599a75274359c84979d6a44e8
+shinjuku-2026-r4-giin-19,hard,content,R84-G19-H-06,"### 第4項 障害発生時の責任分担の明確化
+
+国、地方公共団体、クラウド事業者及びシステム開発事業者の責任範囲、報告義務、復旧手順及び損害発生時の対応を、契約及び運用規程において明確化すること。",https://www.city.shinjuku.lg.jp/content/000473048.pdf,06de06a63de1404792bf90de57da924015715c1ededfb5039b5c2f14cb30f9ff,要望第4項,障害発生時の責任分担の明確化国、地方公共団体、クラウド事業者及びシステム開発事業者の責任範囲、報告義務、復旧手順及び損害発生時の対応を、契約及び運用規程において明確化すること。,supported,155d27420f28555c3507632bf8f85284f4dc0ad599a75274359c84979d6a44e8
+shinjuku-2026-r4-giin-19,hard,content,R84-G19-H-07,"### 第5項 地方公共団体への支援強化
+
+地方公共団体ごとのセキュリティ格差を解消するため、専門人材の派遣・育成、相談窓口の充実、監視・ログ分析機能の共同利用及び必要な財政措置を講じること。",https://www.city.shinjuku.lg.jp/content/000473048.pdf,06de06a63de1404792bf90de57da924015715c1ededfb5039b5c2f14cb30f9ff,要望第5項,地方公共団体への支援強化地方公共団体ごとのセキュリティ格差を解消するため、専門人材の派遣・育成、相談窓口の充実、監視・ログ分析機能の共同利用及び必要な財政措置を講じること。,supported,155d27420f28555c3507632bf8f85284f4dc0ad599a75274359c84979d6a44e8
+shinjuku-2026-r4-giin-19,hard,content,R84-G19-H-08,"### 第6項 個人情報保護とデータ主権の確保
+
+個人情報及び重要行政情報について、保存場所、アクセス権限、委託先管理及び国外移転の有無を明確にし、住民が理解できる形で情報公開を行うこと。",https://www.city.shinjuku.lg.jp/content/000473048.pdf,06de06a63de1404792bf90de57da924015715c1ededfb5039b5c2f14cb30f9ff,要望第6項,個人情報保護とデータ主権の確保個人情報及び重要行政情報について、保存場所、アクセス権限、委託先管理及び国外移転の有無を明確にし、住民が理解できる形で情報公開を行うこと。,supported,155d27420f28555c3507632bf8f85284f4dc0ad599a75274359c84979d6a44e8
+shinjuku-2026-r4-giin-19,hard,content,R84-G19-H-09,"### 第7項 透明性と住民への説明責任の確保
+
+セキュリティ基準、インシデントの発生状況、再発防止策及びサービス継続計画について、可能な範囲で分かりやすく公表すること。",https://www.city.shinjuku.lg.jp/content/000473048.pdf,06de06a63de1404792bf90de57da924015715c1ededfb5039b5c2f14cb30f9ff,要望第7項,透明性と住民への説明責任の確保セキュリティ基準、インシデントの発生状況、再発防止策及びサービス継続計画について、可能な範囲で分かりやすく公表すること。,supported,155d27420f28555c3507632bf8f85284f4dc0ad599a75274359c84979d6a44e8
+shinjuku-2026-r4-giin-19,hard,content,R84-G19-H-10,"### 第8項 導入スケジュールと安全性の両立
+
+移行期限を優先するあまり、検証不足や現場への過度な負担が生じないよう、地方公共団体の準備状況を踏まえた柔軟な移行支援と、十分な検証期間を確保すること。",https://www.city.shinjuku.lg.jp/content/000473048.pdf,06de06a63de1404792bf90de57da924015715c1ededfb5039b5c2f14cb30f9ff,要望第8項,導入スケジュールと安全性の両立移行期限を優先するあまり、検証不足や現場への過度な負担が生じないよう、地方公共団体の準備状況を踏まえた柔軟な移行支援と、十分な検証期間を確保すること。,supported,155d27420f28555c3507632bf8f85284f4dc0ad599a75274359c84979d6a44e8
+shinjuku-2026-r4-giin-19,hard,content,R84-G19-H-11,宛先は衆議院議長、参議院議長、内閣総理大臣、総務大臣、デジタル大臣、経済産業大臣である。,https://www.city.shinjuku.lg.jp/content/000473048.pdf,06de06a63de1404792bf90de57da924015715c1ededfb5039b5c2f14cb30f9ff,末尾の宛先,衆議院議長…参議院議長…内閣総理大臣…総務大臣…デジタル大臣…経済産業大臣,supported,155d27420f28555c3507632bf8f85284f4dc0ad599a75274359c84979d6a44e8
+shinjuku-2026-r4-giin-19,hard,content,R84-G19-H-12,意見書であり、条例としての施行期日・経過措置はない。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,出典に記載がない事項,（本件は解説本文が「一次資料に記載がない」と明示している箇所であり、事実主張ではない）,needs_source,155d27420f28555c3507632bf8f85284f4dc0ad599a75274359c84979d6a44e8
+shinjuku-2026-r4-giin-19,hard,content,R84-G19-H-13,議決結果は「可決」である。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,p.1 議員提出議案第19号,地方公共団体の情報システム標準化に伴うセキュリティ対策の強化を求める意見書…○○○○○○○○○…可決,supported,155d27420f28555c3507632bf8f85284f4dc0ad599a75274359c84979d6a44e8
+shinjuku-2026-r4-giin-19,hard,content,R84-G19-H-14,"「議案の概要と審議結果」の会派態度は次のとおりである。
+
+| 会派（表の略称） | 態度 |
+|------|------|
+| 自参ク（自民・参政クラブ） | 賛成（○） |
+| 公明（新宿区議会公明党） | 賛成（○） |
+| 共産（日本共産党新宿区議会議員団） | 賛成（○） |
+| 新宿会（新宿未来の会） | 賛成（○） |
+| 民無ク（立憲民主党・無所属クラブ） | 賛成（○） |
+| 維新（日本維新の会・新宿区議団） | 賛成（○） |
+| 現役（現役世代に優しい新宿） | 賛成（○） |
+| いのち（いのちの党 新宿） | 賛成（○） |
+| 新立憲（新宿区議会立憲フォーラム） | 賛成（○） |
+
+これは会派ごとの態度である。",https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,p.1 議員提出議案第19号,地方公共団体の情報システム標準化に伴うセキュリティ対策の強化を求める意見書…○○○○○○○○○…可決,supported,155d27420f28555c3507632bf8f85284f4dc0ad599a75274359c84979d6a44e8
+shinjuku-2026-r4-giin-19,hard,content,R84-G19-H-15,議決日と所属議員ごとの投票は、確認した一次資料に記載がない。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,出典に記載がない事項,（本件は解説本文が「一次資料に記載がない」と明示している箇所であり、事実主張ではない）,needs_source,155d27420f28555c3507632bf8f85284f4dc0ad599a75274359c84979d6a44e8
+shinjuku-2026-r4-giin-19,hard,content,R84-G19-H-16,各会派の賛否の理由・討論と、委員会での審査の内容は確認できない。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,出典に記載がない事項,（本件は解説本文が「一次資料に記載がない」と明示している箇所であり、事実主張ではない）,needs_source,155d27420f28555c3507632bf8f85284f4dc0ad599a75274359c84979d6a44e8
+shinjuku-2026-r4-giin-19,hard,content,R84-G19-H-17,提出者・賛成者の氏名は確認できない。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,出典に記載がない事項,（本件は解説本文が「一次資料に記載がない」と明示している箇所であり、事実主張ではない）,needs_source,155d27420f28555c3507632bf8f85284f4dc0ad599a75274359c84979d6a44e8
+shinjuku-2026-r4-giin-19,hard,content,R84-G19-H-18,"- https://www.city.shinjuku.lg.jp/content/000473494.pdf
+  SHA-256: `b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19`",https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,p.1,議案の概要と審議結果,supported,155d27420f28555c3507632bf8f85284f4dc0ad599a75274359c84979d6a44e8
+shinjuku-2026-r4-giin-19,hard,content,R84-G19-H-19,"- https://www.city.shinjuku.lg.jp/kusei/gikai01_00123620210909_00010.html
+  SHA-256: `be13a80da627976ea01948d6fc1b4a2caa32ea1052c0c5a1d8cc61626f95f0c8`",https://www.city.shinjuku.lg.jp/kusei/gikai01_00123620210909_00010.html,be13a80da627976ea01948d6fc1b4a2caa32ea1052c0c5a1d8cc61626f95f0c8,議員提出議案,地方公共団体の情報システム標準化に伴うセキュリティ対策の強化を求める意見書,supported,155d27420f28555c3507632bf8f85284f4dc0ad599a75274359c84979d6a44e8
+shinjuku-2026-r4-giin-19,hard,content,R84-G19-H-20,"- https://www.city.shinjuku.lg.jp/content/000473048.pdf
+  SHA-256: `06de06a63de1404792bf90de57da924015715c1ededfb5039b5c2f14cb30f9ff`",https://www.city.shinjuku.lg.jp/content/000473048.pdf,06de06a63de1404792bf90de57da924015715c1ededfb5039b5c2f14cb30f9ff,表題,地方公共団体の情報システム標準化に伴うセキュリティ対策の強化を求める意見書,supported,155d27420f28555c3507632bf8f85284f4dc0ad599a75274359c84979d6a44e8
+shinjuku-2026-r4-giin-19,hard,content,R84-G19-H-21,"「議案の概要と審議結果」は、次のように記載している。
+
+> 政府においては、地方公共団体の情報システムの標準化・共通化を進めるため、ガバメントクラウドの利用が推進されています。ガバメントクラウドは、行政サービスの効率化や利便性向上に資する一方、サイバー攻撃やシステム障害が発生した場合には広範囲に影響が及ぶおそれがあります。また、各地方公共団体が単独で高度なセキュリティ対策を講じることには限界があります。よって、国会及び政府に対して統一的かつ実効性のある安全対策を速やかに実施するよう強く求めました。",https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,p.1 議員提出議案第19号の概要,政府においては、地方公共団体の情報システムの標準化・共通化を進めるため、ガバメントクラウドの利用が推進されています。ガバメントクラウドは、行政サービスの効率化や利便性向上に資する一方、サイバー攻撃やシステム障害が発生した場合には広範囲に影響が及ぶおそれがあります。また、各地方公共団体が単独で高度なセキュリティ対策を講じることには限界があります。よって、国会及び政府に対して統一的かつ実効性のある安全対策を速やかに実施するよう強く求めました。,supported,155d27420f28555c3507632bf8f85284f4dc0ad599a75274359c84979d6a44e8
+shinjuku-2026-r4-giin-19,hard,content,R84-G19-H-22,意見書PDF末尾の日付は、令和8年12月11日である。,https://www.city.shinjuku.lg.jp/content/000473048.pdf,06de06a63de1404792bf90de57da924015715c1ededfb5039b5c2f14cb30f9ff,末尾の日付,令和８年１２月１１日,supported,155d27420f28555c3507632bf8f85284f4dc0ad599a75274359c84979d6a44e8
+shinjuku-2026-r4-giin-19,hard,content,R84-G19-H-23,これは議決日を示す記載ではない。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,出典に記載がない事項,（本件は解説本文が「一次資料に記載がない」と明示している箇所であり、事実主張ではない）,needs_source,155d27420f28555c3507632bf8f85284f4dc0ad599a75274359c84979d6a44e8
+shinjuku-2026-r4-giin-20,easy,title,R84-G20-ET-01,医療的ケアなどの 支援を 求める 案,https://www.city.shinjuku.lg.jp/kusei/gikai01_00123620210909_00010.html,be13a80da627976ea01948d6fc1b4a2caa32ea1052c0c5a1d8cc61626f95f0c8,議員提出議案第20号,医療的ケア児ならびに重症心身障害児者を社会全体で温かく守るための支援の充実を求める意見書,supported,312d20306367bee84705c402fe26851d002256ee78de62aad7b4e34c29b87c72
+shinjuku-2026-r4-giin-20,easy,summary,R84-G20-ES-01,医療的ケアなどの 支援を 求める 案です。,https://www.city.shinjuku.lg.jp/kusei/gikai01_00123620210909_00010.html,be13a80da627976ea01948d6fc1b4a2caa32ea1052c0c5a1d8cc61626f95f0c8,議員提出議案第20号,医療的ケア児ならびに重症心身障害児者を社会全体で温かく守るための支援の充実を求める意見書,supported,312d20306367bee84705c402fe26851d002256ee78de62aad7b4e34c29b87c72
+shinjuku-2026-r4-giin-20,easy,content,R84-G20-E-01,2026年（令和8年）第4回定例会の 議案です。,https://www.city.shinjuku.lg.jp/kusei/gikai01_00123620210909_00010.html,be13a80da627976ea01948d6fc1b4a2caa32ea1052c0c5a1d8cc61626f95f0c8,会期,令和8年第4回定例会,supported,312d20306367bee84705c402fe26851d002256ee78de62aad7b4e34c29b87c72
+shinjuku-2026-r4-giin-20,easy,content,R84-G20-E-02,"会期は 2026年（令和8年）11月27日（金）に 始まりました。
+12月11日（金）に 終わりました。",https://www.city.shinjuku.lg.jp/kusei/gikai01_00123620210909_00010.html,be13a80da627976ea01948d6fc1b4a2caa32ea1052c0c5a1d8cc61626f95f0c8,会期,令和8年11月27日（金曜日）から12月11日（金曜日）まで,supported,312d20306367bee84705c402fe26851d002256ee78de62aad7b4e34c29b87c72
+shinjuku-2026-r4-giin-20,easy,content,R84-G20-E-03,"【医療的ケア児】［いりょうてきけあじ］（＝日常に 医療の 手助けが 必要な 子ども）などの 支援の 案です。
+重い 心身の 障害がある 子どもや 大人も 対象です。",https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,p.1 議員提出議案第20号の概要,医療技術の進歩により、医療的ケアを必要とする子どもが増えています。医療的ケア児とその家族は、経済的困難、社会からの孤立など過酷な負担を抱えています。令和９年４月施行の改正医療的ケア児支援法では、支援の対象が成人期や重症心身障害者にも拡大されました。よって、医療的ケア児とその家族、また重症心身障害者が孤立せず、希望を持って地域で暮らせる社会の実現に向け、国会及び政府に対して地域による支援格差の解消等を実施するよう強く求めました。,supported,312d20306367bee84705c402fe26851d002256ee78de62aad7b4e34c29b87c72
+shinjuku-2026-r4-giin-20,easy,content,R84-G20-E-04,【意見書】［いけんしょ］（＝国などに 考えを 伝える 文書）で 求める 内容です。,https://www.city.shinjuku.lg.jp/kusei/gikai01_00123620210909_00010.html,be13a80da627976ea01948d6fc1b4a2caa32ea1052c0c5a1d8cc61626f95f0c8,議員提出議案第20号,医療的ケア児ならびに重症心身障害児者を社会全体で温かく守るための支援の充実を求める意見書,supported,312d20306367bee84705c402fe26851d002256ee78de62aad7b4e34c29b87c72
+shinjuku-2026-r4-giin-20,easy,content,R84-G20-E-05,"### 原文の 第1項
+
+住む 地域で 支援の 差が 出ないようにする 要望です。
+医療や 福祉、保育、教育、相談を 受ける 体制を 求めます。",https://www.city.shinjuku.lg.jp/content/000473049.pdf,1edba72d9da670833bb2800f115a83dde94829472844a627be4c2fdb23e4c954,要望第1項,地域による支援格差の解消全ての医療的ケア児ならびに重症心身障害児者とその家族が、居住地域にかかわらず必要な医療、福祉、保育、教育、相談支援を受けられる体制を整備すること。,supported,312d20306367bee84705c402fe26851d002256ee78de62aad7b4e34c29b87c72
+shinjuku-2026-r4-giin-20,easy,content,R84-G20-E-06,"### 原文の 第2項
+
+歩ける 子どもも 含めた 支援を 求めます。
+通学、外出、睡眠、入浴など、暮らし 全体が 対象です。
+続けて 見守り、助ける 制度を 求めます。",https://www.city.shinjuku.lg.jp/content/000473049.pdf,1edba72d9da670833bb2800f115a83dde94829472844a627be4c2fdb23e4c954,要望第2項,医療的ケア児と家族の実態を踏まえた支援「動ける医療的ケア児」を含め、医療処置の場面だけでなく、通学、外出、睡眠、入浴など生活全体を見通した継続的な見守りと支援を制度化すること。,supported,312d20306367bee84705c402fe26851d002256ee78de62aad7b4e34c29b87c72
+shinjuku-2026-r4-giin-20,easy,content,R84-G20-E-07,"### 原文の 第3項
+
+家族が 疲れきらないための 支援を 求めます。
+夜の 訪問や 短い 入所、医療のある 一時預かりを 増やします。
+急なときに 受け入れる 体制も 求めます。",https://www.city.shinjuku.lg.jp/content/000473049.pdf,1edba72d9da670833bb2800f115a83dde94829472844a627be4c2fdb23e4c954,要望第3項,夜間支援とレスパイトの充実家族の離職や心身の疲弊、家族関係の崩壊を防ぐため、夜間の訪問支援、短期入所、医療型ショートステイ、緊急時の受入れ体制を拡充すること。,supported,312d20306367bee84705c402fe26851d002256ee78de62aad7b4e34c29b87c72
+shinjuku-2026-r4-giin-20,easy,content,R84-G20-E-08,"### 原文の 第4項
+
+高校を 卒業した 後も 続く 支援を 求めます。
+暮らしを 助ける 事業所や、昼に 活動する 場が 対象です。
+働くための 支援も 整えます。
+医療的ケアに 対応する 共同の 住まいも 求めます。",https://www.city.shinjuku.lg.jp/content/000473049.pdf,1edba72d9da670833bb2800f115a83dde94829472844a627be4c2fdb23e4c954,要望第4項,高校卒業後の切れ目ない支援の実現医療的ケア児が高校卒業後も利用できる生活介護事業所や日中活動の場、就労支援を整備するとともに、医療的ケアに対応できるグループホームの設置を支援すること。,supported,312d20306367bee84705c402fe26851d002256ee78de62aad7b4e34c29b87c72
+shinjuku-2026-r4-giin-20,easy,content,R84-G20-E-09,"### 原文の 第5項
+
+親が 高齢に なった 後の 住まいの 支援を 求めます。
+親が 亡くなった 後も、地域で 暮らせるようにします。
+共同の 住まいや、支援する 人を 確保します。
+施設を 作る お金と、地域の 病院との 協力も 求めます。",https://www.city.shinjuku.lg.jp/content/000473049.pdf,1edba72d9da670833bb2800f115a83dde94829472844a627be4c2fdb23e4c954,要望第5項,親が高齢化している重症心身障害者の住まいの確保親の高齢化や親亡き後を見据え、重症心身障害者が地域で安心して暮らし続けられるグループホームの整備を支援すること。あわせて、医療的ケアや日常生活上の支援に対応できる人材の確保、施設整備への財政支援、地域の医療機関との連携を推進すること。,supported,312d20306367bee84705c402fe26851d002256ee78de62aad7b4e34c29b87c72
+shinjuku-2026-r4-giin-20,easy,content,R84-G20-E-10,"### 原文の 第6項
+
+18歳で 支援が 途切れない 仕組みを 求めます。
+成長や 暮らしに 合わせて、少しずつ 支援を 変えます。
+子どもと 大人の 診療科の 協力も 求めます。
+安心して 受診を 続けられる 体制を 整えます。",https://www.city.shinjuku.lg.jp/content/000473049.pdf,1edba72d9da670833bb2800f115a83dde94829472844a627be4c2fdb23e4c954,要望第6項,成人期への移行支援の強化１８歳を境に支援が断絶しないよう、本人の成長と生活環境に応じて段階的に支援を移行する「緩やかなスロープ型支援」を構築すること。また、小児科と成人診療科が連携し、安心して受診を継続できる移行期医療の体制を整えること。,supported,312d20306367bee84705c402fe26851d002256ee78de62aad7b4e34c29b87c72
+shinjuku-2026-r4-giin-20,easy,content,R84-G20-E-11,"### 原文の 第7項
+
+保育所、幼稚園、学校で 受け入れる 体制を 求めます。
+特別支援学校も 含め、看護師などを 十分に 置きます。
+看護師が 一緒に 乗る 通学の 支援も 求めます。
+保護者の 付添いや 送迎の 負担を 減らします。",https://www.city.shinjuku.lg.jp/content/000473049.pdf,1edba72d9da670833bb2800f115a83dde94829472844a627be4c2fdb23e4c954,要望第7項,保育・教育現場の受入れ体制の強化看護師等の専門人材を十分に配置し、保育所、幼稚園、学校、特別支援学校における受入れを進めること。また、看護師が同乗する通学支援など、保護者の付添い・送迎の負担を軽減する施策を拡充すること。,supported,312d20306367bee84705c402fe26851d002256ee78de62aad7b4e34c29b87c72
+shinjuku-2026-r4-giin-20,easy,content,R84-G20-E-12,"### 原文の 第8項
+
+本人と 家族の 声を、支援の 決まりに 生かす 要望です。
+同じ 立場で 地域の 仕組みを 作るよう 求めます。",https://www.city.shinjuku.lg.jp/content/000473049.pdf,1edba72d9da670833bb2800f115a83dde94829472844a627be4c2fdb23e4c954,要望第8項,本人の意思と主体性の尊重支援者が一方的に管理するのではなく、医療的ケア児本人と家族の声を施策形成に反映し、対等な立場でともに地域の仕組みをつくること。,supported,312d20306367bee84705c402fe26851d002256ee78de62aad7b4e34c29b87c72
+shinjuku-2026-r4-giin-20,easy,content,R84-G20-E-13,"### 原文の 第9項
+
+国が 必要な お金と 人を 確保するよう 求めます。
+自治体が 安定して 支援を 続けるためです。",https://www.city.shinjuku.lg.jp/content/000473049.pdf,1edba72d9da670833bb2800f115a83dde94829472844a627be4c2fdb23e4c954,要望第9項,地方公共団体への財政的・人的支援の強化改正法の理念を実現するため、国が必要な財源と人材を確保し、地方公共団体が継続的かつ安定的に支援を実施できるようにすること。,supported,312d20306367bee84705c402fe26851d002256ee78de62aad7b4e34c29b87c72
+shinjuku-2026-r4-giin-20,easy,content,R84-G20-E-14,"宛先は 次の 人たちです。
+- 衆議院議長です。
+- 参議院議長です。
+- 内閣総理大臣です。
+- 厚生労働大臣です。
+- 文部科学大臣です。
+- 内閣府特命担当大臣（こども政策）です。",https://www.city.shinjuku.lg.jp/content/000473049.pdf,1edba72d9da670833bb2800f115a83dde94829472844a627be4c2fdb23e4c954,末尾の宛先,衆議院議長…参議院議長…内閣総理大臣…厚生労働大臣…文部科学大臣…内閣府特命担当大臣（こども政策）,supported,312d20306367bee84705c402fe26851d002256ee78de62aad7b4e34c29b87c72
+shinjuku-2026-r4-giin-20,easy,content,R84-G20-E-15,条例のように 始まる 日は ありません。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,出典に記載がない事項,（本件は解説本文が「一次資料に記載がない」と明示している箇所であり、事実主張ではない）,needs_source,312d20306367bee84705c402fe26851d002256ee78de62aad7b4e34c29b87c72
+shinjuku-2026-r4-giin-20,easy,content,R84-G20-E-16,【可決】［かけつ］（＝案を 認める こと）でした。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,p.1 議員提出議案第20号,医療的ケア児ならびに重症心身障害児者を社会全体で温かく守るための支援の充実を求める意見書…○○○○○○○○○…可決,supported,312d20306367bee84705c402fe26851d002256ee78de62aad7b4e34c29b87c72
+shinjuku-2026-r4-giin-20,easy,content,R84-G20-E-17,"「議案の 概要と 審議結果」で 確かめました。
+会派は 9つです。
+9つの 会派 すべてが 賛成しました。
+
+- 自民・参政クラブは 賛成でした。
+- 新宿区議会公明党は 賛成でした。
+- 日本共産党新宿区議会議員団は 賛成でした。
+- 新宿未来の会は 賛成でした。
+- 立憲民主党・無所属クラブは 賛成でした。
+- 日本維新の会・新宿区議団は 賛成でした。
+- 現役世代に優しい新宿は 賛成でした。
+- いのちの党 新宿は 賛成でした。
+- 新宿区議会立憲フォーラムは 賛成でした。
+
+これは 会派ごとの 態度です。",https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,p.1 議員提出議案第20号,医療的ケア児ならびに重症心身障害児者を社会全体で温かく守るための支援の充実を求める意見書…○○○○○○○○○…可決,supported,312d20306367bee84705c402fe26851d002256ee78de62aad7b4e34c29b87c72
+shinjuku-2026-r4-giin-20,easy,content,R84-G20-E-18,決まった 日と 議員 一人ひとりの 投票は、資料に ありません。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,出典に記載がない事項,（本件は解説本文が「一次資料に記載がない」と明示している箇所であり、事実主張ではない）,needs_source,312d20306367bee84705c402fe26851d002256ee78de62aad7b4e34c29b87c72
+shinjuku-2026-r4-giin-20,easy,content,R84-G20-E-19,"会派の 賛否の 理由は わかりません。
+討論と 委員会で 話し合った 内容も わかりません。",https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,出典に記載がない事項,（本件は解説本文が「一次資料に記載がない」と明示している箇所であり、事実主張ではない）,needs_source,312d20306367bee84705c402fe26851d002256ee78de62aad7b4e34c29b87c72
+shinjuku-2026-r4-giin-20,easy,content,R84-G20-E-20,案を 出した 人と、賛成者の 名前は わかりません。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,出典に記載がない事項,（本件は解説本文が「一次資料に記載がない」と明示している箇所であり、事実主張ではない）,needs_source,312d20306367bee84705c402fe26851d002256ee78de62aad7b4e34c29b87c72
+shinjuku-2026-r4-giin-20,easy,content,R84-G20-E-21,"【意見書】の PDFの 末尾に 日付が あります。
+2026年（令和8年）12月11日です。",https://www.city.shinjuku.lg.jp/content/000473049.pdf,1edba72d9da670833bb2800f115a83dde94829472844a627be4c2fdb23e4c954,末尾の日付,令和８年１２月１１日,supported,312d20306367bee84705c402fe26851d002256ee78de62aad7b4e34c29b87c72
+shinjuku-2026-r4-giin-20,easy,content,R84-G20-E-22,これは 議決日を 示す 記載では ありません。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,出典に記載がない事項,（本件は解説本文が「一次資料に記載がない」と明示している箇所であり、事実主張ではない）,needs_source,312d20306367bee84705c402fe26851d002256ee78de62aad7b4e34c29b87c72
+shinjuku-2026-r4-giin-20,normal,title,R84-G20-NT-01,議員提出議案第20号 医療的ケア児ならびに重症心身障害児者を社会全体で温かく守るための支援の充実を求める意見書,https://www.city.shinjuku.lg.jp/kusei/gikai01_00123620210909_00010.html,be13a80da627976ea01948d6fc1b4a2caa32ea1052c0c5a1d8cc61626f95f0c8,議員提出議案第20号,医療的ケア児ならびに重症心身障害児者を社会全体で温かく守るための支援の充実を求める意見書,supported,6573b139cb99c08833ba593258a5aa7e10e82b8967bde9eaeacd91dd8cef5865
+shinjuku-2026-r4-giin-20,normal,summary,R84-G20-NS-01,医療的ケア児ならびに重症心身障害児者を社会全体で温かく守るための支援の充実を求める意見書です。,https://www.city.shinjuku.lg.jp/kusei/gikai01_00123620210909_00010.html,be13a80da627976ea01948d6fc1b4a2caa32ea1052c0c5a1d8cc61626f95f0c8,議員提出議案第20号,医療的ケア児ならびに重症心身障害児者を社会全体で温かく守るための支援の充実を求める意見書,supported,6573b139cb99c08833ba593258a5aa7e10e82b8967bde9eaeacd91dd8cef5865
+shinjuku-2026-r4-giin-20,normal,content,R84-G20-N-01,令和8年第4回定例会の議員提出議案第20号です。,https://www.city.shinjuku.lg.jp/kusei/gikai01_00123620210909_00010.html,be13a80da627976ea01948d6fc1b4a2caa32ea1052c0c5a1d8cc61626f95f0c8,会期,令和8年第4回定例会,supported,6573b139cb99c08833ba593258a5aa7e10e82b8967bde9eaeacd91dd8cef5865
+shinjuku-2026-r4-giin-20,normal,content,R84-G20-N-02,この意見書は、次に掲げる措置を求めています。,https://www.city.shinjuku.lg.jp/kusei/gikai01_00123620210909_00010.html,be13a80da627976ea01948d6fc1b4a2caa32ea1052c0c5a1d8cc61626f95f0c8,議員提出議案第20号,医療的ケア児ならびに重症心身障害児者を社会全体で温かく守るための支援の充実を求める意見書,supported,6573b139cb99c08833ba593258a5aa7e10e82b8967bde9eaeacd91dd8cef5865
+shinjuku-2026-r4-giin-20,normal,content,R84-G20-N-03,"### 第1項 地域による支援格差の解消
+
+全ての医療的ケア児ならびに重症心身障害児者とその家族が、居住地域にかかわらず必要な医療、福祉、保育、教育、相談支援を受けられる体制を整備すること。",https://www.city.shinjuku.lg.jp/content/000473049.pdf,1edba72d9da670833bb2800f115a83dde94829472844a627be4c2fdb23e4c954,要望第1項,地域による支援格差の解消全ての医療的ケア児ならびに重症心身障害児者とその家族が、居住地域にかかわらず必要な医療、福祉、保育、教育、相談支援を受けられる体制を整備すること。,supported,6573b139cb99c08833ba593258a5aa7e10e82b8967bde9eaeacd91dd8cef5865
+shinjuku-2026-r4-giin-20,normal,content,R84-G20-N-04,"### 第2項 医療的ケア児と家族の実態を踏まえた支援
+
+「動ける医療的ケア児」を含め、医療処置の場面だけでなく、通学、外出、睡眠、入浴など生活全体を見通した継続的な見守りと支援を制度化すること。",https://www.city.shinjuku.lg.jp/content/000473049.pdf,1edba72d9da670833bb2800f115a83dde94829472844a627be4c2fdb23e4c954,要望第2項,医療的ケア児と家族の実態を踏まえた支援「動ける医療的ケア児」を含め、医療処置の場面だけでなく、通学、外出、睡眠、入浴など生活全体を見通した継続的な見守りと支援を制度化すること。,supported,6573b139cb99c08833ba593258a5aa7e10e82b8967bde9eaeacd91dd8cef5865
+shinjuku-2026-r4-giin-20,normal,content,R84-G20-N-05,"### 第3項 夜間支援とレスパイトの充実
+
+家族の離職や心身の疲弊、家族関係の崩壊を防ぐため、夜間の訪問支援、短期入所、医療型ショートステイ、緊急時の受入れ体制を拡充すること。",https://www.city.shinjuku.lg.jp/content/000473049.pdf,1edba72d9da670833bb2800f115a83dde94829472844a627be4c2fdb23e4c954,要望第3項,夜間支援とレスパイトの充実家族の離職や心身の疲弊、家族関係の崩壊を防ぐため、夜間の訪問支援、短期入所、医療型ショートステイ、緊急時の受入れ体制を拡充すること。,supported,6573b139cb99c08833ba593258a5aa7e10e82b8967bde9eaeacd91dd8cef5865
+shinjuku-2026-r4-giin-20,normal,content,R84-G20-N-06,"### 第4項 高校卒業後の切れ目ない支援の実現
+
+医療的ケア児が高校卒業後も利用できる生活介護事業所や日中活動の場、就労支援を整備するとともに、医療的ケアに対応できるグループホームの設置を支援すること。",https://www.city.shinjuku.lg.jp/content/000473049.pdf,1edba72d9da670833bb2800f115a83dde94829472844a627be4c2fdb23e4c954,要望第4項,高校卒業後の切れ目ない支援の実現医療的ケア児が高校卒業後も利用できる生活介護事業所や日中活動の場、就労支援を整備するとともに、医療的ケアに対応できるグループホームの設置を支援すること。,supported,6573b139cb99c08833ba593258a5aa7e10e82b8967bde9eaeacd91dd8cef5865
+shinjuku-2026-r4-giin-20,normal,content,R84-G20-N-07,"### 第5項 親が高齢化している重症心身障害者の住まいの確保
+
+親の高齢化や親亡き後を見据え、重症心身障害者が地域で安心して暮らし続けられるグループホームの整備を支援すること。あわせて、医療的ケアや日常生活上の支援に対応できる人材の確保、施設整備への財政支援、地域の医療機関との連携を推進すること。",https://www.city.shinjuku.lg.jp/content/000473049.pdf,1edba72d9da670833bb2800f115a83dde94829472844a627be4c2fdb23e4c954,要望第5項,親が高齢化している重症心身障害者の住まいの確保親の高齢化や親亡き後を見据え、重症心身障害者が地域で安心して暮らし続けられるグループホームの整備を支援すること。あわせて、医療的ケアや日常生活上の支援に対応できる人材の確保、施設整備への財政支援、地域の医療機関との連携を推進すること。,supported,6573b139cb99c08833ba593258a5aa7e10e82b8967bde9eaeacd91dd8cef5865
+shinjuku-2026-r4-giin-20,normal,content,R84-G20-N-08,"### 第6項 成人期への移行支援の強化
+
+１８歳を境に支援が断絶しないよう、本人の成長と生活環境に応じて段階的に支援を移行する「緩やかなスロープ型支援」を構築すること。また、小児科と成人診療科が連携し、安心して受診を継続できる移行期医療の体制を整えること。",https://www.city.shinjuku.lg.jp/content/000473049.pdf,1edba72d9da670833bb2800f115a83dde94829472844a627be4c2fdb23e4c954,要望第6項,成人期への移行支援の強化１８歳を境に支援が断絶しないよう、本人の成長と生活環境に応じて段階的に支援を移行する「緩やかなスロープ型支援」を構築すること。また、小児科と成人診療科が連携し、安心して受診を継続できる移行期医療の体制を整えること。,supported,6573b139cb99c08833ba593258a5aa7e10e82b8967bde9eaeacd91dd8cef5865
+shinjuku-2026-r4-giin-20,normal,content,R84-G20-N-09,"### 第7項 保育・教育現場の受入れ体制の強化
+
+看護師等の専門人材を十分に配置し、保育所、幼稚園、学校、特別支援学校における受入れを進めること。また、看護師が同乗する通学支援など、保護者の付添い・送迎の負担を軽減する施策を拡充すること。",https://www.city.shinjuku.lg.jp/content/000473049.pdf,1edba72d9da670833bb2800f115a83dde94829472844a627be4c2fdb23e4c954,要望第7項,保育・教育現場の受入れ体制の強化看護師等の専門人材を十分に配置し、保育所、幼稚園、学校、特別支援学校における受入れを進めること。また、看護師が同乗する通学支援など、保護者の付添い・送迎の負担を軽減する施策を拡充すること。,supported,6573b139cb99c08833ba593258a5aa7e10e82b8967bde9eaeacd91dd8cef5865
+shinjuku-2026-r4-giin-20,normal,content,R84-G20-N-10,"### 第8項 本人の意思と主体性の尊重
+
+支援者が一方的に管理するのではなく、医療的ケア児本人と家族の声を施策形成に反映し、対等な立場でともに地域の仕組みをつくること。",https://www.city.shinjuku.lg.jp/content/000473049.pdf,1edba72d9da670833bb2800f115a83dde94829472844a627be4c2fdb23e4c954,要望第8項,本人の意思と主体性の尊重支援者が一方的に管理するのではなく、医療的ケア児本人と家族の声を施策形成に反映し、対等な立場でともに地域の仕組みをつくること。,supported,6573b139cb99c08833ba593258a5aa7e10e82b8967bde9eaeacd91dd8cef5865
+shinjuku-2026-r4-giin-20,normal,content,R84-G20-N-11,"### 第9項 地方公共団体への財政的・人的支援の強化
+
+改正法の理念を実現するため、国が必要な財源と人材を確保し、地方公共団体が継続的かつ安定的に支援を実施できるようにすること。",https://www.city.shinjuku.lg.jp/content/000473049.pdf,1edba72d9da670833bb2800f115a83dde94829472844a627be4c2fdb23e4c954,要望第9項,地方公共団体への財政的・人的支援の強化改正法の理念を実現するため、国が必要な財源と人材を確保し、地方公共団体が継続的かつ安定的に支援を実施できるようにすること。,supported,6573b139cb99c08833ba593258a5aa7e10e82b8967bde9eaeacd91dd8cef5865
+shinjuku-2026-r4-giin-20,normal,content,R84-G20-N-12,宛先は衆議院議長、参議院議長、内閣総理大臣、厚生労働大臣、文部科学大臣、内閣府特命担当大臣（こども政策）です。,https://www.city.shinjuku.lg.jp/content/000473049.pdf,1edba72d9da670833bb2800f115a83dde94829472844a627be4c2fdb23e4c954,末尾の宛先,衆議院議長…参議院議長…内閣総理大臣…厚生労働大臣…文部科学大臣…内閣府特命担当大臣（こども政策）,supported,6573b139cb99c08833ba593258a5aa7e10e82b8967bde9eaeacd91dd8cef5865
+shinjuku-2026-r4-giin-20,normal,content,R84-G20-N-13,意見書のため、条例としての施行期日はありません。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,出典に記載がない事項,（本件は解説本文が「一次資料に記載がない」と明示している箇所であり、事実主張ではない）,needs_source,6573b139cb99c08833ba593258a5aa7e10e82b8967bde9eaeacd91dd8cef5865
+shinjuku-2026-r4-giin-20,normal,content,R84-G20-N-14,議決結果は可決でした。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,p.1 議員提出議案第20号,医療的ケア児ならびに重症心身障害児者を社会全体で温かく守るための支援の充実を求める意見書…○○○○○○○○○…可決,supported,6573b139cb99c08833ba593258a5aa7e10e82b8967bde9eaeacd91dd8cef5865
+shinjuku-2026-r4-giin-20,normal,content,R84-G20-N-15,"「議案の概要と審議結果」による会派ごとの態度は次のとおりです。
+
+- 自民・参政クラブ: 賛成（○）
+- 新宿区議会公明党: 賛成（○）
+- 日本共産党新宿区議会議員団: 賛成（○）
+- 新宿未来の会: 賛成（○）
+- 立憲民主党・無所属クラブ: 賛成（○）
+- 日本維新の会・新宿区議団: 賛成（○）
+- 現役世代に優しい新宿: 賛成（○）
+- いのちの党 新宿: 賛成（○）
+- 新宿区議会立憲フォーラム: 賛成（○）
+
+これは会派ごとの態度です。",https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,p.1 議員提出議案第20号,医療的ケア児ならびに重症心身障害児者を社会全体で温かく守るための支援の充実を求める意見書…○○○○○○○○○…可決,supported,6573b139cb99c08833ba593258a5aa7e10e82b8967bde9eaeacd91dd8cef5865
+shinjuku-2026-r4-giin-20,normal,content,R84-G20-N-16,議決日と所属議員ごとの投票は、確認した一次資料に載っていません。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,出典に記載がない事項,（本件は解説本文が「一次資料に記載がない」と明示している箇所であり、事実主張ではない）,needs_source,6573b139cb99c08833ba593258a5aa7e10e82b8967bde9eaeacd91dd8cef5865
+shinjuku-2026-r4-giin-20,normal,content,R84-G20-N-17,各会派の賛否の理由・討論と、委員会での審査の内容は確認できません。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,出典に記載がない事項,（本件は解説本文が「一次資料に記載がない」と明示している箇所であり、事実主張ではない）,needs_source,6573b139cb99c08833ba593258a5aa7e10e82b8967bde9eaeacd91dd8cef5865
+shinjuku-2026-r4-giin-20,normal,content,R84-G20-N-18,提出者・賛成者の氏名は確認できません。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,出典に記載がない事項,（本件は解説本文が「一次資料に記載がない」と明示している箇所であり、事実主張ではない）,needs_source,6573b139cb99c08833ba593258a5aa7e10e82b8967bde9eaeacd91dd8cef5865
+shinjuku-2026-r4-giin-20,normal,content,R84-G20-N-19,"- https://www.city.shinjuku.lg.jp/content/000473494.pdf
+  SHA-256: `b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19`",https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,p.1,議案の概要と審議結果,supported,6573b139cb99c08833ba593258a5aa7e10e82b8967bde9eaeacd91dd8cef5865
+shinjuku-2026-r4-giin-20,normal,content,R84-G20-N-20,"- https://www.city.shinjuku.lg.jp/kusei/gikai01_00123620210909_00010.html
+  SHA-256: `be13a80da627976ea01948d6fc1b4a2caa32ea1052c0c5a1d8cc61626f95f0c8`",https://www.city.shinjuku.lg.jp/kusei/gikai01_00123620210909_00010.html,be13a80da627976ea01948d6fc1b4a2caa32ea1052c0c5a1d8cc61626f95f0c8,議員提出議案,医療的ケア児ならびに重症心身障害児者を社会全体で温かく守るための支援の充実を求める意見書,supported,6573b139cb99c08833ba593258a5aa7e10e82b8967bde9eaeacd91dd8cef5865
+shinjuku-2026-r4-giin-20,normal,content,R84-G20-N-21,"- https://www.city.shinjuku.lg.jp/content/000473049.pdf
+  SHA-256: `1edba72d9da670833bb2800f115a83dde94829472844a627be4c2fdb23e4c954`",https://www.city.shinjuku.lg.jp/content/000473049.pdf,1edba72d9da670833bb2800f115a83dde94829472844a627be4c2fdb23e4c954,表題,医療的ケア児ならびに重症心身障害児者を社会全体で温かく守るための支援の充実を求める意見書,supported,6573b139cb99c08833ba593258a5aa7e10e82b8967bde9eaeacd91dd8cef5865
+shinjuku-2026-r4-giin-20,normal,content,R84-G20-N-22,意見書PDF末尾の日付は、令和8年12月11日です。,https://www.city.shinjuku.lg.jp/content/000473049.pdf,1edba72d9da670833bb2800f115a83dde94829472844a627be4c2fdb23e4c954,末尾の日付,令和８年１２月１１日,supported,6573b139cb99c08833ba593258a5aa7e10e82b8967bde9eaeacd91dd8cef5865
+shinjuku-2026-r4-giin-20,normal,content,R84-G20-N-23,これは議決日を示す記載ではありません。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,出典に記載がない事項,（本件は解説本文が「一次資料に記載がない」と明示している箇所であり、事実主張ではない）,needs_source,6573b139cb99c08833ba593258a5aa7e10e82b8967bde9eaeacd91dd8cef5865
+shinjuku-2026-r4-giin-20,normal,content,R84-G20-N-24,意見書は、医療的ケア児とその家族が、就労の制限、睡眠不足、経済的困難、社会からの孤立などの負担を抱えているとしています。,https://www.city.shinjuku.lg.jp/content/000473049.pdf,1edba72d9da670833bb2800f115a83dde94829472844a627be4c2fdb23e4c954,本文冒頭の背景,医療的ケア児とその家族は、退院後も昼夜を問わないケアや見守りを担い、就労の制限、睡眠不足、経済的困難、社会からの孤立など、過酷な負担を抱えています。,supported,6573b139cb99c08833ba593258a5aa7e10e82b8967bde9eaeacd91dd8cef5865
+shinjuku-2026-r4-giin-20,hard,title,R84-G20-HT-01,議員提出議案第20号 医療的ケア児ならびに重症心身障害児者を社会全体で温かく守るための支援の充実を求める意見書,https://www.city.shinjuku.lg.jp/kusei/gikai01_00123620210909_00010.html,be13a80da627976ea01948d6fc1b4a2caa32ea1052c0c5a1d8cc61626f95f0c8,議員提出議案第20号,医療的ケア児ならびに重症心身障害児者を社会全体で温かく守るための支援の充実を求める意見書,supported,143b875c6e1fe0184a859da1ddf0533ac8fbbaceff2f0f8d608d695612248cf3
+shinjuku-2026-r4-giin-20,hard,summary,R84-G20-HS-01,医療的ケア児ならびに重症心身障害児者を社会全体で温かく守るための支援の充実を求める意見書です。,https://www.city.shinjuku.lg.jp/kusei/gikai01_00123620210909_00010.html,be13a80da627976ea01948d6fc1b4a2caa32ea1052c0c5a1d8cc61626f95f0c8,議員提出議案第20号,医療的ケア児ならびに重症心身障害児者を社会全体で温かく守るための支援の充実を求める意見書,supported,143b875c6e1fe0184a859da1ddf0533ac8fbbaceff2f0f8d608d695612248cf3
+shinjuku-2026-r4-giin-20,hard,content,R84-G20-H-01,令和8年第4回定例会の議員提出議案第20号である。,https://www.city.shinjuku.lg.jp/kusei/gikai01_00123620210909_00010.html,be13a80da627976ea01948d6fc1b4a2caa32ea1052c0c5a1d8cc61626f95f0c8,会期,令和8年第4回定例会,supported,143b875c6e1fe0184a859da1ddf0533ac8fbbaceff2f0f8d608d695612248cf3
+shinjuku-2026-r4-giin-20,hard,content,R84-G20-H-02,この意見書は、次に掲げる措置を求めている。,https://www.city.shinjuku.lg.jp/kusei/gikai01_00123620210909_00010.html,be13a80da627976ea01948d6fc1b4a2caa32ea1052c0c5a1d8cc61626f95f0c8,議員提出議案第20号,医療的ケア児ならびに重症心身障害児者を社会全体で温かく守るための支援の充実を求める意見書,supported,143b875c6e1fe0184a859da1ddf0533ac8fbbaceff2f0f8d608d695612248cf3
+shinjuku-2026-r4-giin-20,hard,content,R84-G20-H-03,"### 第1項 地域による支援格差の解消
+
+全ての医療的ケア児ならびに重症心身障害児者とその家族が、居住地域にかかわらず必要な医療、福祉、保育、教育、相談支援を受けられる体制を整備すること。",https://www.city.shinjuku.lg.jp/content/000473049.pdf,1edba72d9da670833bb2800f115a83dde94829472844a627be4c2fdb23e4c954,要望第1項,地域による支援格差の解消全ての医療的ケア児ならびに重症心身障害児者とその家族が、居住地域にかかわらず必要な医療、福祉、保育、教育、相談支援を受けられる体制を整備すること。,supported,143b875c6e1fe0184a859da1ddf0533ac8fbbaceff2f0f8d608d695612248cf3
+shinjuku-2026-r4-giin-20,hard,content,R84-G20-H-04,"### 第2項 医療的ケア児と家族の実態を踏まえた支援
+
+「動ける医療的ケア児」を含め、医療処置の場面だけでなく、通学、外出、睡眠、入浴など生活全体を見通した継続的な見守りと支援を制度化すること。",https://www.city.shinjuku.lg.jp/content/000473049.pdf,1edba72d9da670833bb2800f115a83dde94829472844a627be4c2fdb23e4c954,要望第2項,医療的ケア児と家族の実態を踏まえた支援「動ける医療的ケア児」を含め、医療処置の場面だけでなく、通学、外出、睡眠、入浴など生活全体を見通した継続的な見守りと支援を制度化すること。,supported,143b875c6e1fe0184a859da1ddf0533ac8fbbaceff2f0f8d608d695612248cf3
+shinjuku-2026-r4-giin-20,hard,content,R84-G20-H-05,"### 第3項 夜間支援とレスパイトの充実
+
+家族の離職や心身の疲弊、家族関係の崩壊を防ぐため、夜間の訪問支援、短期入所、医療型ショートステイ、緊急時の受入れ体制を拡充すること。",https://www.city.shinjuku.lg.jp/content/000473049.pdf,1edba72d9da670833bb2800f115a83dde94829472844a627be4c2fdb23e4c954,要望第3項,夜間支援とレスパイトの充実家族の離職や心身の疲弊、家族関係の崩壊を防ぐため、夜間の訪問支援、短期入所、医療型ショートステイ、緊急時の受入れ体制を拡充すること。,supported,143b875c6e1fe0184a859da1ddf0533ac8fbbaceff2f0f8d608d695612248cf3
+shinjuku-2026-r4-giin-20,hard,content,R84-G20-H-06,"### 第4項 高校卒業後の切れ目ない支援の実現
+
+医療的ケア児が高校卒業後も利用できる生活介護事業所や日中活動の場、就労支援を整備するとともに、医療的ケアに対応できるグループホームの設置を支援すること。",https://www.city.shinjuku.lg.jp/content/000473049.pdf,1edba72d9da670833bb2800f115a83dde94829472844a627be4c2fdb23e4c954,要望第4項,高校卒業後の切れ目ない支援の実現医療的ケア児が高校卒業後も利用できる生活介護事業所や日中活動の場、就労支援を整備するとともに、医療的ケアに対応できるグループホームの設置を支援すること。,supported,143b875c6e1fe0184a859da1ddf0533ac8fbbaceff2f0f8d608d695612248cf3
+shinjuku-2026-r4-giin-20,hard,content,R84-G20-H-07,"### 第5項 親が高齢化している重症心身障害者の住まいの確保
+
+親の高齢化や親亡き後を見据え、重症心身障害者が地域で安心して暮らし続けられるグループホームの整備を支援すること。あわせて、医療的ケアや日常生活上の支援に対応できる人材の確保、施設整備への財政支援、地域の医療機関との連携を推進すること。",https://www.city.shinjuku.lg.jp/content/000473049.pdf,1edba72d9da670833bb2800f115a83dde94829472844a627be4c2fdb23e4c954,要望第5項,親が高齢化している重症心身障害者の住まいの確保親の高齢化や親亡き後を見据え、重症心身障害者が地域で安心して暮らし続けられるグループホームの整備を支援すること。あわせて、医療的ケアや日常生活上の支援に対応できる人材の確保、施設整備への財政支援、地域の医療機関との連携を推進すること。,supported,143b875c6e1fe0184a859da1ddf0533ac8fbbaceff2f0f8d608d695612248cf3
+shinjuku-2026-r4-giin-20,hard,content,R84-G20-H-08,"### 第6項 成人期への移行支援の強化
+
+１８歳を境に支援が断絶しないよう、本人の成長と生活環境に応じて段階的に支援を移行する「緩やかなスロープ型支援」を構築すること。また、小児科と成人診療科が連携し、安心して受診を継続できる移行期医療の体制を整えること。",https://www.city.shinjuku.lg.jp/content/000473049.pdf,1edba72d9da670833bb2800f115a83dde94829472844a627be4c2fdb23e4c954,要望第6項,成人期への移行支援の強化１８歳を境に支援が断絶しないよう、本人の成長と生活環境に応じて段階的に支援を移行する「緩やかなスロープ型支援」を構築すること。また、小児科と成人診療科が連携し、安心して受診を継続できる移行期医療の体制を整えること。,supported,143b875c6e1fe0184a859da1ddf0533ac8fbbaceff2f0f8d608d695612248cf3
+shinjuku-2026-r4-giin-20,hard,content,R84-G20-H-09,"### 第7項 保育・教育現場の受入れ体制の強化
+
+看護師等の専門人材を十分に配置し、保育所、幼稚園、学校、特別支援学校における受入れを進めること。また、看護師が同乗する通学支援など、保護者の付添い・送迎の負担を軽減する施策を拡充すること。",https://www.city.shinjuku.lg.jp/content/000473049.pdf,1edba72d9da670833bb2800f115a83dde94829472844a627be4c2fdb23e4c954,要望第7項,保育・教育現場の受入れ体制の強化看護師等の専門人材を十分に配置し、保育所、幼稚園、学校、特別支援学校における受入れを進めること。また、看護師が同乗する通学支援など、保護者の付添い・送迎の負担を軽減する施策を拡充すること。,supported,143b875c6e1fe0184a859da1ddf0533ac8fbbaceff2f0f8d608d695612248cf3
+shinjuku-2026-r4-giin-20,hard,content,R84-G20-H-10,"### 第8項 本人の意思と主体性の尊重
+
+支援者が一方的に管理するのではなく、医療的ケア児本人と家族の声を施策形成に反映し、対等な立場でともに地域の仕組みをつくること。",https://www.city.shinjuku.lg.jp/content/000473049.pdf,1edba72d9da670833bb2800f115a83dde94829472844a627be4c2fdb23e4c954,要望第8項,本人の意思と主体性の尊重支援者が一方的に管理するのではなく、医療的ケア児本人と家族の声を施策形成に反映し、対等な立場でともに地域の仕組みをつくること。,supported,143b875c6e1fe0184a859da1ddf0533ac8fbbaceff2f0f8d608d695612248cf3
+shinjuku-2026-r4-giin-20,hard,content,R84-G20-H-11,"### 第9項 地方公共団体への財政的・人的支援の強化
+
+改正法の理念を実現するため、国が必要な財源と人材を確保し、地方公共団体が継続的かつ安定的に支援を実施できるようにすること。",https://www.city.shinjuku.lg.jp/content/000473049.pdf,1edba72d9da670833bb2800f115a83dde94829472844a627be4c2fdb23e4c954,要望第9項,地方公共団体への財政的・人的支援の強化改正法の理念を実現するため、国が必要な財源と人材を確保し、地方公共団体が継続的かつ安定的に支援を実施できるようにすること。,supported,143b875c6e1fe0184a859da1ddf0533ac8fbbaceff2f0f8d608d695612248cf3
+shinjuku-2026-r4-giin-20,hard,content,R84-G20-H-12,宛先は衆議院議長、参議院議長、内閣総理大臣、厚生労働大臣、文部科学大臣、内閣府特命担当大臣（こども政策）である。,https://www.city.shinjuku.lg.jp/content/000473049.pdf,1edba72d9da670833bb2800f115a83dde94829472844a627be4c2fdb23e4c954,末尾の宛先,衆議院議長…参議院議長…内閣総理大臣…厚生労働大臣…文部科学大臣…内閣府特命担当大臣（こども政策）,supported,143b875c6e1fe0184a859da1ddf0533ac8fbbaceff2f0f8d608d695612248cf3
+shinjuku-2026-r4-giin-20,hard,content,R84-G20-H-13,意見書であり、条例としての施行期日・経過措置はない。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,出典に記載がない事項,（本件は解説本文が「一次資料に記載がない」と明示している箇所であり、事実主張ではない）,needs_source,143b875c6e1fe0184a859da1ddf0533ac8fbbaceff2f0f8d608d695612248cf3
+shinjuku-2026-r4-giin-20,hard,content,R84-G20-H-14,議決結果は「可決」である。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,p.1 議員提出議案第20号,医療的ケア児ならびに重症心身障害児者を社会全体で温かく守るための支援の充実を求める意見書…○○○○○○○○○…可決,supported,143b875c6e1fe0184a859da1ddf0533ac8fbbaceff2f0f8d608d695612248cf3
+shinjuku-2026-r4-giin-20,hard,content,R84-G20-H-15,"「議案の概要と審議結果」の会派態度は次のとおりである。
+
+| 会派（表の略称） | 態度 |
+|------|------|
+| 自参ク（自民・参政クラブ） | 賛成（○） |
+| 公明（新宿区議会公明党） | 賛成（○） |
+| 共産（日本共産党新宿区議会議員団） | 賛成（○） |
+| 新宿会（新宿未来の会） | 賛成（○） |
+| 民無ク（立憲民主党・無所属クラブ） | 賛成（○） |
+| 維新（日本維新の会・新宿区議団） | 賛成（○） |
+| 現役（現役世代に優しい新宿） | 賛成（○） |
+| いのち（いのちの党 新宿） | 賛成（○） |
+| 新立憲（新宿区議会立憲フォーラム） | 賛成（○） |
+
+これは会派ごとの態度である。",https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,p.1 議員提出議案第20号,医療的ケア児ならびに重症心身障害児者を社会全体で温かく守るための支援の充実を求める意見書…○○○○○○○○○…可決,supported,143b875c6e1fe0184a859da1ddf0533ac8fbbaceff2f0f8d608d695612248cf3
+shinjuku-2026-r4-giin-20,hard,content,R84-G20-H-16,議決日と所属議員ごとの投票は、確認した一次資料に記載がない。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,出典に記載がない事項,（本件は解説本文が「一次資料に記載がない」と明示している箇所であり、事実主張ではない）,needs_source,143b875c6e1fe0184a859da1ddf0533ac8fbbaceff2f0f8d608d695612248cf3
+shinjuku-2026-r4-giin-20,hard,content,R84-G20-H-17,各会派の賛否の理由・討論と、委員会での審査の内容は確認できない。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,出典に記載がない事項,（本件は解説本文が「一次資料に記載がない」と明示している箇所であり、事実主張ではない）,needs_source,143b875c6e1fe0184a859da1ddf0533ac8fbbaceff2f0f8d608d695612248cf3
+shinjuku-2026-r4-giin-20,hard,content,R84-G20-H-18,提出者・賛成者の氏名は確認できない。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,出典に記載がない事項,（本件は解説本文が「一次資料に記載がない」と明示している箇所であり、事実主張ではない）,needs_source,143b875c6e1fe0184a859da1ddf0533ac8fbbaceff2f0f8d608d695612248cf3
+shinjuku-2026-r4-giin-20,hard,content,R84-G20-H-19,"- https://www.city.shinjuku.lg.jp/content/000473494.pdf
+  SHA-256: `b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19`",https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,p.1,議案の概要と審議結果,supported,143b875c6e1fe0184a859da1ddf0533ac8fbbaceff2f0f8d608d695612248cf3
+shinjuku-2026-r4-giin-20,hard,content,R84-G20-H-20,"- https://www.city.shinjuku.lg.jp/kusei/gikai01_00123620210909_00010.html
+  SHA-256: `be13a80da627976ea01948d6fc1b4a2caa32ea1052c0c5a1d8cc61626f95f0c8`",https://www.city.shinjuku.lg.jp/kusei/gikai01_00123620210909_00010.html,be13a80da627976ea01948d6fc1b4a2caa32ea1052c0c5a1d8cc61626f95f0c8,議員提出議案,医療的ケア児ならびに重症心身障害児者を社会全体で温かく守るための支援の充実を求める意見書,supported,143b875c6e1fe0184a859da1ddf0533ac8fbbaceff2f0f8d608d695612248cf3
+shinjuku-2026-r4-giin-20,hard,content,R84-G20-H-21,"- https://www.city.shinjuku.lg.jp/content/000473049.pdf
+  SHA-256: `1edba72d9da670833bb2800f115a83dde94829472844a627be4c2fdb23e4c954`",https://www.city.shinjuku.lg.jp/content/000473049.pdf,1edba72d9da670833bb2800f115a83dde94829472844a627be4c2fdb23e4c954,表題,医療的ケア児ならびに重症心身障害児者を社会全体で温かく守るための支援の充実を求める意見書,supported,143b875c6e1fe0184a859da1ddf0533ac8fbbaceff2f0f8d608d695612248cf3
+shinjuku-2026-r4-giin-20,hard,content,R84-G20-H-22,"「議案の概要と審議結果」は、次のように記載している。
+
+> 医療技術の進歩により、医療的ケアを必要とする子どもが増えています。医療的ケア児とその家族は、経済的困難、社会からの孤立など過酷な負担を抱えています。令和９年４月施行の改正医療的ケア児支援法では、支援の対象が成人期や重症心身障害者にも拡大されました。よって、医療的ケア児とその家族、また重症心身障害者が孤立せず、希望を持って地域で暮らせる社会の実現に向け、国会及び政府に対して地域による支援格差の解消等を実施するよう強く求めました。",https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,p.1 議員提出議案第20号の概要,医療技術の進歩により、医療的ケアを必要とする子どもが増えています。医療的ケア児とその家族は、経済的困難、社会からの孤立など過酷な負担を抱えています。令和９年４月施行の改正医療的ケア児支援法では、支援の対象が成人期や重症心身障害者にも拡大されました。よって、医療的ケア児とその家族、また重症心身障害者が孤立せず、希望を持って地域で暮らせる社会の実現に向け、国会及び政府に対して地域による支援格差の解消等を実施するよう強く求めました。,supported,143b875c6e1fe0184a859da1ddf0533ac8fbbaceff2f0f8d608d695612248cf3
+shinjuku-2026-r4-giin-20,hard,content,R84-G20-H-23,意見書PDF末尾の日付は、令和8年12月11日である。,https://www.city.shinjuku.lg.jp/content/000473049.pdf,1edba72d9da670833bb2800f115a83dde94829472844a627be4c2fdb23e4c954,末尾の日付,令和８年１２月１１日,supported,143b875c6e1fe0184a859da1ddf0533ac8fbbaceff2f0f8d608d695612248cf3
+shinjuku-2026-r4-giin-20,hard,content,R84-G20-H-24,これは議決日を示す記載ではない。,https://www.city.shinjuku.lg.jp/content/000473494.pdf,b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19,出典に記載がない事項,（本件は解説本文が「一次資料に記載がない」と明示している箇所であり、事実主張ではない）,needs_source,143b875c6e1fe0184a859da1ddf0533ac8fbbaceff2f0f8d608d695612248cf3

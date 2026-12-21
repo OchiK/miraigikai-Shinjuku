@@ -7,6 +7,8 @@ import {
   r8_2BillVotes,
   R8_3_VOTE_COLUMNS,
   r8_3BillVotes,
+  R8_4_VOTE_COLUMNS,
+  r8_4BillVotes,
   toFactionStanceImportRows,
 } from "./shinjuku-faction-stances";
 import {
@@ -344,6 +346,12 @@ const billTagsBySlug: Record<string, string[]> = {
   [buildR8_4ItemKey({ itemType: "gian", itemNumber: 114 })]: ["子育て・教育"],
   [buildR8_4ItemKey({ itemType: "gian", itemNumber: 115 })]: ["子育て・教育"],
   [buildR8_4ItemKey({ itemType: "gian", itemNumber: 116 })]: ["子育て・教育"],
+  [buildR8_4ItemKey({ itemType: "giin", itemNumber: 15 })]: ["子育て・教育"],
+  [buildR8_4ItemKey({ itemType: "giin", itemNumber: 16 })]: ["子育て・教育"],
+  [buildR8_4ItemKey({ itemType: "giin", itemNumber: 17 })]: ["くらし・行財政"],
+  [buildR8_4ItemKey({ itemType: "giin", itemNumber: 18 })]: ["くらし・行財政"],
+  [buildR8_4ItemKey({ itemType: "giin", itemNumber: 19 })]: ["くらし・行財政"],
+  [buildR8_4ItemKey({ itemType: "giin", itemNumber: 20 })]: ["子育て・教育"],
 };
 
 export function createBillsTags(
@@ -381,6 +389,7 @@ export function createFactionStances(
     ...toFactionStanceImportRows(r8_1BillVotes, factions, R8_1_VOTE_COLUMNS),
     ...toFactionStanceImportRows(r8_2BillVotes, factions, R8_2_VOTE_COLUMNS),
     ...toFactionStanceImportRows(r8_3BillVotes, factions, R8_3_VOTE_COLUMNS),
+    ...toFactionStanceImportRows(r8_4BillVotes, factions, R8_4_VOTE_COLUMNS),
   ];
   return allVotes.map((row) => {
     const faction = insertedFactions.find((f) => f.name === row.faction_name);

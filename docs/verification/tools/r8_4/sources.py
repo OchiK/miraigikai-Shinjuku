@@ -139,3 +139,23 @@ SOURCES.update({'P100': ('https://www.city.shinjuku.lg.jp/content/000472821.pdf'
  'SES2': ('https://www.city.shinjuku.lg.jp/kusei/gikai01_00123620210909_00010.html',
           'council_session',
           'd9a1c2f4f8e65d8b10ba14f5df232fc0a7b24123cdf4da1a5c9c71582fe9ce0d')})
+
+# 2026-12-21 archive; old snapshots stay frozen.
+SOURCES.update({'VOTE': ('https://www.city.shinjuku.lg.jp/content/000473494.pdf',
+          '000473494',
+          'b47a07034e2419c5c20bb1c1b86a3fc7e716564fec3c26d2fa6dac4e82a25a19'),
+ 'SES3': ('https://www.city.shinjuku.lg.jp/kusei/gikai01_00123620210909_00010.html',
+          'council_session',
+          'be13a80da627976ea01948d6fc1b4a2caa32ea1052c0c5a1d8cc61626f95f0c8'),
+ 'RES': ('https://www.city.shinjuku.lg.jp/kusei/file08_05_0004020210118_00006.html',
+         'resolutions',
+         '0df02c73bdcd5da6c7bd01fa99f65366c20a0e1290f06f156ee9e6682e843014'),
+ 'OP18': ('https://www.city.shinjuku.lg.jp/content/000473047.pdf',
+          '000473047',
+          'e8ec976c7da6f26363d46c160ee30427241319a769029780ac3028e462fed14d'),
+ 'OP19': ('https://www.city.shinjuku.lg.jp/content/000473048.pdf',
+          '000473048',
+          '06de06a63de1404792bf90de57da924015715c1ededfb5039b5c2f14cb30f9ff'),
+ 'OP20': ('https://www.city.shinjuku.lg.jp/content/000473049.pdf',
+          '000473049',
+          '1edba72d9da670833bb2800f115a83dde94829472844a627be4c2fdb23e4c954')})
