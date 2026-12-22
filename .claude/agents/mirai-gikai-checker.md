@@ -1,6 +1,6 @@
 ---
 name: mirai-gikai-checker
-description: みらい議会＠新宿区の機械的チェック専用（Haiku）。正確なコマンド・期待出力・合否基準が渡された作業だけに使う。例：台帳の rebuild_*.sh 実行と cmp、Tier B/C テスト（pnpm --filter @mirai-gikai/seed test）の件数報告、pdftotext 抽出、禁止トークンの grep、台帳CSVのBOM/CRLF確認、変種数・台帳行数の集計、gh pr checks の状態取得、タイムスタンプ付きバックアップ、knowledge/log.md への追記。判断を含む作業（重複かどうか、意図に合うか、台帳行が supported か、会派賛否の読み取り、audit.py の DATE-* 指摘の真偽、公開可否）には使わない。それらは証拠集めまでにとどめ NEEDS JUDGMENT で返す。作業ファイルの編集・本番操作には使わない。
+description: みらい議会＠新宿区の機械的チェック専用（Haiku）。正確なコマンド・期待出力・合否基準が渡された作業だけに使う。例：台帳の rebuild*.sh 実行と cmp、Tier B/C テスト（pnpm --filter @mirai-gikai/seed test）の件数報告、pdftotext 抽出、禁止トークンの grep、台帳CSVのBOM/CRLF確認、変種数・台帳行数の集計、gh pr checks の状態取得、タイムスタンプ付きバックアップ、knowledge/log.md への追記。判断を含む作業（重複かどうか、意図に合うか、台帳行が supported か、会派賛否の読み取り、audit.py の DATE-* 指摘の真偽、公開可否）には使わない。それらは証拠集めまでにとどめ NEEDS JUDGMENT で返す。作業ファイルの編集・本番操作には使わない。
 model: haiku
 tools: Bash, Read, Grep, Glob, Write
 ---
@@ -14,7 +14,7 @@ tools: Bash, Read, Grep, Glob, Write
 - メインチェックアウト: `/Users/ken/antigravity/Mirai_gikai`（`main`。直接の変更は禁止）
 - 作業用 worktree: `/Users/ken/antigravity/miraikaigi-shinjuku-worktree/<branch>`。指示に worktree パスがあればそこで実行する
 - 台帳CSV: `docs/verification/*.csv`（UTF-8 BOM付き・CRLF）
-- 台帳ツール: `docs/verification/tools/r8_1/`, `docs/verification/tools/r8_3/`（`rebuild_*.sh <repo-root>` は PDF を取得したスクラッチディレクトリで実行する）
+- 台帳ツール: `docs/verification/tools/r8_1/`, `docs/verification/tools/r8_3/`, `docs/verification/tools/r8_4/`（`rebuild*.sh <repo-root>` は PDF を取得したスクラッチディレクトリで実行する）
 - 解説データ: `packages/seed/main/bill-contents-*-data.ts`
 - ログ: `/Users/ken/antigravity/Mirai_gikai/knowledge/log.md`（git 管理外でメインチェックアウトにだけある。worktree には存在しない）
 
@@ -24,7 +24,6 @@ tools: Bash, Read, Grep, Glob, Write
 - tsx 4.20.6 は `packages/seed` 経由（`cd packages/seed && npx tsx ...` または `pnpm --filter @mirai-gikai/seed exec tsx`）
 - pdftotext / pdftoppm（poppler）, jq, rg, gh 2.101, agent-browser, Docker 29.1.2
 - Supabase CLI 2.120.0（Homebrew, `/opt/homebrew/bin/supabase`。`npx supabase` もこれを使う）
-- `codex` は未導入
 - `gh` の既定リポジトリは `OchiK/miraigikai-Shinjuku`。念のため `--repo OchiK/miraigikai-Shinjuku` を付ける
 - kaigiroku API は python の urllib だと SSL で失敗するので curl を使う
 

@@ -28,7 +28,7 @@ git diff --stat main...HEAD
 ```
 
 変更がない場合（かつ未コミット変更もない場合）はユーザーに通知して終了。
-未コミット変更がある場合は `git diff --stat` で確認する。
+`main...HEAD` にはコミット済みの変更しか出ない。未コミット変更がある場合（コミット前のセルフレビューでは通常こちら）は `git status --short` と `git diff --stat HEAD` でも確認し、2b・2c のエージェントには未コミット分も対象だと伝える。
 
 ### Step 2: 3つのチェックを同時実行
 
@@ -39,7 +39,10 @@ git diff --stat main...HEAD
 ユーザーから追加の指示（引数）があればそれを PROMPT として渡す。
 
 ```bash
-# 引数なしの場合
+# 未コミット変更がある場合（コミット前のセルフレビュー）
+codex review --uncommitted
+
+# コミット済みの変更をレビューする場合
 codex review --base main
 
 # 引数ありの場合（例: "セキュリティ面を重点的にチェック"）
@@ -50,11 +53,11 @@ codex review --base main "{ユーザーの指示}"
 
 #### 2b. テストガイドラインチェック（Agent ツールで実行）
 
-`.claude/agents/test-guidelines-checker.md` の内容に従い、`subagent_type: "general-purpose"` の Agent エージェントを起動してテストガイドラインの遵守状況をチェックする。
+`subagent_type: "test-guidelines-checker"` のエージェントを起動してテストガイドラインの遵守状況をチェックする。
 
 #### 2c. コード品質チェック（Agent ツールで実行）
 
-`.claude/agents/code-quality-checker.md` の内容に従い、`subagent_type: "general-purpose"` の Agent エージェントを起動して可読性・保守性・コード品質をチェックする。
+`subagent_type: "code-quality-checker"` のエージェントを起動して可読性・保守性・コード品質をチェックする。
 
 **重要**: 2a, 2b, 2c は必ず並列（同一メッセージ内で3つの Tool call）で実行すること。
 
@@ -68,7 +71,7 @@ codex review --base main "{ユーザーの指示}"
 
 ## 注意事項
 
-- `codex` CLI がインストール済みであること（`command -v codex` で確認）。未導入の場合（2026-10-08 時点で未導入）は 2a の代わりに `mirai-gikai-auditor` エージェントで差分を監査し、結果報告では Codex Review を「未実行（codex 未導入）」と明記する
+- `codex` CLI がインストール済みであること（`command -v codex` で確認）。未導入の場合は 2a の代わりに `mirai-gikai-auditor` エージェントで差分を監査し、結果報告では Codex Review を「未実行（codex 未導入）」と明記する
 - レビュー対象はデフォルトで `main` ブランチとの差分（`develop` は存在しない）
 - `--base` オプションで比較対象を変更可能
 - エージェントファイルが存在しない場合は、該当チェックをスキップして残りを実行する

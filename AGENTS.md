@@ -25,14 +25,15 @@ cd ../miraikaigi-shinjuku-worktree/<branch-name> && pnpm install --frozen-lockfi
 - **必ず `main` から分岐する**: `git worktree add` の末尾に `main` を指定すること。省略すると現在のブランチ（HEADが別ブランチを指している場合）から分岐し、無関係なコミットがPRに混入する原因になる。
 - **目的**: mainブランチを常にクリーンに保ち、作業の分離と並列作業を容易にする
 - **重要**: worktreeは必ずプロジェクト外（`../miraikaigi-shinjuku-worktree/`）に作成すること。プロジェクト内（`.claude/worktrees/` 等）に作成するとBiomeが「nested root configuration」エラーを起こす。
-- **mainに変更が残っている場合のリカバリ**: worktreeを作成する前に、mainブランチの変更を必ずクリーンアップすること。作業途中の変更をmainに残したままworktreeを作成・作業することは禁止。
+- **mainに変更が残っている場合のリカバリ**: 追跡ファイルの変更をmainに残したままworktreeで作業しない。自分がこの作業で加えた変更だけを、パスを指定して移す。見覚えのない変更は動かさず、ユーザーに確認する。
+  - 未追跡の状態ファイル（`_handoff.md`、`knowledge/`、`implementation_plan*.md`、`.codex/` 等）はメインチェックアウトに置いておくものなので、退避も移動もしない。`git stash --include-untracked` は使わない。
   ```bash
-  # 変更を退避してからworktreeを作成
-  git stash --include-untracked
+  # 自分が変更した追跡ファイルだけをパッチにして移す
+  git diff HEAD --binary -- <path> > <scratch>/wip.patch
   git worktree add ../miraikaigi-shinjuku-worktree/<branch-name> -b <branch-name> main
-  # worktreeに移動して退避した変更を適用
-  cd ../miraikaigi-shinjuku-worktree/<branch-name>
-  git stash pop
+  git -C ../miraikaigi-shinjuku-worktree/<branch-name> apply <scratch>/wip.patch
+  # worktree側で適用できたことを確認してから、main側の同じファイルを戻す
+  git restore --staged --worktree -- <path>
   ```
 
 ### Worktreeクリーンアップ（必須）
@@ -259,14 +260,14 @@ GitHub Issueを作成する際は、以下のルールに従うこと：
 
 ## モデル別ルーティング（Claude Code）
 
-Claude Code のセッションでは、作業を次のように振り分ける。メインセッション（Opus）は、下表の作業について `.claude/agents/` の mirai-gikai-checker / mirai-gikai-builder / mirai-gikai-auditor をユーザーへの確認なしに起動してよい。
+Claude Code のセッションでは、下表を担当の目安にする。サブエージェントは起動のたびに文脈を読み直すので、数回のツール呼び出しで終わる作業はメインセッションでそのまま行い、まとまった独立作業を渡す。auditor による最終監査は、規模にかかわらず新しいコンテキストで行う。メインセッション（Opus）は、下表の作業について `.claude/agents/` の mirai-gikai-checker / mirai-gikai-builder / mirai-gikai-auditor をユーザーへの確認なしに起動してよい。
 
 | 担当 | 作業 |
 |---|---|
 | Opus（メインセッション） | 次の作業の計画、一次資料どうしの食い違いの裁定（会議録と審議結果PDF、起立／異議なし、列ずれ注記）、「わからないこと」に何を書くかの判断、`reviewCompleted`・アクティブ会期の切替判断、`import_production` dry-run 差分の承認判断、デザインシステム上の判断 |
 | mirai-gikai-builder（Sonnet） | 承認済み計画の実装。固定テンプレートでの解説執筆、`spec_*.py`・`@@fact`、seed の TS データ、fetch/rebuild スクリプト、承認済みUI修正、監査指摘の反映、BACKLOG/ARCHIVE・handoff 更新、PR本文 |
-| mirai-gikai-checker（Haiku） | コマンド・期待出力・合否基準が決まっている確認。`rebuild_*.sh` と `cmp`、Tier B/C テストの件数、`pdftotext` 抽出、禁止トークンの grep、台帳CSVのBOM/CRLF、変種数・台帳行数、`gh pr checks`、バックアップ、メインチェックアウトの `knowledge/log.md` への追記 |
-| mirai-gikai-auditor（Opus、新規コンテキスト） | 完成した作業の最終監査（計画・一次資料・拘束規則との照合）。Codex レビューと「独立検証」の代替 |
+| mirai-gikai-checker（Haiku） | コマンド・期待出力・合否基準が決まっている確認。`rebuild*.sh` と `cmp`、Tier B/C テストの件数、`pdftotext` 抽出、禁止トークンの grep、台帳CSVのBOM/CRLF、変種数・台帳行数、`gh pr checks`、バックアップ、メインチェックアウトの `knowledge/log.md` への追記 |
+| mirai-gikai-auditor（Opus、新規コンテキスト） | 完成した作業の最終監査（計画・一次資料・拘束規則との照合）。「独立検証」の担当で、Codex レビューを実行できないときはその代わりもする |
 
 ### 単純な振り分けが当てはまらないもの
 
@@ -281,7 +282,7 @@ Claude Code のセッションでは、作業を次のように振り分ける�
 1. checker: 一次資料（審議結果PDF、会議録）を取得し `pdftotext`／`-bbox` で抽出。ファイルの存在とハッシュ記録で PASS。
 2. Opus: 議案ごとの結果・日付・会派賛否と資料間の食い違いを裁定し、変更する節・台帳行を計画にまとめる。
 3. builder: `main` から分岐した worktree で、バックアップを取ってから解説データ・`spec_*`・会派賛否データを編集する。
-4. checker: `rebuild_*.sh` と台帳の `cmp`、Tier B/C テスト、BOM 確認、`audit.py`（DATE-* は NEEDS JUDGMENT）。
+4. checker: `rebuild*.sh` と台帳の `cmp`、Tier B/C テスト、BOM 確認、`audit.py`（DATE-* は NEEDS JUDGMENT）。
 5. auditor（新規コンテキスト）: 計画・一次資料・テンプレート定義・本ファイルと照合。指摘は builder が反映し、4〜5 を繰り返す。
 6. builder: commit・push・PR作成。checker: `gh pr checks` とマージ可否の確認。
 7. Opus またはユーザー: `import_production.yml` の dry-run 差分を承認して apply。checker: 本番ページの読み取り GET で反映を確認。

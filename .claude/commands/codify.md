@@ -37,6 +37,8 @@ $ARGUMENTS
 
 ### 3. コード修正の実施
 
+ファイルを編集する前に、7a の手順で worktree を作成し、以降の編集・検証はすべてその中で行う（既に作業用 worktree にいる場合はそのまま使う）。
+
 「コード修正」カテゴリの指摘を修正する：
 
 - 修正前に対象ファイルを読み込み、コンテキストを理解する
@@ -62,6 +64,7 @@ $ARGUMENTS
 
 #### 4a. CLAUDE.mdへのルール追加
 
+- `CLAUDE.md` は `AGENTS.md` へのシンボリックリンクなので、`AGENTS.md` を直接編集する
 - 既存のセクション構成を維持し、適切なセクションにルールを追記する
 - 既存ルールと重複・矛盾しないことを確認する
 - 簡潔で具体的なルール記述にする（例：「〜は禁止です。代わりに〜を使用してください。」）
@@ -122,7 +125,7 @@ pnpm typecheck
 
 仕組み化の変更を必ずPRとして提出する。CLAUDE.mdのworktreeルールに従うこと。
 
-#### 7a. worktree作成とファイルコピー
+#### 7a. worktree作成（ステップ3の前に実行）
 
 ```bash
 # メインリポジトリのルートで実行
@@ -130,15 +133,16 @@ git worktree add ../miraikaigi-shinjuku-worktree/<branch-name> -b <branch-name> 
 mkdir -p ../miraikaigi-shinjuku-worktree/<branch-name>/.claude
 [ -f .claude/settings.local.json ] && cp .claude/settings.local.json ../miraikaigi-shinjuku-worktree/<branch-name>/.claude/
 cp .env ../miraikaigi-shinjuku-worktree/<branch-name>/
+cd ../miraikaigi-shinjuku-worktree/<branch-name> && pnpm install --frozen-lockfile
+# 以降（7bのコミットまで）はこのディレクトリのまま作業する
 ```
 
 - ブランチ名は `chore/codify-<変更内容の要約>` とする（例: `chore/codify-add-pr-step`）
-- 変更対象のファイルをworktreeにコピーする
 
 #### 7b. コミットとpush
 
 ```bash
-cd ../miraikaigi-shinjuku-worktree/<branch-name>
+# 7aで移動したworktree内で実行
 git add <変更ファイル>
 git commit -m "<コミットメッセージ>"
 git push -u origin <branch-name>
@@ -155,6 +159,9 @@ gh pr create --title "<タイトル>" --body "<本文>"
 
 #### 7d. worktreeクリーンアップ
 
+PRのマージ後に実行する。
+
 ```bash
+# メインリポジトリのルートに戻ってから実行
 git worktree remove ../miraikaigi-shinjuku-worktree/<branch-name>
 ```

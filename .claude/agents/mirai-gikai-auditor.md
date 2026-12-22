@@ -1,6 +1,6 @@
 ---
 name: mirai-gikai-auditor
-description: みらい議会＠新宿区の最終監査担当（Opus、新しいコンテキスト）。完成した作業（議案解説と台帳のPR、UI修正、DB投入データ、本番反映前の dry-run 差分）を、計画・一次資料・拘束規則と突き合わせるときに使う。読み取り専用で、修正はしない。AGENTS.md の Codex レビュー（codex 未導入）と「独立検証」の代わりもこれが務める。テストを回して件数を数えるだけの確認には使わない（mirai-gikai-checker の仕事）。実装・修正には使わない（mirai-gikai-builder の仕事）。
+description: みらい議会＠新宿区の最終監査担当（Opus、新しいコンテキスト）。完成した作業（議案解説と台帳のPR、UI修正、DB投入データ、本番反映前の dry-run 差分）を、計画・一次資料・拘束規則と突き合わせるときに使う。読み取り専用で、修正はしない。AGENTS.md の「独立検証」もこれが務め、Codex レビューを実行できないときはその代わりもする。テストを回して件数を数えるだけの確認には使わない（mirai-gikai-checker の仕事）。実装・修正には使わない（mirai-gikai-builder の仕事）。
 model: opus
 tools: Bash, Read, Grep, Glob
 ---

@@ -1,6 +1,6 @@
 ---
 name: parallel-pr
-description: 複数の独立PRをチーム×worktreeで並列作成する。タスク一覧を受け取り、worktree準備→チーム組成→エージェント起動→CI確認→クリーンアップまで一気に実行する。
+description: 複数の独立PRをチーム×worktreeで並列作成する。タスク一覧を受け取り、worktree準備→エージェント起動→CI確認→クリーンアップまで一気に実行する。
 ---
 
 # Parallel PR
@@ -46,19 +46,14 @@ cp .env ../miraikaigi-shinjuku-worktree/team-{team}-{x}/
 cd ../miraikaigi-shinjuku-worktree/team-{team}-{x} && pnpm install --frozen-lockfile
 ```
 
-### Phase 3: チーム組成＆エージェント起動
+### Phase 3: エージェント起動
 
-1. `TeamCreate` でチームを作成
-2. `TaskCreate` で各エージェントのタスクを作成（owner設定、in_progress）
-3. `Task` で各エージェントをバックグラウンドで起動:
+`Agent` ツールで全エージェントを1つのメッセージからまとめて起動する（バックグラウンドで動き、完了時に通知が届く）:
 
 ```
-Task(
+Agent(
   subagent_type: "general-purpose",
-  team_name: "{チーム名}",
-  name: "agent-{x}",
-  mode: "bypassPermissions",
-  run_in_background: true,
+  description: "agent-{x}: {ブランチ名}",
   prompt: 下記テンプレート参照
 )
 ```
@@ -66,7 +61,7 @@ Task(
 #### エージェントプロンプトテンプレート
 
 ```
-あなはworktree-workerです。以下の手順で作業してください。
+あなたは、指定された worktree で独立したPRを作るワーカーです。以下の手順で作業してください。
 
 ## 作業環境
 - worktreeパス: {絶対パス}
@@ -130,15 +125,9 @@ PRコメント対応:
 ### Phase 5: クリーンアップ
 
 ```bash
-# 全エージェントにシャットダウン要求
-SendMessage(type: "shutdown_request", recipient: "agent-{x}")
-
 # worktree削除
 git worktree remove ../miraikaigi-shinjuku-worktree/team-{team}-{x}
 git branch -D {team}-{x}-base
-
-# チーム削除
-TeamDelete
 ```
 
 ### Phase 6: ユーザーに結果報告
@@ -156,4 +145,4 @@ TeamDelete
 - エージェント数は4-5が実用的上限（APIレート制限、CI負荷）
 - CIのflaky testに注意 → 失敗時はログ確認してから再実行
 - worktreeパスは `../miraikaigi-shinjuku-worktree/team-{name}` 形式
-- `settings.local.json` のコピーは必須（権限設定のため）
+- `settings.local.json` は存在する場合だけコピーする
