@@ -52,7 +52,6 @@ git diff --name-only main...HEAD
 - `web/src/features/{feature}/` → その feature に対応するページ
 - `web/src/app/(main)/bills/` → 議案詳細ページ (`/bills/{id}`)
 - `web/src/app/(main)/page.tsx` → トップページ (`/`)
-- `web/src/app/(main)/kokkai/` → 国会会期ページ
 - `web/src/components/` → 影響範囲が広い。トップページ + 議案詳細を撮る
 - `admin/src/features/bills-edit/` → admin 議案編集ページ
 - `admin/src/features/bills/` → admin 議案一覧ページ
@@ -80,8 +79,8 @@ npx supabase status 2>&1 | head -5
 pnpm seed
 
 # devサーバー起動（バックグラウンド）
-# web のみ: ポート3000
-# admin も必要なら: ポート3001
+# web: ポート3002（`.env` の WEB_PORT で変わる）
+# admin も必要なら: ポート3001（ADMIN_PORT）
 npx dotenv -e .env -- pnpm --filter web run dev &
 # admin が必要な場合:
 # npx dotenv -e .env -- pnpm --filter admin run dev &
@@ -90,11 +89,10 @@ npx dotenv -e .env -- pnpm --filter web run dev &
 sleep 8
 ```
 
-サーバーが起動したら、使用するポートを確認する（3000が使用中なら別ポートが割り当てられる）:
+起動ログの `Local: http://localhost:<port>` で実際のポートを確認し、以降のURLはすべてそのポートで組み立てる。起動に失敗した場合（ポート使用中など）は、別の worktree のサーバーを撮らないよう、空いているポートを `WEB_PORT` に指定して起動し直す:
 
 ```bash
-# 起動ログからポートを確認するか、curl で確認
-curl -s -o /dev/null -w "%{http_code}" http://localhost:3000 || curl -s -o /dev/null -w "%{http_code}" http://localhost:3002
+curl -s -o /dev/null -w "%{http_code}" http://localhost:<port>
 ```
 
 ### Step 3: スクリーンショット対象URLの構築
@@ -103,7 +101,7 @@ seed投入後、DBから議案IDを取得してURLを構築する:
 
 ```bash
 # 公開済み議案のIDを1件取得
-npx supabase db query "SELECT id::text FROM bills WHERE publish_status = 'published' LIMIT 1;"
+npx supabase db query --local "SELECT id::text FROM bills WHERE publish_status = 'published' LIMIT 1;"
 ```
 
 取得したIDを使い、Step 1 で特定したページのURLリストを作る。

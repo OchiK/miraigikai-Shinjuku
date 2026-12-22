@@ -22,7 +22,7 @@ $ARGUMENTS
 - 再利用可能なコンポーネント/ロジック
 - データベース構造
 
-調査には`Task`ツール（subagent_type=Explore）を使用してください。
+調査範囲が広く多数のファイルにまたがる場合は、`Agent`ツール（subagent_type=Explore）に任せて構いません。
 
 ### 3. 論点の洗い出しと質問
 

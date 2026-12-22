@@ -1,30 +1,31 @@
 ---
 name: db-access
-description: 本番DB・ローカルDB接続の規約。DBデータを参照・更新する際に必ず確認すること。
+description: 本番DB・ローカルDB接続の規約。DBデータを参照・更新する前に必ず確認すること。
 ---
 
 # DB接続規約
 
-## 重要：ローカルAdminは本番DBに接続済み
+## 既定はローカルDB
 
-ローカルの Admin アプリは `.env.production` を使って**本番 Supabase DB** に接続している。
-
-- 本番 Supabase URL: `https://bdfkjdanycpxtoljxeho.supabase.co`
-- 認証情報: `.env.production` を参照（`.gitignore` 対象のため非公開）
-
-## DBを操作する際のルール
-
-- DB の確認・更新は**本番 URL に対して行う**（ローカルの `127.0.0.1` は使わない）
-- REST API でアクセスする場合は `.env.production` の `SUPABASE_URL` と `SUPABASE_SERVICE_ROLE_KEY` を使用
-- `npx supabase db query` ではなく `curl` + REST API で本番 DB に直接クエリする
-
-## 接続例
+開発・テスト・スクリーンショット用のデータ確認と更新は、ローカルの Supabase（`npx supabase start`）に対して行う。
 
 ```bash
-# council_sessions 一覧取得
+npx supabase db query --local "SELECT id, name FROM council_sessions LIMIT 5;"
+```
+
+`pnpm dev:admin:prod-db` で起動した Admin は `.env.production` を使い、**本番DBに接続する**。画面での編集はそのまま公開サイトのデータを変えるので、通常の開発では `pnpm dev` を使う。
+
+## 本番DB
+
+- **読み取り**: 公開ページで確認できない本番データが作業に必要なときだけ行う。GET に限る。
+- **更新**: 正規の経路は `import_production.yml`（dry-run の差分を承認してから apply）。REST API などでの直接更新・削除は取り消せないため、対象のテーブル・行・変更内容を示し、その操作についてユーザーの承認を得てから行う。別の操作への承認は流用しない。
+- **エージェント**: mirai-gikai-checker は `.env.production` を読まず、本番DBに接続しない。
+
+本番の読み取りは REST API を使う。`SUPABASE_URL` と `SUPABASE_SERVICE_ROLE_KEY` は `.env.production`（`.gitignore` 対象）から環境変数として読み込み、値を出力・ログ・コミットに残さない。
+
+```bash
+# council_sessions 一覧取得（読み取り）
 curl -s "$SUPABASE_URL/rest/v1/council_sessions?select=*" \
   -H "apikey: $SUPABASE_SERVICE_ROLE_KEY" \
   -H "Authorization: Bearer $SUPABASE_SERVICE_ROLE_KEY"
 ```
-
-環境変数は `.env.production` から読み込むか、直接値を参照すること。

@@ -21,13 +21,13 @@ tools: Bash, Read, Grep, Glob, Edit, Write
   ```
   `.claude/settings.local.json` は存在しないのでコピーしない。
 - 規則の正本: `AGENTS.md`（`CLAUDE.md` はそのシンボリックリンク）、`docs/20261004_1515_議案解説テンプレート定義.md`、`docs/20260917_1800_デザインシステム定義.md`、`docs/I18N_AND_EASY_JAPANESE.md`
-- 解説データ: `packages/seed/main/bill-contents-*-data.ts`。台帳: `docs/verification/*.csv`。台帳ツール: `docs/verification/tools/r8_1/`, `r8_3/`
+- 解説データ: `packages/seed/main/bill-contents-*-data.ts`。台帳: `docs/verification/*.csv`。台帳ツール: `docs/verification/tools/r8_1/`, `r8_3/`, `r8_4/`
 
 ## ツールチェーン（検証済み 2026-10-08）
 
 - node v25.6.1 / pnpm 10.33.0 / python3 3.14.3（pdfplumber, pypdf, requests あり。pandas, bs4, fitz, uv はない。新しい依存を前提にしない）
 - tsx は `packages/seed` 経由。pdftotext / pdftoppm, jq, rg, gh 2.101, agent-browser, Docker 29.1.2
-- Supabase CLI 2.120.0（Homebrew。`npx supabase` もこれを使う）。`codex` は未導入
+- Supabase CLI 2.120.0（Homebrew。`npx supabase` もこれを使う）
 - `gh` には `--repo OchiK/miraigikai-Shinjuku` を付ける。push 先は `origin` だけ（`kawasaki` は 403）
 - kaigiroku API は curl を使う（python urllib は SSL で失敗する）
 
@@ -41,7 +41,7 @@ tools: Bash, Read, Grep, Glob, Edit, Write
 
 1. 編集前に、触るファイルをバックアップする: `/Users/ken/antigravity/miraikaigi-shinjuku-backups/<YYYYMMDD-HHMMSS>/<リポジトリ相対パス>` に `mkdir -p` と `cp -n`。既存のバックアップは上書きしない。
 2. 変換スクリプトを書く場合は、**入力をバックアップ（または git の元版）から読み、出力を作業ファイルに書く。** 何度実行しても同じ結果になるようにする。
-3. 解説本文を変えたら、該当する `rebuild_*.sh` で台帳を再生成し、`reviewed_content_sha256` を同期する。
+3. 解説本文を変えたら、該当する `rebuild*.sh` で台帳を再生成し、`reviewed_content_sha256` を同期する。
 4. Biome の対象は `web/src`・`admin/src`・`tests` だけ。`pnpm lint:fix` を自分で走らせる場合は差分を確認し、触っていないファイルの書き換えが混ざったら取り除く。
 5. push 前に AGENTS.md の Tier 表に従ってローカル検証を回し、結果をそのまま報告する（失敗は失敗と書く）。
 
