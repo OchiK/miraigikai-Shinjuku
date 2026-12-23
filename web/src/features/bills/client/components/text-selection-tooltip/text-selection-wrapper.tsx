@@ -20,7 +20,8 @@ import { TextSelectionPortal } from "./text-selection-tooltip-portal";
  */
 
 interface TextSelectionWrapperProps extends PropsWithChildren {
-  onOpenChat?: (selectedText: string) => void;
+  /** 質問を送れなければ false を返す */
+  onOpenChat?: (selectedText: string) => boolean;
 }
 
 export function TextSelectionWrapper({
@@ -30,9 +31,8 @@ export function TextSelectionWrapper({
   const containerRef = useRef<HTMLDivElement>(null);
 
   const handleAskQuestion = (text: string) => {
-    if (onOpenChat) {
-      onOpenChat(text);
-      // テキスト選択を解除
+    // 送れなかったときは選択を残し、あとで押し直せるようにする
+    if (onOpenChat?.(text)) {
       window.getSelection()?.removeAllRanges();
     }
   };

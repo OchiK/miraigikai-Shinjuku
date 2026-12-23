@@ -373,3 +373,11 @@
 button {
   cursor: pointer;
 }
+
+/* 議案詳細のチャットを開いている間、本文をパネル（450px + 右余白16px + 間隔24px）の
+   左に寄せる。属性は ChatWindow が付ける。 */
+@media (width >= 80rem) {
+  html[data-chat-side-by-side] body {
+    padding-right: 490px;
+  }
+}

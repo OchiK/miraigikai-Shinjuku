@@ -27,8 +27,8 @@ interface BillChatProviderProps {
 interface BillChatContextValue {
   /** 空のチャットを開く。フッターの1枚バナーから呼ぶ */
   open: () => void;
-  /** 選択したテキストについての質問を送りながら開く */
-  openWithText: (selectedText: string) => void;
+  /** 選択したテキストについての質問を送りながら開く。返答待ちで送れなければ false */
+  openWithText: (selectedText: string) => boolean;
 }
 
 const BillChatContext = createContext<BillChatContextValue | null>(null);
@@ -68,7 +68,7 @@ export function BillChatProvider({
     (selectedText: string) => {
       // AIからの返答待ち中は新しいメッセージを送信しない
       if (status === "streaming" || status === "submitted") {
-        return;
+        return false;
       }
 
       setOpenedWithText(true);
@@ -85,6 +85,7 @@ export function BillChatProvider({
           locale: chatLocale,
         },
       });
+      return true;
     },
     [
       billContext,
