@@ -46,6 +46,9 @@ export const routes = {
   councilors: () => "/councilors" as const,
   councilorDetail: (id: string) => `/councilors/${id}` as const,
 
+  // ── 予算 ──────────────────────────────────────────
+  budget: () => "/budget" as const,
+
   // ── 多言語案内 ────────────────────────────────────
   guide: (locale: GuideLocale) => `/guide/${locale}` as const,
 

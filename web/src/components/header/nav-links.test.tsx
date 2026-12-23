@@ -29,6 +29,10 @@ describe("NavLinks", () => {
       "href",
       "/councilors"
     );
+    const budgetLink = screen.getByRole("link", { name: "区の予算" });
+    expect(budgetLink).toHaveAttribute("href", "/budget");
+    // 1024〜1279px ではメニュー側（xl:hidden）だけに出す
+    expect(budgetLink.closest("li")).toHaveClass("hidden", "xl:block");
   });
 
   it("今いるページのリンクに aria-current を付ける", () => {

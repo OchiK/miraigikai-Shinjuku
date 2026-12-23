@@ -245,6 +245,7 @@ describe("HeaderClient", () => {
       renderHeader("/councilors", [r82]);
 
       expect(menuTrigger()).not.toHaveClass("lg:hidden");
+      expect(menuTrigger()).not.toHaveClass("xl:hidden");
     });
 
     it.each([
@@ -256,6 +257,7 @@ describe("HeaderClient", () => {
       renderHeader("/councilors", sessions);
 
       expect(menuTrigger()).not.toHaveClass("lg:hidden");
+      expect(menuTrigger()).not.toHaveClass("xl:hidden");
       await userEvent.click(menuTrigger());
       expect(
         within(screen.getByRole("dialog")).getByRole("link", {
@@ -279,13 +281,14 @@ describe("HeaderClient", () => {
         />
       );
 
-      expect(menuTrigger()).toHaveClass("lg:hidden");
+      expect(menuTrigger()).toHaveClass("xl:hidden");
     });
 
     it("定例会があれば、最新の定例会も含めデスクトップでも議案一覧を残す", async () => {
       renderHeader("/councilors", [r82, r81]);
 
       expect(menuTrigger()).not.toHaveClass("lg:hidden");
+      expect(menuTrigger()).not.toHaveClass("xl:hidden");
 
       await userEvent.click(menuTrigger());
       const dialog = screen.getByRole("dialog");
@@ -302,6 +305,9 @@ describe("HeaderClient", () => {
       expect(
         within(dialog).getByRole("link", { name: "議員一覧" })
       ).toHaveClass("lg:hidden");
+      expect(
+        within(dialog).getByRole("link", { name: "区の予算" })
+      ).toHaveClass("xl:hidden");
       expect(
         within(dialog).getByRole("combobox").parentElement?.parentElement
       ).toHaveClass("lg:hidden");
