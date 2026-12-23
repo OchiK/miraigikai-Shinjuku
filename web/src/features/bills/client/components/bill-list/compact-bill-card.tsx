@@ -4,7 +4,6 @@ import { Card } from "@/components/ui/card";
 import { getUiMessages } from "@/features/i18n/shared/ui-messages";
 import { formatDateJST } from "@/lib/utils/date";
 import type { BillWithContent } from "../../../shared/types";
-import { ReviewCompleteBadge } from "../bill-detail/review-status-banner";
 import { BillStatusBadge } from "./bill-status-badge";
 
 interface CompactBillCardProps {
@@ -32,30 +31,23 @@ export function CompactBillCard({
     >
       <div className="flex">
         {/* コンテンツエリア */}
-        <div className="flex-1 p-4 flex flex-col gap-2">
-          <h3 className="font-heading font-bold text-[15px] leading-[1.5] line-clamp-2 text-mirai-text">
-            {displayTitle}
-            {bill.is_review_completed && (
-              <>
-                {" "}
-                <ReviewCompleteBadge size={14} top="1px" locale={locale} />
-              </>
-            )}
-          </h3>
-          <div className="flex items-center gap-3">
+        <div className="flex min-w-0 flex-1 flex-col gap-1 px-5 py-3.5">
+          <div className="flex items-start justify-between gap-3">
+            <h3 className="line-clamp-2 min-w-0 font-bold font-heading text-[15px] text-mirai-text leading-[1.5]">
+              {displayTitle}
+            </h3>
             <BillStatusBadge
               status={bill.status}
               statusNote={bill.status_note}
               locale={locale}
-              className="w-fit"
             />
-            {/* published_at はサイト掲載日時であり、議案の提出日ではない */}
-            {bill.published_at && (
-              <span lang={locale} className="text-xs text-mirai-text-muted">
-                {card.published(formatDateJST(bill.published_at))}
-              </span>
-            )}
           </div>
+          {/* published_at はサイト掲載日時であり、議案の提出日ではない */}
+          {bill.published_at && (
+            <span lang={locale} className="text-xs text-mirai-text-muted">
+              {card.published(formatDateJST(bill.published_at))}
+            </span>
+          )}
         </div>
 
         {/* サムネイル画像 */}

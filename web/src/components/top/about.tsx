@@ -1,5 +1,4 @@
 import type { PublicLocale } from "@mirai-gikai/shared/i18n/locales";
-import Image from "next/image";
 import { siteConfig } from "@/config/site.config";
 import { getUiMessages } from "@/features/i18n/shared/ui-messages";
 import { LinkButton } from "./link-button";
@@ -14,25 +13,14 @@ export function About({ locale = "ja" }: AboutProps) {
     <div lang={locale} className="py-10">
       <div className="flex flex-col gap-4">
         {/* ヘッダー */}
-        <div className="flex flex-col gap-4">
-          <h2>
-            <Image
-              src="/icons/about-typography.svg"
-              alt="About"
-              width={143}
-              height={36}
-              priority
-            />
-          </h2>
-          <p className="text-sm font-bold text-mirai-accent-text">
-            {about.lead}
-          </p>
-        </div>
+        <h2 className="text-2xl font-bold leading-[1.48] text-mirai-text">
+          {about.lead}
+        </h2>
 
         {/* コンテンツ */}
         <div className="flex flex-col gap-6">
           <div className="flex flex-col gap-3">
-            <h3 className="text-2xl font-bold leading-[43.2px]">
+            <h3 className="text-xl font-bold leading-[1.7]">
               {about.headingLines[0]}
               <br />
               {about.headingLines[1]}

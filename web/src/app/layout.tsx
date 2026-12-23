@@ -18,16 +18,20 @@ const figtree = Figtree({
   weight: ["400", "600", "700"],
 });
 
+// 和文書体は約120個の unicode-range に分割される。preload すると全分割を
+// 読み込んでしまうため無効にし、画面に出る文字の分だけを取得させる
 const zenKaku = Zen_Kaku_Gothic_New({
   variable: "--font-zen-kaku-gothic-new",
   subsets: ["latin"],
   weight: ["400", "500", "700"],
+  preload: false,
 });
 
 const zenMaru = Zen_Maru_Gothic({
   variable: "--font-zen-maru-gothic",
   subsets: ["latin"],
-  weight: ["400", "500", "700", "900"],
+  weight: ["700"], // 見出し専用
+  preload: false,
 });
 
 const caprasimo = Caprasimo({

@@ -84,12 +84,12 @@ export function CouncilorCard({
               {messages.questions(councilor.questionsCount)}
             </span>
           )}
+          {onlyEarlier && (
+            <span className="text-mirai-text-muted text-xs">
+              {messages.onlyEarlierNotice}
+            </span>
+          )}
         </div>
-        {onlyEarlier && (
-          <p className="text-mirai-text-muted text-xs leading-relaxed">
-            {messages.onlyEarlierNotice}
-          </p>
-        )}
         {standing.length > 0 && (
           <p className="text-mirai-text-muted text-xs leading-relaxed">
             {standing.map((c, index) => (

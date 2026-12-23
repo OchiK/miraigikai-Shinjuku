@@ -103,7 +103,7 @@ export default async function Home() {
           </div>
         </Container>
       )}
-      {/* 前回の定例会セクション（Archive） */}
+      {/* 前回の定例会セクション */}
       {previousSessionData && (
         <div className="bg-neutral-200 py-10">
           <Container>

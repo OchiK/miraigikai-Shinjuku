@@ -16,14 +16,14 @@
   --breakpoint-pcl: 1400px;
 
   /* --- 書体 ---------------------------------------------------------------
-     Caprasimo に和文グリフはない。欧文の表示体は Caprasimo、和文見出しは
-     同じスタックの Zen Maru Gothic に落ちる。
+     見出し（heading）は数字・英字も含めて Zen Maru Gothic で組む。Caprasimo を
+     先に置くと「第81号議案」の数字だけが極太になり読みにくい。
+     Caprasimo は英数字ラベル（font-display）だけに使う。
      実体は web/src/app/layout.tsx で next/font/google から注入する。
      ---------------------------------------------------------------------- */
   --font-sans:
     var(--font-figtree), var(--font-zen-kaku-gothic-new), system-ui, sans-serif;
-  --font-heading:
-    var(--font-caprasimo), var(--font-zen-maru-gothic), system-ui, sans-serif;
+  --font-heading: var(--font-zen-maru-gothic), system-ui, sans-serif;
   --font-display: var(--font-caprasimo), system-ui, sans-serif;
 
   /* --- 角丸: 丸め強め。コントロールはピル形。 -------------------------- */
@@ -362,10 +362,8 @@
   animation: fade-in 0.3s ease-out forwards;
 }
 
-/* 翻訳した議案の見出しは表示体（Caprasimo）にしない。
-   Caprasimo は英数字ラベル用で、文になった欧文見出しは読みにくい。
-   ネパール語・ビルマ語は Zen Maru Gothic にもグリフがないため、本文と同じ
-   スタック（Figtree → システムフォント）に寄せる。
+/* 翻訳した議案の見出しは本文と同じスタック（Figtree → システムフォント）で組む。
+   ネパール語・ビルマ語は Zen Maru Gothic にグリフがないため。
    Tailwind の font-heading（utilities レイヤー）より優先させるためレイヤー外に置く。 */
 [lang]:not([lang="ja"]) :is(h1, h2, h3, h4, h5, h6),
 [lang]:not([lang="ja"]).font-heading {

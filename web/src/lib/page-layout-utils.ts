@@ -3,7 +3,6 @@
  *
  * TOPページ・議案詳細ページ・定例会の議案一覧ページは「メインページ」として扱い、
  * DifficultySelectorを表示する。
- * チャットサイドバー用のオフセットは議案詳細ページのみ（デザインシステム定義 §5・§10）。
  */
 
 /** メインページ（TOP、議案詳細、定例会の議案一覧）かどうかを判定 */
@@ -15,12 +14,6 @@ export function isMainPage(pathname: string): boolean {
   // 定例会の議案一覧ページ（/sessions/[slug]/bills）
   if (/^\/sessions\/[^/]+\/bills$/.test(pathname)) return true;
   return false;
-}
-
-/** チャットサイドバーを持つページ（議案詳細）かどうかを判定 */
-export function hasChatSidebar(pathname: string): boolean {
-  // 議案詳細ページ（/bills/[id]）- サブパスは除外
-  return /\/bills\/[^/]+$/.test(pathname);
 }
 
 /** インタビューチャットページかどうかを判定 */

@@ -2,7 +2,6 @@ import { describe, expect, it } from "vitest";
 
 import {
   extractBillIdFromPath,
-  hasChatSidebar,
   isInterviewPage,
   isInterviewSection,
   isMainPage,
@@ -39,33 +38,6 @@ describe("isMainPage", () => {
     expect(isMainPage("/sessions")).toBe(false);
     expect(isMainPage("/sessions/r8-2")).toBe(false);
     expect(isMainPage("/sessions/r8-2/bills/")).toBe(false);
-  });
-});
-
-describe("hasChatSidebar", () => {
-  it("returns true for a bill detail page", () => {
-    expect(hasChatSidebar("/bills/abc-123")).toBe(true);
-  });
-
-  it("returns false for the top page", () => {
-    expect(hasChatSidebar("/")).toBe(false);
-  });
-
-  it("returns false for a bill sub-page", () => {
-    expect(hasChatSidebar("/bills/abc-123/interview")).toBe(false);
-  });
-
-  it("returns false for the bills list page", () => {
-    expect(hasChatSidebar("/bills")).toBe(false);
-    expect(hasChatSidebar("/bills/")).toBe(false);
-  });
-
-  it("returns false for an unrelated path", () => {
-    expect(hasChatSidebar("/about")).toBe(false);
-  });
-
-  it("returns false for a council session bills page", () => {
-    expect(hasChatSidebar("/sessions/r8-2/bills")).toBe(false);
   });
 });
 

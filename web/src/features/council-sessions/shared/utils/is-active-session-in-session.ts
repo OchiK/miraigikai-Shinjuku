@@ -1,7 +1,7 @@
 import type { CouncilSession } from "../types";
 
 /**
- * トップに出す定例会（is_active）が、いま開会中か。
+ * 表示する定例会（トップの is_active の定例会、議案一覧の定例会）が、いま開会中か。
  * currentSession は今日の日付が会期内にある定例会。同じ定例会のときだけ開会中とする
  */
 export function isActiveSessionInSession(

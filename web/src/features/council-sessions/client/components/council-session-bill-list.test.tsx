@@ -22,11 +22,19 @@ const makeSession = (isActive: boolean): CouncilSession => ({
   updated_at: "2026-01-01T00:00:00Z",
 });
 
-describe("CouncilSessionBillList のヘッダー", () => {
-  it("現在の定例会では Archive を出さず、定例会名と最新バッジを出す", () => {
-    render(<CouncilSessionBillList session={makeSession(true)} bills={[]} />);
+const renderList = (isActive: boolean, isInSession: boolean) =>
+  render(
+    <CouncilSessionBillList
+      session={makeSession(isActive)}
+      bills={[]}
+      isInSession={isInSession}
+    />
+  );
 
-    expect(screen.queryByAltText("Archive")).not.toBeInTheDocument();
+describe("CouncilSessionBillList のヘッダー", () => {
+  it("会期中は、最新バッジと審議中の説明を出す", () => {
+    renderList(true, true);
+
     expect(
       screen.getByRole("heading", { level: 1, name: /令和8年第3回定例会/ })
     ).toBeInTheDocument();
@@ -36,10 +44,25 @@ describe("CouncilSessionBillList のヘッダー", () => {
     ).toBeInTheDocument();
   });
 
-  it("終わった定例会では Archive を出す", () => {
-    render(<CouncilSessionBillList session={makeSession(false)} bills={[]} />);
+  it("最新の定例会でも、閉会後は「現在審議されている」と書かない", () => {
+    renderList(true, false);
 
-    expect(screen.getByAltText("Archive")).toBeInTheDocument();
+    expect(screen.getByText("最新")).toBeInTheDocument();
+    expect(
+      screen.queryByText("現在審議されている議案の一覧")
+    ).not.toBeInTheDocument();
+    expect(
+      screen.getByText("この定例会に提出された議案の一覧")
+    ).toBeInTheDocument();
+  });
+
+  it("過去の定例会も会期名を見出しにし、最新バッジは出さない", () => {
+    renderList(false, false);
+
+    expect(
+      screen.getByRole("heading", { level: 1, name: "令和8年第3回定例会" })
+    ).toBeInTheDocument();
     expect(screen.queryByText("最新")).not.toBeInTheDocument();
+    expect(screen.getByText("2026.9.1〜2026.10.15")).toBeInTheDocument();
   });
 });

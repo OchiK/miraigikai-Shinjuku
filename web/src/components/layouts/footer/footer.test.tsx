@@ -57,6 +57,14 @@ describe("Footer", () => {
     expect(screen.queryByText(/非公式サービス/)).not.toBeInTheDocument();
   });
 
+  it("規約などのリンクも44pxのタップ領域を保つ", () => {
+    render(<Footer />);
+
+    for (const name of ["利用規約", "プライバシーポリシー"]) {
+      expect(screen.getByRole("link", { name })).toHaveClass("min-h-11");
+    }
+  });
+
   it("インタビューページでは出さない", () => {
     vi.mocked(usePathname).mockReturnValue("/bills/abc/interview/chat");
     const { container } = render(<Footer locale="en" />);

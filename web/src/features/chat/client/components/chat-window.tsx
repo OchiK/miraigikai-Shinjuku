@@ -262,7 +262,7 @@ export function ChatWindow({
         <DialogPrimitive.Overlay className="fixed inset-0 z-40 bg-mirai-text/50" />
         <DialogPrimitive.Content
           aria-describedby={undefined}
-          className="fixed inset-x-0 bottom-0 z-50 flex h-[80vh] flex-col rounded-t-xl bg-background shadow-mirai-lg outline-none md:bottom-4 md:right-4 md:left-auto md:w-[450px] md:rounded-xl pc:h-[70vh] xl:right-[calc(calc(100%-1180px)/2)]"
+          className="fixed inset-x-0 bottom-0 z-50 flex h-[80vh] flex-col rounded-t-xl bg-background shadow-mirai-lg outline-none md:bottom-4 md:right-4 md:left-auto md:w-[450px] md:rounded-xl pc:h-[70vh]"
           onCloseAutoFocus={(event) => {
             event.preventDefault();
             previousFocusRef.current?.focus();

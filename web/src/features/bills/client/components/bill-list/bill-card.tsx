@@ -7,7 +7,6 @@ import { getUiMessages } from "@/features/i18n/shared/ui-messages";
 import { cn } from "@/lib/utils";
 import { formatDateJST } from "@/lib/utils/date";
 import type { BillWithContent } from "../../../shared/types";
-import { ReviewCompleteBadge } from "../bill-detail/review-status-banner";
 import { BillStatusBadge } from "./bill-status-badge";
 import { BillTag } from "./bill-tag";
 
@@ -87,12 +86,6 @@ export function BillCard({
                 )}
               >
                 {displayTitle}
-                {bill.is_review_completed && (
-                  <>
-                    {" "}
-                    <ReviewCompleteBadge locale={locale} />
-                  </>
-                )}
               </CardTitle>
               <div className="flex flex-row gap-4">
                 <BillStatusBadge

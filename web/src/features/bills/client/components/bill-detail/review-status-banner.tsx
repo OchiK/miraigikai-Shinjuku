@@ -13,11 +13,9 @@ import { getUiMessages } from "@/features/i18n/shared/ui-messages";
 /** Figmaデザイン準拠のレビュー完了チェックアイコン */
 function ReviewCheckIcon({
   className,
-  style,
   label,
 }: {
   className?: string;
-  style?: React.CSSProperties;
   label: string;
 }) {
   return (
@@ -28,7 +26,6 @@ function ReviewCheckIcon({
       role="img"
       aria-label={label}
       className={className}
-      style={style}
     >
       <circle cx="8" cy="8" r="8" className="fill-primary" />
       <path
@@ -57,55 +54,21 @@ export function ReviewInProgressBanner() {
 }
 
 interface ReviewCompleteBadgeProps {
-  showTooltip?: boolean;
-  /** Icon size in px (e.g. 16). Default: size-5 (no tooltip) / size-5 (tooltip) */
-  size?: number;
-  /** CSS top offset (e.g. "2px"). Default: top-[1px] */
-  top?: string;
   /** 表示言語。アイコンの読み上げ名に使う。省略時は日本語 */
   locale?: PublicLocale;
 }
 
 /**
- * レビュー完了時にタイトル横に表示するチェックマーク
- * showTooltip=true の場合、ホバー＋タップでツールチップを表示（スマホ対応）
+ * レビュー完了時に議案詳細のタイトル横に表示するチェックマーク。
+ * ホバー＋タップでツールチップを表示する（スマホ対応）。
+ * 一覧のカードには出さない（ほぼ全件に付き、目印にならないため）
  */
 export function ReviewCompleteBadge({
-  showTooltip = false,
-  size,
-  top,
   locale = "ja",
 }: ReviewCompleteBadgeProps) {
   const { card, billDetail } = getUiMessages(locale);
-  const label = card.reviewComplete;
   const [tooltipFirst, tooltipSecond] = billDetail.reviewCompleteTooltip;
   const [open, setOpen] = useState(false);
-
-  const hasCustomSize = size != null;
-  const hasCustomTop = top != null;
-
-  // 議案名（日本語）の横に置くため、読み上げ名の言語を明示する
-  const icon = (
-    <span
-      lang={locale}
-      className={`inline-flex items-center relative ${hasCustomTop ? "" : "top-[1px]"} ml-0.5`}
-      style={hasCustomTop ? { top } : undefined}
-    >
-      <ReviewCheckIcon
-        label={label}
-        className={hasCustomSize ? undefined : "size-5"}
-        style={
-          hasCustomSize
-            ? { width: `${size}px`, height: `${size}px` }
-            : undefined
-        }
-      />
-    </span>
-  );
-
-  if (!showTooltip) {
-    return icon;
-  }
 
   return (
     <Tooltip open={open} onOpenChange={setOpen}>
@@ -113,19 +76,10 @@ export function ReviewCompleteBadge({
         <button
           type="button"
           lang={locale}
-          className={`inline-flex items-center relative ${hasCustomTop ? "" : "top-[1px]"} ml-0.5`}
-          style={hasCustomTop ? { top } : undefined}
+          className="relative top-[1px] ml-0.5 inline-flex items-center"
           onClick={() => setOpen(true)}
         >
-          <ReviewCheckIcon
-            label={label}
-            className={hasCustomSize ? undefined : "size-5"}
-            style={
-              hasCustomSize
-                ? { width: `${size}px`, height: `${size}px` }
-                : undefined
-            }
-          />
+          <ReviewCheckIcon label={card.reviewComplete} className="size-5" />
         </button>
       </TooltipTrigger>
       <TooltipContent
