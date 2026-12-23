@@ -33,11 +33,31 @@ describe("localizeBillTimelineEvent", () => {
       "Passed / Rejected",
     ]);
     expect(events.map((e) => e.dateLabel)).toEqual([
-      "Date not recorded",
-      "Date not recorded",
+      "Date not yet confirmed in the minutes",
+      "Date not yet confirmed in the minutes",
       "Date not set",
       "Date not set",
     ]);
+  });
+
+  it("日付を表示言語の形式で出し、委員会の日付には説明を添える", () => {
+    const input: BillTimelineInput = {
+      status: "approved",
+      submittedOn: "2026-06-01",
+      committeeDecidedOn: "2026-06-15",
+      decidedOn: "2026-06-19",
+    };
+
+    expect(localize(input, "ja").map((e) => e.dateLabel)).toEqual([
+      "2026年6月1日",
+      "2026年6月15日",
+      "2026年6月19日",
+      "2026年6月19日",
+    ]);
+    const en = localize(input, "en");
+    expect(en[0].dateLabel).toBe("June 1, 2026");
+    expect(en[1].detail).toMatch(/^The day the committee voted/);
+    expect(en[0].detail).toBeUndefined();
   });
 
   it("議決前の肯定形と否定形は日本語と同じ組を英語にする", () => {

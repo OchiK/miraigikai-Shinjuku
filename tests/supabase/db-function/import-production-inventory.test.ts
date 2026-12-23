@@ -260,6 +260,9 @@ describe("import_production_inventory", () => {
           {
             ...bill(secondBillSlug, "第2号議案", "approved"),
             status_note: "本会議で原案可決",
+            submitted_on: "2026-06-11",
+            committee_decided_on: "2026-06-15",
+            decided_on: "2026-06-19",
           },
         ],
         p_bill_contents: [],
@@ -268,14 +271,49 @@ describe("import_production_inventory", () => {
 
       const { data: updated, error: updatedError } = await adminClient
         .from("bills")
-        .select("id, slug, status, status_note")
+        .select(
+          "id, slug, status, status_note, submitted_on, committee_decided_on, decided_on"
+        )
         .eq("slug", secondBillSlug)
         .single();
       if (updatedError) throw new Error(updatedError.message);
       expect(updated).toMatchObject({
         status: "approved",
         status_note: "本会議で原案可決",
+        submitted_on: "2026-06-11",
+        committee_decided_on: "2026-06-15",
+        decided_on: "2026-06-19",
       });
+
+      // 日付だけの訂正も反映する（is distinct from の比較に3列が入っていること）
+      for (const correction of [
+        { submitted_on: "2026-06-10" },
+        { committee_decided_on: null },
+        { decided_on: "2026-06-18" },
+      ]) {
+        const { data: before } = await adminClient
+          .from("bills")
+          .select(
+            "name, bill_number, slug, status, status_note, publish_status, published_at, is_featured, is_review_completed, thumbnail_url, pdf_url, overview_pdf_url, source_page_url, decision_source_url, submitted_on, committee_decided_on, decided_on"
+          )
+          .eq("slug", secondBillSlug)
+          .single();
+        const corrected = await adminClient.rpc("import_production_inventory", {
+          ...baseArgs,
+          p_bills: [
+            bill(firstBillSlug, "第1号議案"),
+            { ...before, ...correction, slug: secondBillSlug },
+          ],
+          p_bill_contents: [],
+        });
+        expect(corrected.error).toBeNull();
+        const { data: after } = await adminClient
+          .from("bills")
+          .select("submitted_on, committee_decided_on, decided_on")
+          .eq("slug", secondBillSlug)
+          .single();
+        expect(after).toMatchObject(correction);
+      }
 
       const { data: preserved, error: preservedError } = await adminClient
         .from("bill_contents")

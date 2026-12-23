@@ -163,6 +163,9 @@ const BILL_FIELDS: FieldSpec[] = [
   { field: "overview_pdf_url" },
   { field: "source_page_url" },
   { field: "decision_source_url" },
+  { field: "submitted_on" },
+  { field: "committee_decided_on" },
+  { field: "decided_on" },
 ];
 
 const BILL_CONTENT_FIELDS: FieldSpec[] = [
@@ -1022,7 +1025,7 @@ type BillRow = {
 };
 
 const BILL_COLUMNS =
-  "id, name, slug, bill_number, status, status_note, publish_status, published_at, is_featured, is_review_completed, thumbnail_url, pdf_url, overview_pdf_url, source_page_url, decision_source_url, council_session_id";
+  "id, name, slug, bill_number, status, status_note, publish_status, published_at, is_featured, is_review_completed, thumbnail_url, pdf_url, overview_pdf_url, source_page_url, decision_source_url, submitted_on, committee_decided_on, decided_on, council_session_id";
 
 /** slug と会期の検索結果は重なるため、それぞれ検査した後で ID により統合する。 */
 async function fetchBills(

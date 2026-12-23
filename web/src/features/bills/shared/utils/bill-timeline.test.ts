@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildBillTimeline } from "./bill-timeline";
+import { buildBillTimeline, DATE_PENDING_LABEL } from "./bill-timeline";
 
 describe("buildBillTimeline", () => {
   it("上程前は4件すべてが未到達になる", () => {
@@ -25,8 +25,8 @@ describe("buildBillTimeline", () => {
       "upcoming",
     ]);
     expect(timeline.map((e) => e.dateLabel)).toEqual([
-      "日付未登録",
-      "日付未登録",
+      DATE_PENDING_LABEL,
+      DATE_PENDING_LABEL,
       "日付未定",
       "日付未定",
     ]);
@@ -50,7 +50,7 @@ describe("buildBillTimeline", () => {
     expect(decision?.state).toBe("current");
     expect(decision?.label).toBe("承認");
     expect(decision?.detail).toBe("本会議で承認");
-    expect(decision?.dateLabel).toBe("日付未登録");
+    expect(decision?.dateLabel).toBe(DATE_PENDING_LABEL);
   });
 
   it("諮問の決定は完了した最終ステップに「決定」と表示する", () => {
@@ -62,7 +62,7 @@ describe("buildBillTimeline", () => {
       state: "current",
       label: "決定",
       detail: "本会議で決定",
-      dateLabel: "日付未登録",
+      dateLabel: DATE_PENDING_LABEL,
     });
   });
 
@@ -95,10 +95,64 @@ describe("buildBillTimeline", () => {
   });
 });
 
+describe("会議録で確認した日付", () => {
+  const dates = {
+    submittedOn: "2026-06-11",
+    committeeDecidedOn: "2026-06-15",
+    decidedOn: "2026-06-19",
+  };
+
+  it("4段階に日付を付け、採決と議決は同じ日にする", () => {
+    const timeline = buildBillTimeline({ status: "approved", ...dates });
+
+    expect(timeline.map((e) => e.date)).toEqual([
+      "2026-06-11",
+      "2026-06-15",
+      "2026-06-19",
+      "2026-06-19",
+    ]);
+    expect(timeline[1].detail).toContain("委員会で採決した日");
+  });
+
+  it("確認できない段階だけを未確認にする", () => {
+    const committee = buildBillTimeline({
+      status: "approved",
+      ...dates,
+      committeeDecidedOn: null,
+    })[1];
+
+    expect(committee.date).toBeUndefined();
+    expect(committee.dateLabel).toBe(DATE_PENDING_LABEL);
+    expect(committee.detail).toBeUndefined();
+  });
+
+  it("未到達の段階には日付を出さない", () => {
+    const timeline = buildBillTimeline({ status: "submitted", ...dates });
+
+    expect(timeline.map((e) => e.date)).toEqual([
+      "2026-06-11",
+      undefined,
+      undefined,
+      undefined,
+    ]);
+  });
+
+  it("付託の省略は、委員会の日付より優先する", () => {
+    const committee = buildBillTimeline({
+      status: "approved",
+      statusNote: "委員会付託を省略し、本会議で原案可決",
+      ...dates,
+    })[1];
+
+    expect(committee.dateLabel).toBe("省略");
+    expect(committee.date).toBeUndefined();
+  });
+});
+
 describe("委員会付託を省略した議案", () => {
   const statusNote = "委員会付託を省略し、本会議で原案可決";
 
-  it("「委員会での審査」を日付未登録ではなく省略として示す", () => {
+  it("「委員会での審査」を未確認ではなく省略として示す", () => {
     const committee = buildBillTimeline({
       status: "approved",
       statusNote,
@@ -122,7 +176,7 @@ describe("委員会付託を省略した議案", () => {
       statusNote: "本会議で否決",
     }).find((e) => e.key === "in_committee");
 
-    expect(committee?.dateLabel).toBe("日付未登録");
+    expect(committee?.dateLabel).toBe(DATE_PENDING_LABEL);
     expect(committee?.detail).toBeUndefined();
   });
 });

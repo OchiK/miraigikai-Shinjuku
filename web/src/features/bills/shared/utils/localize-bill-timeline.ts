@@ -4,7 +4,11 @@ import {
   getUiMessages,
   localizeCardStatusLabel,
 } from "@/features/i18n/shared/ui-messages";
-import type { BillTimelineEvent, BillTimelineInput } from "./bill-timeline";
+import {
+  type BillTimelineEvent,
+  type BillTimelineInput,
+  DATE_PENDING_LABEL,
+} from "./bill-timeline";
 
 export interface LocalizedBillTimelineEvent {
   label: string;
@@ -17,10 +21,18 @@ export interface LocalizedBillTimelineEvent {
 }
 
 const DATE_LABEL_KEYS = {
-  日付未登録: "notRecorded",
+  [DATE_PENDING_LABEL]: "pending",
   日付未定: "undecided",
   省略: "omitted",
 } as const;
+
+/** "2026-06-11" を表示言語の日付にする。実行環境のタイムゾーンに左右されない */
+export function formatTimelineDate(date: string, locale: PublicLocale): string {
+  return new Intl.DateTimeFormat(locale === "ja" ? "ja-JP" : "en-US", {
+    dateStyle: "long",
+    timeZone: "UTC",
+  }).format(new Date(`${date}T00:00:00Z`));
+}
 
 /**
  * 審議の経過の1件を表示言語に合わせる。
@@ -39,21 +51,28 @@ export function localizeBillTimelineEvent(
   if (locale === "ja") {
     return {
       label: event.label,
-      dateLabel: event.dateLabel,
+      dateLabel: event.date
+        ? formatTimelineDate(event.date, locale)
+        : event.dateLabel,
       detail: event.detail,
       detailLang: isStatusNote ? "ja" : undefined,
     };
   }
 
   const { timeline } = getUiMessages(locale).billDetail;
-  const dateLabel = timeline.dateLabels[DATE_LABEL_KEYS[event.dateLabel]];
+  const dateLabel = event.date
+    ? formatTimelineDate(event.date, locale)
+    : timeline.dateLabels[DATE_LABEL_KEYS[event.dateLabel]];
 
   if (event.key !== "decision") {
+    // 議決前のステップの detail は、委員会付託の省略か、委員会の日付の説明だけ
+    const detail = event.date
+      ? timeline.committeeDateNote
+      : timeline.committeeOmitted;
     return {
       label: timeline.events[event.key],
       dateLabel,
-      // 議決前のステップの detail は委員会付託の省略だけ
-      detail: event.detail ? timeline.committeeOmitted : undefined,
+      detail: event.detail ? detail : undefined,
     };
   }
 

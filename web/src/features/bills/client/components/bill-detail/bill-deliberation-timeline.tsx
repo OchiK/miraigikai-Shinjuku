@@ -1,4 +1,6 @@
 import type { PublicLocale } from "@mirai-gikai/shared/i18n/locales";
+import { ExternalLink } from "lucide-react";
+import { QUESTION_SOURCES } from "@/features/councilors/shared/constants";
 import { getUiMessages } from "@/features/i18n/shared/ui-messages";
 import type { BillStatusEnum } from "../../../shared/types";
 import type { BillTimelineEvent } from "../../../shared/utils/bill-timeline";
@@ -8,6 +10,9 @@ import { localizeBillTimelineEvent } from "../../../shared/utils/localize-bill-t
 interface BillDeliberationTimelineProps {
   status: BillStatusEnum;
   statusNote?: string | null;
+  submittedOn?: string | null;
+  committeeDecidedOn?: string | null;
+  decidedOn?: string | null;
   locale?: PublicLocale;
 }
 
@@ -30,16 +35,27 @@ function labelClassName(state: BillTimelineEvent["state"]): string {
 /**
  * 審議の経過（デザインシステム定義 §9-7）。
  *
- * 出来事を縦並びで示す。bills テーブルは出来事ごとの実日付を持たないため、
- * 推測せず「日付未登録／日付未定」と明示する。
+ * 出来事を縦並びで示す。日付は会議録で確認したものだけを出し、
+ * 確認できない段階は推測せずに、その旨を示す。
  */
 export function BillDeliberationTimeline({
   status,
   statusNote,
+  submittedOn,
+  committeeDecidedOn,
+  decidedOn,
   locale = "ja",
 }: BillDeliberationTimelineProps) {
-  const input = { status, statusNote };
+  const input = {
+    status,
+    statusNote,
+    submittedOn,
+    committeeDecidedOn,
+    decidedOn,
+  };
   const events = buildBillTimeline(input);
+  const messages = getUiMessages(locale).billDetail.timeline;
+  const hasDate = events.some((event) => event.date);
 
   return (
     <section aria-labelledby="bill-timeline-heading" lang={locale}>
@@ -47,7 +63,7 @@ export function BillDeliberationTimeline({
         className="mb-4 font-bold font-heading text-mirai-text text-xl"
         id="bill-timeline-heading"
       >
-        {getUiMessages(locale).billDetail.timeline.heading}
+        {messages.heading}
       </h2>
 
       <ol className="rounded-xl bg-card p-6 shadow-mirai-sm">
@@ -73,7 +89,11 @@ export function BillDeliberationTimeline({
 
               <div className={isLast ? "pb-0" : "pb-6"}>
                 <p className="text-mirai-text-muted text-sm leading-[1.75]">
-                  {text.dateLabel}
+                  {event.date ? (
+                    <time dateTime={event.date}>{text.dateLabel}</time>
+                  ) : (
+                    text.dateLabel
+                  )}
                 </p>
                 <p
                   className={`font-bold text-base leading-[1.9] ${labelClassName(event.state)}`}
@@ -94,6 +114,22 @@ export function BillDeliberationTimeline({
           );
         })}
       </ol>
+
+      {hasDate && (
+        <a
+          className="mt-2 inline-flex min-h-11 items-center gap-1.5 text-mirai-accent-text text-sm underline underline-offset-4"
+          href={QUESTION_SOURCES.minutes.url}
+          rel="noopener noreferrer"
+          target="_blank"
+        >
+          {messages.dateSource}
+          <ExternalLink
+            aria-hidden="true"
+            className="size-4 shrink-0"
+            strokeWidth={2.75}
+          />
+        </a>
+      )}
     </section>
   );
 }
