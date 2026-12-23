@@ -40,14 +40,16 @@ git diff --stat main...HEAD
 
 ```bash
 # 未コミット変更がある場合（コミット前のセルフレビュー）
-codex review --uncommitted
+codex -m gpt-6.2-sol -c review_model=gpt-6.2-sol review --uncommitted
 
 # コミット済みの変更をレビューする場合
-codex review --base main
+codex -m gpt-6.2-sol -c review_model=gpt-6.2-sol review --base main
 
 # 引数ありの場合（例: "セキュリティ面を重点的にチェック"）
-codex review --base main "{ユーザーの指示}"
+codex -m gpt-6.2-sol -c review_model=gpt-6.2-sol review --base main "{ユーザーの指示}"
 ```
+
+レビューのモデルは必ず上記のとおり `-m` と `review_model` の両方で明示する（`review_model` が設定されていると `-m` だけでは効かない）。省略すると `~/.codex/config.toml` の既定モデルで実行される。
 
 コマンドのタイムアウトは5分（300000ms）に設定する。
 
