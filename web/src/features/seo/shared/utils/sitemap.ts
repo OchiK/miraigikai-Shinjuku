@@ -31,6 +31,11 @@ export function buildSitemap(
       changeFrequency: "monthly" as const,
       priority: 0.5,
     })),
+    {
+      url: `${baseUrl}${routes.budget()}`,
+      changeFrequency: "yearly",
+      priority: 0.6,
+    },
     ...GUIDE_LOCALES.map((locale) => ({
       url: `${baseUrl}${routes.guide(locale)}`,
       changeFrequency: "monthly" as const,

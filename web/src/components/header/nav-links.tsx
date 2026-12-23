@@ -34,6 +34,12 @@ export function NavLinks({
       ? [{ label: nav.latestBills, href: routes.sessionBills(session.slug) }]
       : []),
     { label: nav.councilors, href: routes.councilors() },
+    // 1024px 幅ではサイト名が省略されるため xl から出す（それ未満はメニューにある）
+    {
+      label: nav.budget,
+      href: routes.budget(),
+      itemClassName: "hidden xl:block",
+    },
   ];
 
   return (
@@ -41,7 +47,12 @@ export function NavLinks({
       <nav aria-label={nav.primaryNavLabel}>
         <ul className="flex items-center gap-1">
           {links.map((link) => (
-            <li key={link.href}>
+            <li
+              key={link.href}
+              className={
+                "itemClassName" in link ? link.itemClassName : undefined
+              }
+            >
               <Link
                 href={link.href}
                 // 一覧ページそのものにいるときだけ。議案詳細等の下層では付けない

@@ -39,6 +39,7 @@ export type UiMessages = {
     /** ヘッダーの主要導線。最新の定例会の議案一覧へ行くことを示す */
     latestBills: string;
     councilors: string;
+    budget: string;
     primaryNavLabel: string;
     secondaryNavLabel: string;
     home: string;
@@ -81,6 +82,13 @@ export type UiMessages = {
       sessionName: string;
     }) => string;
     readMore: string;
+    /** 予算ページへのバナー */
+    budget: {
+      badge: string;
+      title: string;
+      description: string;
+      buttonLabel: string;
+    };
     /** 全国のみらい議会マップへのバナー */
     miraiMap: {
       badge: string;
@@ -380,6 +388,7 @@ export const UI_MESSAGES: Record<PublicLocale, UiMessages> = {
       bills: "議案一覧",
       latestBills: "最新の議案一覧",
       councilors: "議員一覧",
+      budget: "区の予算",
       primaryNavLabel: "主要ナビゲーション",
       secondaryNavLabel: "補助ナビゲーション",
       home: "トップへ",
@@ -416,6 +425,13 @@ export const UI_MESSAGES: Record<PublicLocale, UiMessages> = {
       sessionPeriod: ({ year, startMonth, endMonth, sessionName }) =>
         `${year}.${startMonth}月〜${endMonth}月に実施された${sessionName}`,
       readMore: "もっと読む",
+      budget: {
+        badge: "令和8年度 当初予算",
+        title: "新宿区の予算",
+        description:
+          "区のお金がどこから入り、何に使われる計画かを、図と表で見られます。",
+        buttonLabel: "予算を見る",
+      },
       miraiMap: {
         badge: "関連プロジェクト",
         title: "全国のみらい議会マップ",
@@ -719,6 +735,7 @@ export const UI_MESSAGES: Record<PublicLocale, UiMessages> = {
       bills: "Bills",
       latestBills: "Latest Bills",
       councilors: "Councilors",
+      budget: "Budget",
       primaryNavLabel: "Main navigation",
       secondaryNavLabel: "Secondary navigation",
       home: "Home",
@@ -757,6 +774,13 @@ export const UI_MESSAGES: Record<PublicLocale, UiMessages> = {
       sessionPeriod: ({ year, startMonth, endMonth, sessionName }) =>
         `${sessionName}, ${enHeld(year, startMonth, endMonth)}`,
       readMore: "Read more",
+      budget: {
+        badge: "FY2026 initial budget",
+        title: "Shinjuku City budget",
+        description:
+          "See where the city plans to get its money and how it plans to spend it, in charts and tables.",
+        buttonLabel: "View the budget",
+      },
       miraiMap: {
         badge: "Related Project",
         title: "Nationwide Mirai Gikai Map",

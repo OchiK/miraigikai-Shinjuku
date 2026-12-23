@@ -23,6 +23,7 @@ export function buildLlmsTxt(
     "## 主な入口",
     link("ホーム", routes.home()),
     link("議員一覧", routes.councilors()),
+    link("新宿区の予算（令和8年度当初予算）", routes.budget()),
     link("よくある質問", routes.faq()),
     "",
     "## 多言語の案内",

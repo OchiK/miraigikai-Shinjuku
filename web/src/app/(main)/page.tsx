@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Container } from "@/components/layouts/container";
 import { About } from "@/components/top/about";
 
+import { BudgetBanner } from "@/components/top/budget-banner";
 import { Hero } from "@/components/top/hero";
 import { MiraiMapBanner } from "@/components/top/mirai-map-banner";
 import { MultilingualGuideBanner } from "@/components/top/multilingual-guide-banner";
@@ -113,8 +114,13 @@ export default async function Home() {
       )}
 
       <Container className="pt-10">
-        {/* 全国のみらい議会マップ バナー */}
-        <MiraiMapBanner locale={locale} />
+        <div className="flex flex-col gap-6">
+          {/* 新宿区の予算 バナー */}
+          <BudgetBanner locale={locale} />
+
+          {/* 全国のみらい議会マップ バナー */}
+          <MiraiMapBanner locale={locale} />
+        </div>
 
         {/* みらい議会とは セクション */}
         <About locale={locale} />

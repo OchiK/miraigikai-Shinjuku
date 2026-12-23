@@ -32,6 +32,7 @@ describe("サイトマップの生成", () => {
       "/councilors",
       "/councilors/member-1",
       "/sessions/r8-3/bills",
+      "/budget",
       "/faq",
       "/terms",
       "/privacy",

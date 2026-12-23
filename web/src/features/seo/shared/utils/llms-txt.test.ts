@@ -15,6 +15,7 @@ describe("llms.txtの生成", () => {
     for (const path of [
       "/",
       "/councilors",
+      "/budget",
       "/faq",
       "/terms",
       "/privacy",

@@ -71,6 +71,24 @@ export async function findPublishedBillsWithContents(
 }
 
 /**
+ * 件名の先頭が一致する公開済み議案の、id と件名だけを取得
+ */
+export async function findPublishedBillNamesByPrefix(prefix: string) {
+  const supabase = createAdminClient();
+  const { data, error } = await supabase
+    .from("bills")
+    .select("id, name")
+    .eq("publish_status", "published")
+    .like("name", `${prefix}%`);
+
+  if (error) {
+    throw new Error(`Failed to fetch bill names: ${error.message}`);
+  }
+
+  return data;
+}
+
+/**
  * 議案詳細で使う select 句。
  *
  * 議案詳細の先頭に「← 令和8年 第2回定例会」の戻り導線を出すため、議案が属する

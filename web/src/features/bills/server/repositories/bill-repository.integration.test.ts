@@ -11,6 +11,7 @@ import {
   cleanupTestDietSession,
 } from "@test-utils/utils";
 import {
+  findPublishedBillNamesByPrefix,
   findPublishedBillsWithContents,
   findPublishedBillById,
   findBillById,
@@ -46,6 +47,27 @@ describe("bill-repository 統合テスト", () => {
       await cleanupTestDietSession(sessionId);
     }
     councilSessionIds.length = 0;
+  });
+
+  describe("findPublishedBillNamesByPrefix", () => {
+    it("件名の先頭が一致する公開済み議案だけを返す", async () => {
+      const prefix = `件名検索${crypto.randomUUID()}`;
+      const create = async (
+        name: string,
+        publish_status: "published" | "draft"
+      ) => {
+        const bill = await createTestBill({ name, publish_status });
+        billIds.push(bill.id);
+        return bill;
+      };
+      const match = await create(`${prefix}予算`, "published");
+      await create(`${prefix}補正予算`, "draft");
+      await create(`別の${prefix}予算`, "published");
+
+      expect(await findPublishedBillNamesByPrefix(prefix)).toEqual([
+        { id: match.id, name: match.name },
+      ]);
+    });
   });
 
   // ============================================================

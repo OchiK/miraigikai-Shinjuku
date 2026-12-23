@@ -304,7 +304,7 @@ Acceptance:
 
 - 会議録（minutes）と発言（speeches）の取り込み。7-B の会議録検索API（tenant 211）が使える。質問と議案の紐づけ（`council_member_questions.bill_id`）もここで入れる
 - 委員会（committees）のページ
-- 予算エクスプローラー（budget explorer）
+- 予算エクスプローラー（budget explorer）（第1版: `/budget`。令和8年度一般会計当初予算の歳入・歳出・財源内訳。他区との比較、事業一覧、補助金、税額の試算は未着手。データは毎年度 `web/src/features/budget/shared/budget-data.ts` を差し替える）
 - AI インタビュー。いまは設定で無効
 - 更新通知（notifications）
 - zh-Hant は 2026-09-24 の方針（議案の翻訳は英語のみ）で見送り。やるなら案内ページの追加として扱う

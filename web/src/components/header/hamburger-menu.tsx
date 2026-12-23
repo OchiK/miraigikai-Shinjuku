@@ -39,8 +39,9 @@ interface HamburgerMenuProps {
  * スマートフォン・タブレット向けの全導線メニュー。
  *
  * デスクトップ（lg 以上）ではヘッダーに出ている項目（言語・議員一覧）を隠す。
+ * 区の予算はヘッダーに xl から出すので、メニューでも xl から隠す。
  * 定例会ごとの議案一覧はヘッダーの「最新の議案一覧」と重なっても、
- * 最新の定例会を含めすべて常に残す。定例会もマップへのリンクも無ければメニューごと隠す
+ * 最新の定例会を含めすべて常に残す。定例会もマップへのリンクも無ければ、xl からメニューごと隠す
  * （docs/BACKLOG.md P8-11）。
  * lg:hidden は、header-client.tsx で NavLinks を lg 以上で出し、
  * LanguageToggle を sm 以上で必ず出していることを前提にしている。
@@ -66,7 +67,7 @@ export function HamburgerMenu({
           size="icon"
           className={cn(
             "h-11 w-11",
-            !hasSessionItems && !miraiMapHref && "lg:hidden"
+            !hasSessionItems && !miraiMapHref && "xl:hidden"
           )}
           aria-label={nav.openMenu}
         >
@@ -86,6 +87,12 @@ export function HamburgerMenu({
             className="flex min-h-11 items-center text-sm hover:underline lg:hidden"
           >
             {nav.councilors}
+          </Link>
+          <Link
+            href={routes.budget()}
+            className="flex min-h-11 items-center text-sm hover:underline xl:hidden"
+          >
+            {nav.budget}
           </Link>
           {hasSessionItems && (
             <div>
