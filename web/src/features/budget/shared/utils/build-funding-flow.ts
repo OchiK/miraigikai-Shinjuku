@@ -4,7 +4,14 @@ import {
   type FundingKey,
 } from "../types";
 
-type FlowNode = { value: number; y: number; height: number };
+type FlowNode = {
+  value: number;
+  y: number;
+  height: number;
+  /** ラベルとタップ領域を置く段。帯が細くても高さは MIN_SLOT 以上 */
+  slotY: number;
+  slotHeight: number;
+};
 export type FundingNode = FlowNode & { key: FundingKey };
 export type SpendingNode = FlowNode & { name: string };
 export type FundingLink = {
@@ -15,11 +22,18 @@ export type FundingLink = {
   path: string;
 };
 
+export type FundingFlow = {
+  height: number;
+  funding: FundingNode[];
+  spending: SpendingNode[];
+  links: FundingLink[];
+};
+
 /** 金額の合計を表す高さ（px） */
 const VALUE_HEIGHT = 400;
-/** 細い項目でもラベル1行が入る最小の段の高さ（px） */
-const MIN_SLOT = 30;
-const GAP = 6;
+/** 段の最小の高さ（px）。タップ領域の下限 44px に合わせる */
+export const MIN_SLOT = 44;
+const GAP = 4;
 
 /** 最小の段を保ちながら、項目を上から積む。全体の高さは余白で揃える */
 function stack(
@@ -34,20 +48,23 @@ function stack(
   const gap = chartHeight ? (chartHeight - slotTotal) / gaps : GAP;
   let top = 0;
   const nodes = values.map((value, i) => {
-    const y = top + (slots[i] - heights[i]) / 2;
+    const slotY = top;
     top += slots[i] + gap;
-    return { value, y, height: heights[i] };
+    return {
+      value,
+      y: slotY + (slots[i] - heights[i]) / 2,
+      height: heights[i],
+      slotY,
+      slotHeight: slots[i],
+    };
   });
   return { nodes, height: slotTotal + gap * (values.length - 1) };
 }
 
 /** 財源4区分から歳出の款への流れ。予算書の財源内訳の値だけを使う */
-export function buildFundingFlow(rows: readonly ExpenditureCategory[]): {
-  height: number;
-  funding: FundingNode[];
-  spending: SpendingNode[];
-  links: FundingLink[];
-} {
+export function buildFundingFlow(
+  rows: readonly ExpenditureCategory[]
+): FundingFlow {
   const sorted = [...rows].sort((a, b) => b.current - a.current);
   const total = sorted.reduce((sum, row) => sum + row.current, 0);
   const right = stack(
