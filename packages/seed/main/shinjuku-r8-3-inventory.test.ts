@@ -313,10 +313,10 @@ describe("令和8年第3回定例会インベントリ", () => {
       "shinjuku-2026-r3-shimon-3",
     ]);
     expect(bills.map((bill) => bill.status_note)).toEqual([
-      "本会議で同意",
-      "本会議で決定",
-      "本会議で決定",
-      "本会議で決定",
+      "委員会付託を省略し、本会議で同意",
+      "委員会付託を省略し、本会議で決定",
+      "委員会付託を省略し、本会議で決定",
+      "委員会付託を省略し、本会議で決定",
     ]);
     for (const bill of bills) {
       expect(bill).toMatchObject({
@@ -343,8 +343,8 @@ describe("令和8年第3回定例会インベントリ", () => {
     expect(bills.map((bill) => [bill.status, bill.status_note])).toEqual([
       ["rejected", "本会議で否決"],
       ["rejected", "本会議で否決"],
-      ["approved", "本会議で原案可決"],
-      ["approved", "本会議で原案可決"],
+      ["approved", "委員会付託を省略し、本会議で原案可決"],
+      ["approved", "委員会付託を省略し、本会議で原案可決"],
     ]);
     expect(bills.map((bill) => [bill.pdf_url, bill.overview_pdf_url])).toEqual([
       [null, R8_3_COUNCIL_RESULTS_PDF],

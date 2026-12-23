@@ -1,3 +1,4 @@
+import { COMMITTEE_REFERRAL_OMITTED_NOTE } from "@mirai-gikai/shared/bills/decision-label";
 import type { Database } from "@mirai-gikai/supabase";
 import {
   type ShinjukuDecision,
@@ -124,6 +125,8 @@ export interface R8_3SessionItem {
   decisionSourceUrl?: string;
   /** 識別名・件名の出典ページ。既定は区長提出議案の提出議案一覧ページ */
   sourcePageUrl?: string;
+  /** 委員会への付託を省略して本会議で議決した案件（会議録で確認） */
+  committeeReferralOmitted?: boolean;
   /** 解説を公開表示してよいか。解説が未作成のあいだは false */
   hasPublishableContent: boolean;
   /** 公開レビュー（独立したファクトチェック）が済んだか。済むまでは false */
@@ -405,6 +408,7 @@ export const r8ThirdSessionItems: R8_3SessionItem[] = [
     overviewPdfUrl: null,
     decision: "同意",
     sourcePageUrl: R8_3_DECISIONS_URL,
+    committeeReferralOmitted: true,
     hasPublishableContent: false,
     reviewCompleted: false,
   },
@@ -417,6 +421,7 @@ export const r8ThirdSessionItems: R8_3SessionItem[] = [
     overviewPdfUrl: null,
     decision: "決定",
     sourcePageUrl: R8_3_DECISIONS_URL,
+    committeeReferralOmitted: true,
     hasPublishableContent: false,
     reviewCompleted: false,
   },
@@ -429,6 +434,7 @@ export const r8ThirdSessionItems: R8_3SessionItem[] = [
     overviewPdfUrl: null,
     decision: "決定",
     sourcePageUrl: R8_3_DECISIONS_URL,
+    committeeReferralOmitted: true,
     hasPublishableContent: false,
     reviewCompleted: false,
   },
@@ -441,6 +447,7 @@ export const r8ThirdSessionItems: R8_3SessionItem[] = [
     overviewPdfUrl: null,
     decision: "決定",
     sourcePageUrl: R8_3_DECISIONS_URL,
+    committeeReferralOmitted: true,
     hasPublishableContent: false,
     reviewCompleted: false,
   },
@@ -485,6 +492,7 @@ export const r8ThirdSessionItems: R8_3SessionItem[] = [
     decision: "原案可決",
     decisionSourceUrl: R8_3_COUNCIL_RESULTS_PDF,
     sourcePageUrl: R8_3_COUNCIL_SESSION_URL,
+    committeeReferralOmitted: true,
     hasPublishableContent: true,
     reviewCompleted: true,
   },
@@ -498,6 +506,7 @@ export const r8ThirdSessionItems: R8_3SessionItem[] = [
     decision: "原案可決",
     decisionSourceUrl: R8_3_COUNCIL_RESULTS_PDF,
     sourcePageUrl: R8_3_COUNCIL_SESSION_URL,
+    committeeReferralOmitted: true,
     hasPublishableContent: true,
     reviewCompleted: true,
   },
@@ -547,27 +556,35 @@ export function r8_3GiinKey(itemNumber: number): string {
  * 「本会議で決定」に保持する。共有ラベルはこの組を「決定」と表示する。
  * 「可決」など、一次資料にない意味は補わない。
  */
-export function toR8_3BillResult(decision: R8_3Decision | null): {
+export function toR8_3BillResult(
+  decision: R8_3Decision | null,
+  options: { committeeReferralOmitted?: boolean } = {}
+): {
   status: NonNullable<BillInsert["status"]>;
   statusNote: string | null;
 } {
+  const prefix = options.committeeReferralOmitted
+    ? COMMITTEE_REFERRAL_OMITTED_NOTE
+    : "";
   switch (decision) {
     case null:
       return { status: "submitted", statusNote: null };
     case "認定":
-      return { status: "approved", statusNote: "本会議で認定" };
+      return { status: "approved", statusNote: `${prefix}本会議で認定` };
     case "同意":
-      return { status: "approved", statusNote: "本会議で同意" };
+      return { status: "approved", statusNote: `${prefix}本会議で同意` };
     case "決定":
-      return { status: "reported", statusNote: "本会議で決定" };
+      return { status: "reported", statusNote: `${prefix}本会議で決定` };
     default:
-      return toBillStatus(decision);
+      return toBillStatus(decision, options);
   }
 }
 
 /** インベントリ1件を bills テーブルの Insert に変換する */
 export function toR8_3BillInsert(item: R8_3SessionItem): BillInsert {
-  const result = toR8_3BillResult(item.decision);
+  const result = toR8_3BillResult(item.decision, {
+    committeeReferralOmitted: item.committeeReferralOmitted,
+  });
 
   return {
     name: item.officialTitle,

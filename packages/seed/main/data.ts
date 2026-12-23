@@ -1,4 +1,5 @@
 import type { Database } from "@mirai-gikai/supabase";
+import { billEventDatesBySlug } from "./bill-event-dates";
 import { type SeededBillRef, requireBillBySlug } from "./bill-ref";
 import {
   R8_1_VOTE_COLUMNS,
@@ -243,7 +244,14 @@ export const bills: BillInsert[] = [
   ...r8_2Bills,
   ...r8_3Bills,
   ...r8_4Bills,
-];
+].map((bill) => ({
+  ...bill,
+  // 会議録が未公開の会期は、日付なしとして null を明示する
+  submitted_on: null,
+  committee_decided_on: null,
+  decided_on: null,
+  ...(bill.slug ? billEventDatesBySlug[bill.slug] : undefined),
+}));
 
 /** 議案 slug から所属会期 slug を引く。件名や配列順には依存しない。 */
 export const billSessionSlugByBillSlug: Readonly<Record<string, string>> =

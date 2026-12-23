@@ -146,8 +146,12 @@ export function resolveOfficialDecisionTerm({
 
   // 諮問の公式結果「決定」は、確定済みの組だけを認識する。
   // 自由記述の予定・否定や、別の status の「決定」を拾わない。
+  // 付託省略の前置きは議決用語ではないので、外してから比べる。
   // 一次資料に対になる否定語はないため、進捗の選択肢は定義しない。
-  if (status === "reported" && note === "本会議で決定") {
+  if (
+    status === "reported" &&
+    note.replace(COMMITTEE_REFERRAL_OMITTED_NOTE, "") === "本会議で決定"
+  ) {
     return { term: "決定", label: "決定", variant: "default" };
   }
 

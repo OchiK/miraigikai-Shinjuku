@@ -282,8 +282,11 @@ export type UiMessages = {
     timeline: {
       heading: string;
       events: Record<"submitted" | "in_committee" | "plenary_session", string>;
-      dateLabels: { notRecorded: string; undecided: string; omitted: string };
+      dateLabels: { pending: string; undecided: string; omitted: string };
       committeeOmitted: string;
+      committeeDateNote: string;
+      /** 日付の出典（会議録検索システム）へのリンク */
+      dateSource: string;
       /** 議決前に並べる肯定形と否定形の区切り */
       decisionSeparator: string;
     };
@@ -649,11 +652,14 @@ export const UI_MESSAGES: Record<PublicLocale, UiMessages> = {
           plenary_session: "本会議での採決",
         },
         dateLabels: {
-          notRecorded: "日付未登録",
+          pending: "会議録で日付を確認できていません",
           undecided: "日付未定",
           omitted: "省略",
         },
         committeeOmitted: "委員会への付託を省略し、本会議で採決",
+        committeeDateNote:
+          "委員会で採決した日。複数の委員会で審査した場合は、最後の採決日",
+        dateSource: "日付の出典：新宿区議会 会議録検索システム",
         decisionSeparator: "／",
       },
       originalText: "議案の原文",
@@ -1017,12 +1023,15 @@ export const UI_MESSAGES: Record<PublicLocale, UiMessages> = {
           plenary_session: "Plenary vote",
         },
         dateLabels: {
-          notRecorded: "Date not recorded",
+          pending: "Date not yet confirmed in the minutes",
           undecided: "Date not set",
           omitted: "Skipped",
         },
         committeeOmitted:
           "Referral to committee was skipped, and the bill was voted on at the plenary session.",
+        committeeDateNote:
+          "The day the committee voted. If several committees reviewed the bill, this is the last vote.",
+        dateSource: "Source of dates: Shinjuku City Council minutes (Japanese)",
         decisionSeparator: " / ",
       },
       originalText: "Original bill text",

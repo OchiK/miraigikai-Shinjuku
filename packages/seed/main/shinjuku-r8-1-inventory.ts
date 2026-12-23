@@ -114,6 +114,8 @@ export interface R8_1SessionItem {
   sourcePageUrl?: string;
   /** 議決結果の出典URL。省略時は議決結果ページ（区長提出議案） */
   decisionSourceUrl?: string | null;
+  /** 委員会への付託を省略して本会議で議決した案件（会議録で確認） */
+  committeeReferralOmitted?: boolean;
   /** 解説を公開表示してよいか。解説が未作成のあいだは false */
   hasPublishableContent: boolean;
   /** 公開レビューが済んだか。解説が未作成のあいだは false */
@@ -618,6 +620,7 @@ export const r8FirstSessionItems: R8_1SessionItem[] = [
     decision: "原案可決",
     sourcePageUrl: R8_1_COUNCIL_RESOLUTIONS_URL,
     decisionSourceUrl: R8_1_COUNCIL_RESULTS_PDF,
+    committeeReferralOmitted: true,
     ...PUBLISHED,
   },
 ];
@@ -650,7 +653,9 @@ export function r8_1GiinKey(itemNumber: number): string {
 
 /** インベントリ1件を bills テーブルの Insert に変換する */
 export function toR8_1BillInsert(item: R8_1SessionItem): BillInsert {
-  const { status, statusNote } = toBillStatus(item.decision);
+  const { status, statusNote } = toBillStatus(item.decision, {
+    committeeReferralOmitted: item.committeeReferralOmitted,
+  });
   return {
     name: item.officialTitle,
     bill_number: item.officialLabel,

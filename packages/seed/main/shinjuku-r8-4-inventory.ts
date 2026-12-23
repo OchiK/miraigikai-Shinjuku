@@ -570,7 +570,9 @@ export function buildR8_4ItemKey(
 }
 
 export function toR8_4BillInsert(item: R8_4SessionItem): BillInsert {
-  const result = toR8_3BillResult(item.decision);
+  const result = toR8_3BillResult(item.decision, {
+    committeeReferralOmitted: item.committeeReferralOmitted,
+  });
   return {
     name: item.officialTitle,
     bill_number: item.officialLabel,

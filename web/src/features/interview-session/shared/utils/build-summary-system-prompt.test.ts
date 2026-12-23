@@ -43,6 +43,9 @@ const makeBill = (
   overview_pdf_url: overrides.overview_pdf_url ?? null,
   source_page_url: overrides.source_page_url ?? null,
   decision_source_url: overrides.decision_source_url ?? null,
+  submitted_on: overrides.submitted_on ?? null,
+  committee_decided_on: overrides.committee_decided_on ?? null,
+  decided_on: overrides.decided_on ?? null,
 });
 
 describe("buildSummarySystemPrompt", () => {

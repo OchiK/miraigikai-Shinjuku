@@ -116,6 +116,9 @@ export async function BillDetailLayout({
             <BillDeliberationTimeline
               status={bill.status}
               statusNote={bill.status_note}
+              submittedOn={bill.submitted_on}
+              committeeDecidedOn={bill.committee_decided_on}
+              decidedOn={bill.decided_on}
               locale={locale}
             />
 

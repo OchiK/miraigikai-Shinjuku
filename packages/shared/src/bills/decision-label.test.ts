@@ -104,6 +104,15 @@ describe("resolveOfficialDecisionTerm", () => {
 });
 
 describe("getBillStatusLabel", () => {
+  it("付託省略の前置きがあっても、諮問の結果は「決定」と表示する", () => {
+    const input = {
+      status: "reported",
+      statusNote: `${COMMITTEE_REFERRAL_OMITTED_NOTE}本会議で決定`,
+    };
+    expect(getBillStatusLabel(input)).toBe("決定");
+    expect(getBillCardStatusLabel(input)).toBe("決定");
+  });
+
   it("諮問の確定結果を詳細・カードで「決定」と表示する", () => {
     const input = { status: "reported", statusNote: " 本会議で決定 " };
     expect(resolveOfficialDecisionTerm(input)?.term).toBe("決定");
