@@ -82,6 +82,8 @@ export type UiMessages = {
       sessionName: string;
     }) => string;
     readMore: string;
+    /** トップページ最上部の新機能のお知らせ */
+    newFeature: { badge: string; text: string };
     /** 予算ページへのバナー */
     budget: {
       badge: string;
@@ -425,6 +427,10 @@ export const UI_MESSAGES: Record<PublicLocale, UiMessages> = {
       sessionPeriod: ({ year, startMonth, endMonth, sessionName }) =>
         `${year}.${startMonth}月〜${endMonth}月に実施された${sessionName}`,
       readMore: "もっと読む",
+      newFeature: {
+        badge: "新機能",
+        text: "新宿区の予算を図と表で見られるようになりました",
+      },
       budget: {
         badge: "令和8年度 当初予算",
         title: "新宿区の予算",
@@ -774,6 +780,10 @@ export const UI_MESSAGES: Record<PublicLocale, UiMessages> = {
       sessionPeriod: ({ year, startMonth, endMonth, sessionName }) =>
         `${sessionName}, ${enHeld(year, startMonth, endMonth)}`,
       readMore: "Read more",
+      newFeature: {
+        badge: "New",
+        text: "You can now explore Shinjuku City's budget in charts and tables",
+      },
       budget: {
         badge: "FY2026 initial budget",
         title: "Shinjuku City budget",

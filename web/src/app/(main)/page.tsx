@@ -6,6 +6,7 @@ import { BudgetBanner } from "@/components/top/budget-banner";
 import { Hero } from "@/components/top/hero";
 import { MiraiMapBanner } from "@/components/top/mirai-map-banner";
 import { MultilingualGuideBanner } from "@/components/top/multilingual-guide-banner";
+import { NewFeatureNotice } from "@/components/top/new-feature-notice";
 import { TeamMirai } from "@/components/top/team-mirai";
 import { siteConfig } from "@/config/site.config";
 import { CurrentSessionHeader } from "@/features/council-sessions/client/components/current-session-header";
@@ -53,6 +54,9 @@ export default async function Home() {
   return (
     <>
       <JsonLdScript data={buildHomeJsonLd(resolveSiteUrl())} />
+      {/* 新機能のお知らせ */}
+      <NewFeatureNotice locale={locale} />
+
       <Hero locale={locale} />
 
       {/* 多言語案内（議案の翻訳を公開していない5言語） */}
