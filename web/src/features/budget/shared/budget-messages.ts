@@ -1,7 +1,7 @@
 import type { PublicLocale } from "@mirai-gikai/shared/i18n/locales";
 import type { FundingKey } from "./types";
 
-type BudgetMessages = {
+export type BudgetMessages = {
   metaTitle: string;
   metaDescription: string;
   heading: string;
@@ -17,6 +17,9 @@ type BudgetMessages = {
     from: string;
     to: string;
     chartLabel: string;
+    shareOfTotal: string;
+    selectedFundingNote: string;
+    clear: string;
     funding: Record<FundingKey, string>;
   };
   versusPrevious: (change: string) => string;
@@ -57,13 +60,17 @@ const messages: Record<PublicLocale, BudgetMessages> = {
     },
     flow: {
       heading: "使い道ごとの財源",
-      body: "左が財源の区分、右が使い道です。帯が太いほど金額が大きくなります。",
+      body: "左が財源の区分、右が使い道です。帯が太いほど金額が大きくなります。財源か使い道の名前を選ぶと、その帯だけを強調して内訳を示します。",
       limit:
         "「一般財源」と「その他」に歳入のどの項目がいくら入るかは、予算書の総括表には書かれていません。そのため、歳入の項目と使い道は直接つないでいません。",
       from: "財源",
       to: "使い道",
       chartLabel:
         "財源の4区分から、使い道の13分類への流れ図。同じ数字を下の表に示しています。",
+      shareOfTotal: "予算の総額に占める割合",
+      selectedFundingNote:
+        "右の使い道には、この財源から入る金額を表示しています。",
+      clear: "選択を解除",
       funding: {
         general: "一般財源",
         grants: "国・都支出金",
@@ -126,13 +133,17 @@ const messages: Record<PublicLocale, BudgetMessages> = {
     },
     flow: {
       heading: "How each area is funded",
-      body: "Funding types are on the left and spending areas on the right. Wider bands mean larger amounts.",
+      body: "Funding types are on the left and spending areas on the right. Wider bands mean larger amounts. Select a funding type or spending area to highlight its bands and see the breakdown.",
       limit:
         "The summary tables do not say how much of each revenue category goes into “General funds” or “Other”, so this chart does not link individual revenue categories to spending.",
       from: "Funding",
       to: "Spending",
       chartLabel:
         "Flow chart from four funding types to 13 spending categories. The same figures are in the table below.",
+      shareOfTotal: "Share of total budget",
+      selectedFundingNote:
+        "The spending areas on the right now show the amount from this funding type.",
+      clear: "Clear selection",
       funding: {
         general: "General funds",
         grants: "National and Tokyo grants",

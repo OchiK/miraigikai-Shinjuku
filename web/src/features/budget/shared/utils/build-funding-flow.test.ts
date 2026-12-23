@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { BUDGET_TOTALS, EXPENDITURE } from "../budget-data";
-import { buildFundingFlow } from "./build-funding-flow";
+import { buildFundingFlow, MIN_SLOT } from "./build-funding-flow";
 
 describe("buildFundingFlow", () => {
   const flow = buildFundingFlow(EXPENDITURE);
@@ -21,14 +21,24 @@ describe("buildFundingFlow", () => {
   it.each([
     ["財源", flow.funding],
     ["使い道", flow.spending],
-  ] as const)("%sのラベルが重ならず、図の高さに収まる", (_, nodes) => {
-    const centers = nodes.map((node) => node.y + node.height / 2);
-    for (let i = 1; i < centers.length; i++) {
-      expect(centers[i] - centers[i - 1]).toBeGreaterThanOrEqual(30);
-    }
+  ] as const)("%sのタップ領域が44px以上で重ならず、図の高さに収まる", (_, nodes) => {
+    expect(MIN_SLOT).toBeGreaterThanOrEqual(44);
+    let previousEnd = 0;
     for (const node of nodes) {
-      expect(node.y).toBeGreaterThanOrEqual(0);
-      expect(node.y + node.height).toBeLessThanOrEqual(flow.height + 0.001);
+      expect(node.slotHeight).toBeGreaterThanOrEqual(MIN_SLOT);
+      expect(node.slotY).toBeGreaterThanOrEqual(previousEnd);
+      expect(node.y).toBeGreaterThanOrEqual(node.slotY);
+      previousEnd = node.slotY + node.slotHeight;
+      expect(node.y + node.height).toBeLessThanOrEqual(previousEnd + 0.001);
+    }
+    expect(previousEnd).toBeLessThanOrEqual(flow.height + 0.001);
+  });
+
+  it("モバイルで財源の棒の上に置くラベルが、前の棒に重ならない", () => {
+    for (let i = 1; i < flow.funding.length; i++) {
+      const previous = flow.funding[i - 1];
+      const space = flow.funding[i].y - (previous.y + previous.height);
+      expect(space).toBeGreaterThanOrEqual(MIN_SLOT);
     }
   });
 
