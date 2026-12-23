@@ -1,6 +1,5 @@
 import type { PublicLocale } from "@mirai-gikai/shared/i18n/locales";
 import { ChevronRight } from "lucide-react";
-import Image from "next/image";
 import type { Route } from "next";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -46,21 +45,12 @@ export function PreviousSessionSection({
 
   return (
     <section className="flex flex-col gap-6">
-      {/* Archiveヘッダー */}
-      <div className="flex flex-col gap-1">
-        <h2>
-          <Image
-            src="/icons/archive-typography.svg"
-            alt="Archive"
-            width={156}
-            height={36}
-            priority
-          />
-        </h2>
-        <p lang={locale} className="text-sm font-bold text-mirai-accent-text">
-          {home.archiveSubtitle}
-        </p>
-      </div>
+      <h2
+        lang={locale}
+        className="text-2xl font-bold leading-[1.48] text-mirai-text"
+      >
+        {home.archiveSubtitle}
+      </h2>
 
       {/* セクションヘッダー（リンク付き） */}
       <div className="flex flex-col gap-1.5">

@@ -6,7 +6,10 @@ import { getBillsByCouncilSession } from "@/features/bills/server/loaders/get-bi
 import { getComingSoonBillsBySession } from "@/features/bills/server/loaders/get-coming-soon-bills-by-session";
 import { CouncilSessionBillList } from "@/features/council-sessions/client/components/council-session-bill-list";
 import { getCouncilSessionBySlug } from "@/features/council-sessions/server/loaders/get-council-session-by-slug";
+import { getCurrentCouncilSession } from "@/features/council-sessions/server/loaders/get-current-council-session";
+import { isActiveSessionInSession } from "@/features/council-sessions/shared/utils/is-active-session-in-session";
 import { getLocale } from "@/features/i18n/server/loaders/get-locale";
+import { getJapanTime } from "@/lib/utils/date";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -48,9 +51,10 @@ export default async function SessionBillsPage({ params }: Props) {
     notFound();
   }
 
-  const [bills, comingSoonBills, locale] = await Promise.all([
+  const [bills, comingSoonBills, currentSession, locale] = await Promise.all([
     getBillsByCouncilSession(session.id),
     getComingSoonBillsBySession(session.id),
+    getCurrentCouncilSession(getJapanTime()),
     getLocale(),
   ]);
 
@@ -61,6 +65,7 @@ export default async function SessionBillsPage({ params }: Props) {
           session={session}
           bills={bills}
           comingSoonBills={comingSoonBills}
+          isInSession={isActiveSessionInSession(session, currentSession)}
           locale={locale}
         />
       </Suspense>

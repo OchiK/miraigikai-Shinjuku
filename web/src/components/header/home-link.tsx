@@ -48,7 +48,10 @@ export function HomeLink({
         lang="ja"
         className={cn(
           "truncate text-xs font-bold tracking-tight sm:text-base md:text-xl",
-          !isHome && compact && "sr-only sm:not-sr-only"
+          !isHome && compact && "sr-only sm:not-sr-only",
+          // 難易度セレクタと言語ボタンが並ぶため、スマートフォン幅では2行に折る
+          isHome &&
+            "w-[5em] whitespace-normal leading-tight max-[389px]:text-[10px] sm:w-auto sm:whitespace-nowrap"
         )}
       >
         {siteConfig.siteName}

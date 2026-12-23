@@ -81,14 +81,19 @@ export function HeaderClient({
                 locale={locale}
               />
             )}
-            {/* 狭い画面で隠すときは、メニューの中の言語選択で切り替える */}
-            <LanguageToggle
-              currentLocale={locale}
-              className={isCrowded ? "hidden sm:flex" : undefined}
-            />
+            <LanguageToggle currentLocale={locale} className="hidden sm:flex" />
             {/* 狭い画面で隠すときは、メニューの中のスイッチで切り替える */}
             {showRubyToggle && (
               <RubyToggle variant="pill" className={rubyPillClassName} />
+            )}
+            {/* スマートフォン幅では、どのページでもメニューのすぐ左に言語ボタンを置く。
+                360px 未満とインタビュー中は、メニューの中の言語選択で切り替える */}
+            {!showInterviewActions && (
+              <LanguageToggle
+                currentLocale={locale}
+                variant="compact"
+                className="hidden xs:inline-flex sm:hidden"
+              />
             )}
             {showInterviewActions && <InterviewHeaderActions />}
             <HamburgerMenu

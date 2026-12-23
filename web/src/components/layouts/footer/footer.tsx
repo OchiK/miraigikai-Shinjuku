@@ -137,18 +137,17 @@ function FooterPolicies({ messages }: { messages: FooterMessages }) {
   const policyLinks = getPolicyLinks(messages);
   return (
     <div className="flex flex-col items-center text-[12px] font-semibold text-mirai-text mb-5">
-      <ul className="flex flex-wrap justify-center gap-x-2 gap-y-1">
-        {policyLinks.map((policy, index) => (
-          <li key={policy.label} className="flex items-center gap-2">
+      <ul className="flex flex-wrap justify-center gap-x-5">
+        {policyLinks.map((policy) => (
+          <li key={policy.label}>
             <Link
               href={policy.href as Route}
               target={policy.external ? "_blank" : undefined}
               rel={policy.external ? "noreferrer" : undefined}
-              className="transition-colors hover:text-mirai-accent-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mirai-accent"
+              className="inline-flex min-h-11 items-center transition-colors hover:text-mirai-accent-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mirai-accent"
             >
               {policy.label}
             </Link>
-            {index < policyLinks.length - 1 ? <span>｜</span> : null}
           </li>
         ))}
       </ul>

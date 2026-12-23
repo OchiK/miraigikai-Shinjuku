@@ -44,7 +44,7 @@ export function BillShareButtonsClient({
     <>
       <div lang={locale} className="flex flex-col gap-3">
         <Button
-          variant="default"
+          variant="outline"
           onClick={handleShare}
           className="rounded-full px-6 py-3 h-auto font-bold text-base"
         >

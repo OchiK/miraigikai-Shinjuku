@@ -59,6 +59,17 @@ describe("LanguageToggle", () => {
     expect(window.location.reload).toHaveBeenCalled();
   });
 
+  it("compact では切り替え先だけを1つのボタンで出し、押すと切り替える", async () => {
+    const user = userEvent.setup();
+    render(<LanguageToggle currentLocale="ja" variant="compact" />);
+
+    expect(screen.getAllByRole("button")).toHaveLength(1);
+    await user.click(screen.getByRole("button", { name: "English" }));
+
+    expect(setLocale).toHaveBeenCalledWith("en");
+    expect(window.location.reload).toHaveBeenCalled();
+  });
+
   it("?lang があれば外した URL へ移る", async () => {
     const user = userEvent.setup();
     window.location.href = "http://localhost/bills/1?lang=ja";

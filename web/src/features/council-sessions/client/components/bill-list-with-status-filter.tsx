@@ -217,9 +217,9 @@ export function BillListWithStatusFilter({
           {filteredComingSoon.length > 0 && (
             <div className="flex flex-col gap-6 mt-4">
               <div className="flex flex-col gap-2">
-                <h3 className="text-[22px] font-bold text-black leading-[1.48]">
+                <h2 className="text-[22px] font-bold text-mirai-text leading-[1.48]">
                   {sessionBills.upcomingHeading}
-                </h3>
+                </h2>
                 <p className="text-xs text-mirai-text-secondary">
                   {sessionBills.upcomingSubtitle}
                 </p>
@@ -242,9 +242,9 @@ export function BillListWithStatusFilter({
                               {identifier}
                             </p>
                           )}
-                          <h4 className="font-bold text-base text-black leading-tight">
+                          <h3 className="font-bold text-base text-mirai-text leading-tight">
                             {title}
-                          </h4>
+                          </h3>
                           {officialName && (
                             <p className="text-xs text-mirai-text-muted">
                               {officialName}

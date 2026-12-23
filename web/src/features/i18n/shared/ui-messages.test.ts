@@ -214,14 +214,8 @@ describe("P8-12 残作業の英語文言", () => {
   });
 
   it("会期名は文言の間に差し込み、日本語部分を分けて持つ", () => {
-    expect(around(sessionBills.heading(2026))).toBe(
-      "Bills submitted to [S] (2026)"
-    );
-    expect(around(sessionBills.period(2026, 2, 3))).toBe(
-      "[S], held February–March 2026"
-    );
-    expect(around(sessionBills.period(2026, 6, 6))).toBe(
-      "[S], held in June 2026"
+    expect(around(sessionBills.councilLinkLead(2026))).toBe(
+      "For every bill submitted to [S], see"
     );
     expect(around(billDetail.backToSession)).toBe("Bills: [S]");
     expect(around(councilorDetail.viewSessionBills)).toBe("See bills from [S]");
@@ -236,9 +230,8 @@ describe("P8-12 残作業の英語文言", () => {
 
   it("日本語の文言は従来の表記のまま", () => {
     const ja = getUiMessages("ja");
-    expect(around(ja.sessionBills.heading(2026))).toBe("2026年 [S]の提出議案");
-    expect(around(ja.sessionBills.period(2026, 2, 3))).toBe(
-      "2026.2月〜3月に実施された[S]"
+    expect(around(ja.sessionBills.councilLinkLead(2026))).toBe(
+      "2026年[S]に上程された全ての議案は"
     );
     expect(ja.councilors.terms(3)).toBe("3期");
     expect(ja.councilors.questions(4)).toBe("質問 4件");

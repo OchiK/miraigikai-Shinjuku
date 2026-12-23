@@ -204,6 +204,39 @@ describe("HeaderClient", () => {
     });
   });
 
+  describe("スマートフォン幅の言語ボタン", () => {
+    const compactButton = (name: string) =>
+      screen
+        .getAllByRole("button", { name })
+        .find((b) => b.parentElement?.classList.contains("sm:hidden"));
+
+    it.each([
+      "/",
+      "/councilors",
+      "/bills/abc",
+      "/guide/vi",
+    ])("%s でも、メニューのすぐ左に切り替え先の言語を出す", (pathname) => {
+      renderHeader(pathname, [r82]);
+
+      const button = compactButton("English");
+      expect(button).toHaveClass("h-11", "min-w-11");
+      expect(button?.parentElement?.nextElementSibling).toBe(menuTrigger());
+    });
+
+    it("インタビュー中は出さない", () => {
+      renderHeader("/bills/abc/interview/chat", [r82]);
+
+      expect(compactButton("English")).toBeUndefined();
+    });
+
+    it("英語表示では日本語への切り替えを出す", () => {
+      renderHeader("/", [r82], "en");
+
+      expect(compactButton("日本語")).toBeInTheDocument();
+      expect(compactButton("English")).toBeUndefined();
+    });
+  });
+
   describe("英語表示（P8-12）", () => {
     it("ナビ・難易度・ホーム導線・メニューを英語で出し、サイト名は日本語のまま", async () => {
       renderHeader("/", [r82, r81], "en");

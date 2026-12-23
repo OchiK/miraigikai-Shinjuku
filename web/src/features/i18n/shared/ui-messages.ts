@@ -170,10 +170,8 @@ export type UiMessages = {
     copyright: string;
   };
   sessionBills: {
-    /** Archive ロゴの下。会期名を挟む */
-    archiveSubtitle: AroundJa;
-    heading: (year: number) => AroundJa;
-    period: (year: number, startMonth: number, endMonth: number) => AroundJa;
+    /** 会期中でない定例会の見出しの下。会期中は home.currentSessionSubtitle */
+    submittedSubtitle: string;
     emptyNotice: string;
     councilLinkLead: (year: number) => AroundJa;
     councilLinkText: string;
@@ -512,12 +510,7 @@ export const UI_MESSAGES: Record<PublicLocale, UiMessages> = {
       copyright: `© 2026 ${siteConfig.siteName} (非公式) / 運営: ${siteConfig.operator.name}`,
     },
     sessionBills: {
-      archiveSubtitle: { before: "", after: "に上程された議案" },
-      heading: (year) => ({ before: `${year}年 `, after: "の提出議案" }),
-      period: (year, startMonth, endMonth) => ({
-        before: `${year}.${startMonth}月〜${endMonth}月に実施された`,
-        after: "",
-      }),
+      submittedSubtitle: "この定例会に提出された議案の一覧",
       emptyNotice: "この定例会の議案はまだありません",
       councilLinkLead: (year) => ({
         before: `${year}年`,
@@ -571,7 +564,7 @@ export const UI_MESSAGES: Record<PublicLocale, UiMessages> = {
       memberCount: (count) => `${count}人`,
       terms: (terms) => `${terms}期`,
       questions: (count) => `質問 ${count}件`,
-      onlyEarlierNotice: `${qs.scopeSessionsLabel}の代表質問・一般質問はなく、以前の定例会の質問を掲載`,
+      onlyEarlierNotice: "以前の定例会の質問",
       committeeRoles: { 委員長: "委員長", 副委員長: "副委員長", 委員: "委員" },
       roleParen: { before: "（", after: "）" },
       listSeparator: "、",
@@ -872,15 +865,7 @@ export const UI_MESSAGES: Record<PublicLocale, UiMessages> = {
       copyright: `© 2026 ${en.siteName} (unofficial) / Operator: ${en.operatorName}`,
     },
     sessionBills: {
-      archiveSubtitle: { before: "Bills submitted to ", after: "" },
-      heading: (year) => ({
-        before: "Bills submitted to ",
-        after: ` (${year})`,
-      }),
-      period: (year, startMonth, endMonth) => ({
-        before: "",
-        after: `, ${enHeld(year, startMonth, endMonth)}`,
-      }),
+      submittedSubtitle: "Bills submitted to this council session",
       emptyNotice: "No bills have been listed for this session yet.",
       councilLinkLead: () => ({
         before: "For every bill submitted to ",
@@ -931,7 +916,7 @@ export const UI_MESSAGES: Record<PublicLocale, UiMessages> = {
       memberCount: (count) => plural(count, "member", "members"),
       terms: (terms) => plural(terms, "term", "terms"),
       questions: (count) => plural(count, "question", "questions"),
-      onlyEarlierNotice: `No representative or general questions in ${qs.en.scopeSessionsLabel}; questions from an earlier session are shown.`,
+      onlyEarlierNotice: "From an earlier session",
       committeeRoles: {
         委員長: "Chair",
         副委員長: "Vice Chair",
