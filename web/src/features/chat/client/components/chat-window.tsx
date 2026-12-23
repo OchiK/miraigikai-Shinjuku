@@ -27,6 +27,7 @@ import { Button } from "@/components/ui/button";
 import type { BillWithContent } from "@/features/bills/shared/types";
 import { getUiMessages } from "@/features/i18n/shared/ui-messages";
 import { useIsDesktop } from "@/hooks/use-is-desktop";
+import { useMediaQuery } from "@/hooks/use-media-query";
 import { useViewportHeight } from "@/hooks/use-viewport-height";
 import {
   SEGMENT_TRACK_CLASS,
@@ -35,6 +36,9 @@ import {
 import { cn } from "@/lib/utils";
 import { SystemMessage } from "./system-message";
 import { UserMessage } from "./user-message";
+
+/** 本文700pxとパネル450pxが並ぶ幅（Tailwind の xl）。globals.css の余白と揃える */
+const SIDE_BY_SIDE_QUERY = "(min-width: 80rem)";
 
 interface ChatWindowProps {
   /** チャットは必ず1つの議案に紐づく（デザインシステム定義 §10） */
@@ -208,12 +212,23 @@ export function ChatWindow({
   const [input, setInput] = useState("");
   const { messages, sendMessage, status, error } = chatState;
   const isDesktop = useIsDesktop();
+  const isSideBySide = useMediaQuery(SIDE_BY_SIDE_QUERY);
   const viewportHeight = useViewportHeight();
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
 
   const isResponding = status === "streaming" || status === "submitted";
+
+  // 広い画面で開いている間は、本文を左へ寄せて横に並べる（globals.css）
+  useEffect(() => {
+    if (!isOpen || !isSideBySide) return;
+    document.documentElement.dataset.chatSideBySide = "";
+    return () => {
+      delete document.documentElement.dataset.chatSideBySide;
+    };
+  }, [isOpen, isSideBySide]);
 
   // Auto-resize textarea based on content
   const handleInputChange = (e: ChangeEvent<HTMLTextAreaElement>) => {
@@ -251,6 +266,8 @@ export function ChatWindow({
 
   const chatContent = (
     <DialogPrimitive.Root
+      // 横に並べるときは背景を暗くせず、本文のスクロールと選択を妨げない
+      modal={!isSideBySide}
       onOpenChange={(open) => {
         if (!open) {
           onClose();
@@ -261,18 +278,42 @@ export function ChatWindow({
       <DialogPrimitive.Portal>
         <DialogPrimitive.Overlay className="fixed inset-0 z-40 bg-mirai-text/50" />
         <DialogPrimitive.Content
+          ref={panelRef}
           aria-describedby={undefined}
-          className="fixed inset-x-0 bottom-0 z-50 flex h-[80vh] flex-col rounded-t-xl bg-background shadow-mirai-lg outline-none md:bottom-4 md:right-4 md:left-auto md:w-[450px] md:rounded-xl pc:h-[70vh]"
+          className="fixed inset-x-0 bottom-0 z-50 flex h-[80vh] flex-col rounded-t-xl bg-background shadow-mirai-lg outline-none md:bottom-4 md:right-4 md:left-auto md:w-[450px] md:rounded-xl pc:h-[70vh] xl:top-24 xl:h-auto"
           onCloseAutoFocus={(event) => {
             event.preventDefault();
-            previousFocusRef.current?.focus();
+            // 本文側を操作中なら、そのままにする。戻すときも読んでいた位置は動かさない
+            if (document.activeElement !== document.body) return;
+            previousFocusRef.current?.focus({ preventScroll: true });
+            previousFocusRef.current = null;
+          }}
+          onInteractOutside={(event) => {
+            // 本文を読みながら使うので、パネルの外を操作しても閉じない
+            if (isSideBySide) event.preventDefault();
+          }}
+          onEscapeKeyDown={(event) => {
+            // 本文側での Esc（共有モーダルを閉じるなど）では閉じない
+            if (
+              isSideBySide &&
+              !panelRef.current?.contains(document.activeElement)
+            ) {
+              event.preventDefault();
+            }
+          }}
+          onKeyDownCapture={(event) => {
+            // Radix は非モーダルでも Tab をパネル内で循環させる。本文へ移れるよう止める
+            if (isSideBySide && event.key === "Tab") event.stopPropagation();
           }}
           onOpenAutoFocus={(event) => {
             event.preventDefault();
-            previousFocusRef.current =
-              document.activeElement instanceof HTMLElement
-                ? document.activeElement
-                : null;
+            // 幅が変わると中身が作り直され、ここをもう一度通る。戻り先は上書きしない
+            if (
+              document.activeElement instanceof HTMLElement &&
+              document.activeElement !== document.body
+            ) {
+              previousFocusRef.current = document.activeElement;
+            }
             const focusTarget = disableAutoFocus
               ? closeButtonRef.current
               : textareaRef.current;
