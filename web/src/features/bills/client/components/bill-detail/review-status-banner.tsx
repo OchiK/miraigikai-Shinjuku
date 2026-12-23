@@ -1,43 +1,15 @@
 "use client";
 
 import type { PublicLocale } from "@mirai-gikai/shared/i18n/locales";
-import { Info } from "lucide-react";
+import { Check, Info } from "lucide-react";
 import { useState } from "react";
+import { Button } from "@/components/ui/button";
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { getUiMessages } from "@/features/i18n/shared/ui-messages";
-
-/** Figmaデザイン準拠のレビュー完了チェックアイコン */
-function ReviewCheckIcon({
-  className,
-  label,
-}: {
-  className?: string;
-  label: string;
-}) {
-  return (
-    <svg
-      viewBox="0 0 16 16"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      role="img"
-      aria-label={label}
-      className={className}
-    >
-      <circle cx="8" cy="8" r="8" className="fill-primary" />
-      <path
-        d="M5 8L7 10L11 6"
-        stroke="white"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
 
 /**
  * レビュー未完了時に記事上部に表示するバナー
@@ -54,7 +26,7 @@ export function ReviewInProgressBanner() {
 }
 
 interface ReviewCompleteBadgeProps {
-  /** 表示言語。アイコンの読み上げ名に使う。省略時は日本語 */
+  /** 表示言語。ボタンの読み上げ名に使う。省略時は日本語 */
   locale?: PublicLocale;
 }
 
@@ -73,14 +45,20 @@ export function ReviewCompleteBadge({
   return (
     <Tooltip open={open} onOpenChange={setOpen}>
       <TooltipTrigger asChild>
-        <button
+        {/* タップ領域は44px。負の余白で、見出しの行の高さと字間を変えない */}
+        <Button
           type="button"
+          variant="ghost"
+          size="icon"
           lang={locale}
-          className="relative top-[1px] ml-0.5 inline-flex items-center"
+          aria-label={card.reviewComplete}
+          className="-mx-2.5 -my-3 size-11 align-middle"
           onClick={() => setOpen(true)}
         >
-          <ReviewCheckIcon label={card.reviewComplete} className="size-5" />
-        </button>
+          <span className="flex size-5 items-center justify-center rounded-full bg-primary text-primary-foreground">
+            <Check aria-hidden="true" className="size-3.5" strokeWidth={2.75} />
+          </span>
+        </Button>
       </TooltipTrigger>
       <TooltipContent
         side="bottom"
