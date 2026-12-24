@@ -73,7 +73,7 @@ export function BudgetFlowChart({ flow, messages, locale }: Props) {
       {/* モバイルでは財源のラベルを棒の上に置くため、先頭の1段分を空ける */}
       <div className="pt-12 md:pt-0">
         <div className="relative flex gap-2" style={{ height }}>
-          <div className="relative w-2 shrink-0 md:w-40">
+          <div className="relative w-2 shrink-0 md:w-28 pc:w-40">
             {funding.map((node) => {
               const item: FlowSelection = { side: "funding", id: node.key };
               return (
@@ -118,7 +118,7 @@ export function BudgetFlowChart({ flow, messages, locale }: Props) {
             messages={messages}
             locale={locale}
           />
-          <div className="relative w-27 shrink-0 md:w-56">
+          <div className="relative w-27 shrink-0 md:w-32 pc:w-56">
             {spending.map((node) => {
               const item: FlowSelection = { side: "spending", id: node.name };
               const isActive = isSpendingActive(node.name);
@@ -137,7 +137,7 @@ export function BudgetFlowChart({ flow, messages, locale }: Props) {
                     onClick={(event) => toggle(event, item)}
                     className={cn(
                       labelClassName,
-                      "right-0 left-3 flex-col items-start justify-center px-1 text-left md:flex-row md:items-center md:justify-between md:gap-2 md:px-2"
+                      "right-0 left-3 flex-col items-start justify-center px-1 text-left md:px-2 pc:flex-row pc:items-center pc:justify-between pc:gap-2"
                     )}
                     style={{ top: node.slotY, height: node.slotHeight }}
                   >

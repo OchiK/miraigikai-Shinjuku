@@ -24,7 +24,9 @@ export function BudgetFundingFlow({ locale }: { locale: PublicLocale }) {
         >
           {flow.heading}
         </h2>
-        <p className="text-base text-mirai-text leading-[1.9]">{flow.body}</p>
+        <p className="max-w-2xl text-base text-mirai-text leading-[1.9]">
+          {flow.body}
+        </p>
       </header>
 
       <BudgetFlowChart
@@ -33,7 +35,7 @@ export function BudgetFundingFlow({ locale }: { locale: PublicLocale }) {
         locale={locale}
       />
 
-      <p className="text-mirai-text-muted text-sm leading-[1.9]">
+      <p className="max-w-2xl text-mirai-text-muted text-sm leading-[1.9]">
         {flow.limit}
       </p>
       <BudgetTable

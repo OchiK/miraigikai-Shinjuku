@@ -5,7 +5,26 @@ import {
   isInterviewPage,
   isInterviewSection,
   isMainPage,
+  isWidePage,
 } from "./page-layout-utils";
+
+describe("isWidePage", () => {
+  it("returns true for the budget page", () => {
+    expect(isWidePage("/budget")).toBe(true);
+  });
+
+  it.each([
+    "/budget/",
+    "/budget/x",
+    "/",
+    "/faq",
+    "/councilors",
+    "/bills/abc-123",
+    "/bills/abc-123/interview/chat",
+  ])("returns false for %s", (pathname) => {
+    expect(isWidePage(pathname)).toBe(false);
+  });
+});
 
 describe("isMainPage", () => {
   it("returns true for the top page", () => {

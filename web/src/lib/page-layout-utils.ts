@@ -5,6 +5,13 @@
  * DifficultySelectorを表示する。
  */
 
+import { routes } from "./routes";
+
+/** 財源と使い道を結ぶ図に合わせて、PCで本文の幅を広げるページ */
+export function isWidePage(pathname: string): boolean {
+  return pathname === routes.budget();
+}
+
 /** メインページ（TOP、議案詳細、定例会の議案一覧）かどうかを判定 */
 export function isMainPage(pathname: string): boolean {
   // トップページ
