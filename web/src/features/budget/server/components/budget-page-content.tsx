@@ -69,11 +69,11 @@ export function BudgetPageContent({ bills, locale }: Props) {
         <h1 className="font-bold font-heading text-3xl text-mirai-text leading-[1.28] md:text-[42px]">
           {messages.heading}
         </h1>
-        <p className="text-base text-mirai-text leading-[1.9]">
+        <p className="max-w-2xl text-base text-mirai-text leading-[1.9]">
           {messages.lead}
         </p>
         {messages.categoryNamesNotice && (
-          <p className="text-mirai-text-muted text-sm leading-[1.9]">
+          <p className="max-w-2xl text-mirai-text-muted text-sm leading-[1.9]">
             {messages.categoryNamesNotice}
           </p>
         )}
@@ -103,7 +103,7 @@ export function BudgetPageContent({ bills, locale }: Props) {
         >
           {messages.bills.heading}
         </h2>
-        <p className="text-base text-mirai-text leading-[1.9]">
+        <p className="max-w-2xl text-base text-mirai-text leading-[1.9]">
           {messages.bills.body}
         </p>
         <ul className="flex flex-col gap-3">
@@ -130,7 +130,7 @@ export function BudgetPageContent({ bills, locale }: Props) {
           <h2 id="budget-notes" className="font-bold text-base text-mirai-text">
             {messages.notes.heading}
           </h2>
-          <ul className="list-disc space-y-1 pl-5 text-mirai-text-muted text-sm leading-[1.9]">
+          <ul className="max-w-2xl list-disc space-y-1 pl-5 text-mirai-text-muted text-sm leading-[1.9]">
             {messages.notes.items.map((item) => (
               <li key={item}>{item}</li>
             ))}

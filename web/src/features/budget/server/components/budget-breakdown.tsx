@@ -40,7 +40,9 @@ export function BudgetBreakdown({ kind, rows, locale }: Props) {
         >
           {heading}
         </h2>
-        <p className="text-base text-mirai-text leading-[1.9]">{body}</p>
+        <p className="max-w-2xl text-base text-mirai-text leading-[1.9]">
+          {body}
+        </p>
       </header>
       <ul className="flex flex-col gap-4">
         {bars.map((row) => (

@@ -24,7 +24,7 @@ export default async function BudgetPage() {
   const [bills, locale] = await Promise.all([getBudgetBills(), getLocale()]);
 
   return (
-    <Container className="pt-24 pb-12 md:pt-8">
+    <Container className="pt-24 pb-12 md:pt-8 pc:max-w-none">
       <BudgetPageContent bills={bills} locale={locale} />
     </Container>
   );
