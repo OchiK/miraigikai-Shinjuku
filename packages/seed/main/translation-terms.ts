@@ -1,4 +1,4 @@
-/** Canonical reference terms for the R8-3 checks; these are not official English names. */
+/** Canonical reference terms for the synced English drafts (R8-3, R8-4); these are not official English names. */
 export const TRANSLATION_HEADINGS = {
   何にお金を使うのか: "What the money is for",
   どこからお金を出すのか: "Where the money comes from",
@@ -33,6 +33,10 @@ export const TRANSLATION_HEADINGS = {
   訴訟の当事者: "Parties to the lawsuit",
   "事件の経過（議案本文による）": "Course of events (according to the bill)",
   区が求めること: "What the city is asking for",
+  "予算の総額・規模": "Total and size of the budget",
+  どういう仕組みの話か: "What this is about",
+  "何が変わるのか（主な変更点）": "What changes (main changes)",
+  いつから始まるのか: "When it starts",
 } as const;
 
 export const TRANSLATION_PARLIAMENTARY_GROUPS = {
@@ -49,6 +53,26 @@ export const TRANSLATION_PARLIAMENTARY_GROUPS = {
     "Shinjuku for the Working Generation, Tax Cut Group",
   アップデート新宿: "Update Shinjuku",
   "いのちの党 新宿": "Inochi no To Shinjuku",
+} as const;
+
+/** 2026-11-01 の改称・結成で R8-4 の賛否表に加わった会派名（英語は公式訳ではない）。 */
+export const TRANSLATION_PARLIAMENTARY_GROUPS_R8_4 = {
+  現役世代に優しい新宿: "Shinjuku for the Working Generation",
+  新宿区議会立憲フォーラム: "Rikken Forum, Shinjuku City Council",
+} as const;
+
+/** 会派ごとに1行で示す賛否（R8-4 の形式）の訳語。 */
+export const TRANSLATION_POSITIONS = {
+  "賛成（○）": "For (○)",
+  "反対（×）": "Against (×)",
+} as const;
+
+/** 棄権の注記は、原文にあるときだけ、この訳文で書く。 */
+export const TRANSLATION_ABSTENTION_SENTENCES = {
+  "新宿未来の会の欄は賛成（○）で、「1人棄権」と注記されています。":
+    'The entry for Shinjuku Mirai no Kai (新宿未来の会) is For (○), with the note "1 abstention" (1人棄権).',
+  "誰が棄権したかは、このPDFに載っていません。":
+    "This PDF does not say who abstained.",
 } as const;
 
 export const TRANSLATION_RESULTS = {

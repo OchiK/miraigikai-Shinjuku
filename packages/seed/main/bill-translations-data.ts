@@ -1,6 +1,7 @@
 import { billContentsWithBillSlug } from "./bill-contents-data";
 import { type SeededBillRef, requireBillBySlug } from "./bill-ref";
 import { r8_3BillTranslationsWithBillSlug } from "./bill-translations-r8-3-data";
+import { r8_4BillTranslationsWithBillSlug } from "./bill-translations-r8-4-data";
 import { gianKey, shoninKey } from "./shinjuku-r8-2-inventory";
 
 /**
@@ -19,7 +20,8 @@ import { gianKey, shoninKey } from "./shinjuku-r8-2-inventory";
  * ロケール方式は docs/20260923_1500_多言語基盤_ロケール方式の決定記録.md、
  * 英語のみの公開方針は docs/20260924_0450_多言語方針の見直し_英語のみ翻訳と多言語案内ページ.md、
  * 同期と承認の手順は docs/20261124_1135_英訳の本番同期と確認手順.md を参照。
- * 本番同期の対象は R8-3 の英語下書きだけ。R8-2 の試作12行はローカル専用。
+ * 本番同期の対象は syncedBillTranslationsWithBillSlug（R8-3 と R8-4 の区長提出議案の
+ * 英語下書き）だけ。R8-2 の試作12行はローカル専用。
  */
 export type BillTranslationSeed = {
   bill_slug: string;
@@ -825,9 +827,18 @@ Dự án đã được thông qua nguyên văn (原案可決) tại Kỳ họp �
   },
 ];
 
+/**
+ * 本番へ同期する英訳。インポーターとローカルシードの imported_snapshot は
+ * どちらもこの一覧を使う。会期を足すときはここだけに加える。
+ */
+export const syncedBillTranslationsWithBillSlug: BillTranslationSeed[] = [
+  ...r8_3BillTranslationsWithBillSlug,
+  ...r8_4BillTranslationsWithBillSlug,
+];
+
 export const billTranslationsWithBillSlug: BillTranslationSeed[] = [
   ...r8_2BillTranslationsWithBillSlug,
-  ...r8_3BillTranslationsWithBillSlug,
+  ...syncedBillTranslationsWithBillSlug,
 ];
 
 export function createBillContentTranslations(
@@ -852,7 +863,7 @@ export function createBillContentTranslations(
     return {
       bill_content_id: content.id,
       ...translation,
-      ...(r8_3BillTranslationsWithBillSlug.includes(seed)
+      ...(syncedBillTranslationsWithBillSlug.includes(seed)
         ? {
             imported_snapshot: {
               title: translation.title,

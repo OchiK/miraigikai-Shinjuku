@@ -1,5 +1,8 @@
 import {
+  TRANSLATION_ABSTENTION_SENTENCES,
   TRANSLATION_PARLIAMENTARY_GROUPS,
+  TRANSLATION_PARLIAMENTARY_GROUPS_R8_4,
+  TRANSLATION_POSITIONS,
   TRANSLATION_QUOTATION_EXEMPTIONS,
   TRANSLATION_HEADINGS,
   TRANSLATION_RESULTS,
@@ -145,9 +148,16 @@ function roundedYen(amount: EnglishMoney, yen: bigint): boolean {
   return rounded === amount.coefficient;
 }
 
+/** 原文の全角数字だけを半角にする（ほかの文字は正規化しない）。 */
+function foldDigits(source: string): string {
+  return source.replace(/[０-９]/g, (digit) =>
+    String.fromCharCode(digit.charCodeAt(0) - 0xfee0)
+  );
+}
+
 function normalizeYenRanges(source: string): string {
   // Japanese can share 円 across a range: both endpoints are monetary amounts.
-  return source.replace(/([\d,]+)([〜～])(?=[\d,]+円)/g, "$1円$2");
+  return foldDigits(source).replace(/([\d,]+)([〜～])(?=[\d,]+円)/g, "$1円$2");
 }
 
 function translationMoney(source: string, translated: string) {
@@ -237,7 +247,8 @@ export function checkTranslationGeneralNumbers(
         new RegExp(String.raw`(?:${JAPANESE_ERAS})(?:元|\d+)年(?:度)?`, "g"),
         ""
       )
-      .replace(/\d+月/g, "")
+      // 3.35月 のような月数は暦の月ではないので、小数部を消さずに照合する。
+      .replace(/(?<![\d.])\d+月/g, "")
       .matchAll(NUMBER),
   ]
     .map((match) => digits(match[0]))
@@ -259,6 +270,17 @@ export function checkTranslationGeneralNumbers(
     if (!allowed.has(n)) problems.push(`Unmatched English number: ${n}`);
   }
 
+  // 支給月数は同じ値が繰り返されるので、有無ではなく出現順の並びごと照合する。
+  const months = [...source.matchAll(/(\d+\.\d+)月/g)].map((m) => m[1]);
+  const translatedMonths = [
+    ...nonMoneyTarget.matchAll(/(?<![\d.,])\d+\.\d+(?![\d.]*\s*(?:%|percent))/g),
+  ].map((m) => m[0]);
+  if (
+    months.length > 0 &&
+    JSON.stringify(months) !== JSON.stringify(translatedMonths)
+  )
+    problems.push("Month counts must match the source values and order");
+
   const minus = (text: string, pattern: RegExp) =>
     [...text.matchAll(pattern)].map((match) => digits(match[1])).sort();
   if (
@@ -279,6 +301,7 @@ export function checkTranslationDates(
   source: string,
   translated: string
 ): string[] {
+  source = foldDigits(source);
   const problems: string[] = [];
   const dates = new RegExp(
     String.raw`(?:(${JAPANESE_ERAS})(元|\d+)年|` +
@@ -329,7 +352,7 @@ export function checkTranslationTimes(
   source: string,
   translated: string
 ): string[] {
-  return translatedTimes(source, translated).problems;
+  return translatedTimes(foldDigits(source), translated).problems;
 }
 
 export function checkTranslationTableOrder(
@@ -370,7 +393,7 @@ export function checkTranslationTableOrder(
 }
 
 function headings(text: string, level: number): string[] {
-  return [...text.matchAll(new RegExp(`^#{${level}} (.+)$`, "gm"))].map(
+  return [...text.matchAll(new RegExp(`^ {0,3}#{${level}} (.+)$`, "gm"))].map(
     (match) => match[1]
   );
 }
@@ -383,9 +406,9 @@ export function checkTranslationStructure(
 ): string[] {
   const problems: string[] = [];
   for (const [name, pattern] of [
-    ["H1", /^# /gm],
-    ["H2", /^## /gm],
-    ["H3", /^### /gm],
+    ["H1", /^ {0,3}# /gm],
+    ["H2", /^ {0,3}## /gm],
+    ["H3", /^ {0,3}### /gm],
     ["table rows", /^\s*\|.*\|\s*$/gm],
     ["list items", /^\s*(?:[-*+] |\d+[.)] )/gm],
     ["quote lines", /^\s*>/gm],
@@ -408,7 +431,14 @@ export function checkTranslationStructure(
       "H2 headings must follow the canonical translations in source order"
     );
   }
-  if (
+  // 下線形式（=== / ---）の見出しは # の件数検査に掛からないため、使わせない。
+  if (/^(?![ \t]*(?:[|>#]|[-*+] |$)).+\n {0,3}(?:=+|-+)[ \t]*$/m.test(translated))
+    problems.push("Underlined (setext) headings are not allowed");
+  // R8-4 の本文には H1 がない。原文にある場合だけ題名と同じ H1 を求める。
+  if (headings(source, 1).length === 0) {
+    if (headings(translated, 1).length > 0)
+      problems.push("Content must not add an H1 absent from the source");
+  } else if (
     JSON.stringify(headings(translated, 1)) !==
     JSON.stringify([translatedTitle])
   ) {
@@ -465,16 +495,21 @@ export function checkTranslationQuotations(text: string): string[] {
   return problems;
 }
 
+const ALL_GROUPS: Readonly<Record<string, string | undefined>> = {
+  ...TRANSLATION_PARLIAMENTARY_GROUPS,
+  ...TRANSLATION_PARLIAMENTARY_GROUPS_R8_4,
+};
+
+// 改称後の短い名前が旧称の一部になるため、長い名前から順に照合する。
+const GROUP_NAME = new RegExp(
+  Object.keys(ALL_GROUPS)
+    .sort((a, b) => b.length - a.length)
+    .join("|"),
+  "g"
+);
+
 function groupsInOrder(text: string): string[] {
-  return Object.keys(TRANSLATION_PARLIAMENTARY_GROUPS)
-    .flatMap((name) =>
-      [...text.matchAll(new RegExp(name, "g"))].map((match) => ({
-        name,
-        index: match.index,
-      }))
-    )
-    .sort((a, b) => a.index - b.index)
-    .map(({ name }) => name);
+  return text.match(GROUP_NAME) ?? [];
 }
 
 /** Institution names, council outcomes and parliamentary groups. */
@@ -488,6 +523,8 @@ export function checkTranslationTerminology(
       : []),
     ...checkTranslationResults(source, translated),
     ...checkTranslationGroups(source, translated),
+    ...checkTranslationPositions(source, translated),
+    ...checkTranslationAbstentions(source, translated),
   ];
 }
 
@@ -582,16 +619,16 @@ export function checkTranslationGroups(
   translated: string
 ): string[] {
   const problems: string[] = [];
-  for (const [japanese, english] of Object.entries(
-    TRANSLATION_PARLIAMENTARY_GROUPS
-  )) {
+  const sourceGroups = new Set(groupsInOrder(source));
+  const targetGroups = new Set(groupsInOrder(translated));
+  for (const [japanese, english] of Object.entries(ALL_GROUPS)) {
     if (
-      source.includes(japanese) &&
+      sourceGroups.has(japanese) &&
       !translated.includes(`${english} (${japanese})`)
     ) {
       problems.push(`Missing bilingual parliamentary group: ${japanese}`);
     }
-    if (!source.includes(japanese) && translated.includes(japanese))
+    if (!sourceGroups.has(japanese) && targetGroups.has(japanese))
       problems.push(`Unexpected parliamentary group: ${japanese}`);
   }
   for (const [japanese, english] of [
@@ -635,6 +672,53 @@ export function checkTranslationGroups(
   ) {
     problems.push("Missing unanimous parliamentary group result");
   }
+  return problems;
+}
+
+/** 会派ごとに1行の賛否（`- 会派: 賛成（○）`）を、名称・賛否・順序まで照合する。 */
+export function checkTranslationPositions(
+  source: string,
+  translated: string
+): string[] {
+  const problems: string[] = [];
+  const expected: string[] = [];
+  for (const [, group, position] of source.matchAll(
+    /^- (.+): (賛成（○）|反対（×）)$/gm
+  )) {
+    const english = ALL_GROUPS[group];
+    if (!english) {
+      problems.push(`Unmapped parliamentary group: ${group}`);
+      continue;
+    }
+    const label =
+      TRANSLATION_POSITIONS[position as keyof typeof TRANSLATION_POSITIONS];
+    expected.push(`- ${english} (${group}): ${label}`);
+  }
+  const actual = translated.match(/^- .+: (?:For \(○\)|Against \(×\))$/gm) ?? [];
+  if (JSON.stringify(expected) !== JSON.stringify(actual))
+    problems.push(
+      "Position rows must match the source groups, positions and order"
+    );
+  return problems;
+}
+
+/** 棄権の注記は、原文にある回数だけ定型の訳文で書き、それ以外の棄権の記述は通さない。 */
+export function checkTranslationAbstentions(
+  source: string,
+  translated: string
+): string[] {
+  const problems: string[] = [];
+  const count = (text: string, part: string) => text.split(part).length - 1;
+  let rest = translated;
+  for (const [japanese, english] of Object.entries(
+    TRANSLATION_ABSTENTION_SENTENCES
+  )) {
+    if (count(source, japanese) !== count(translated, english))
+      problems.push(`Abstention sentence must match the source: ${english}`);
+    if (source.includes(japanese)) rest = rest.replaceAll(english, "");
+  }
+  if (/\babst(?:ain|ention)/i.test(rest))
+    problems.push("Unexpected abstention claim");
   return problems;
 }
 
