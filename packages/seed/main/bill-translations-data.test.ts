@@ -7,10 +7,13 @@ import {
   createBillContentTranslations,
   findTranslationSourceSnapshot,
   r8_2BillTranslationsWithBillSlug,
+  syncedBillTranslationsWithBillSlug,
 } from "./bill-translations-data";
 import { r8_3BillTranslationsWithBillSlug } from "./bill-translations-r8-3-data";
+import { r8_4BillTranslationsWithBillSlug } from "./bill-translations-r8-4-data";
 import { gianKey, shoninKey } from "./shinjuku-r8-2-inventory";
 import { r8_3GianKey, r8_3NinteiKey } from "./shinjuku-r8-3-inventory";
+import { buildR8_4ItemKey } from "./shinjuku-r8-4-inventory";
 import { checkTranslation } from "./translation-checks";
 
 const FROZEN_R8_2_SLUGS = [shoninKey(2), gianKey(42)];
@@ -18,6 +21,9 @@ const EXPECTED_R8_3_SLUGS = [
   ...Array.from({ length: 18 }, (_, index) => r8_3GianKey(index + 63)),
   ...Array.from({ length: 4 }, (_, index) => r8_3NinteiKey(index + 1)),
 ];
+const EXPECTED_R8_4_SLUGS = Array.from({ length: 36 }, (_, index) =>
+  buildR8_4ItemKey({ itemType: "gian", itemNumber: index + 81 })
+);
 const TRANSLATION_LOCALES = ["en", "zh-Hans", "ko", "ne", "my", "vi"] as const;
 
 /**
@@ -86,14 +92,31 @@ describe("bill-translations-data", () => {
     }
   });
 
-  it("productionDataset は R8-3 の22行だけを同期し、R8-2 は含めない", () => {
-    expect(productionDataset.billContentTranslations).toHaveLength(22);
-    expect(productionDataset.billContentTranslations).toEqual(
-      r8_3BillTranslationsWithBillSlug
+  it("R8-4 は区長提出36件の normal / en / generated と完全一致する", () => {
+    expect(r8_4BillTranslationsWithBillSlug).toHaveLength(36);
+    expect(r8_4BillTranslationsWithBillSlug.map((t) => t.bill_slug)).toEqual(
+      EXPECTED_R8_4_SLUGS
     );
+    for (const t of r8_4BillTranslationsWithBillSlug) {
+      expect(t.difficulty_level).toBe("normal");
+      expect(t.locale).toBe("en");
+      expect(t.status).toBe("generated");
+      expect(t).not.toHaveProperty("reviewed_at");
+      expect(t).not.toHaveProperty("reviewed_by");
+      expect(t.model.trim()).not.toBe("");
+      expect(t.prompt_version).toBe("r8-4-en-2026-12-27");
+    }
+  });
+
+  it("productionDataset は R8-3 の22行と R8-4 の36行だけを同期し、R8-2 は含めない", () => {
+    expect(productionDataset.billContentTranslations).toHaveLength(58);
+    expect(productionDataset.billContentTranslations).toEqual([
+      ...r8_3BillTranslationsWithBillSlug,
+      ...r8_4BillTranslationsWithBillSlug,
+    ]);
     expect(
       productionDataset.billContentTranslations.map((t) => t.bill_slug).sort()
-    ).toEqual([...EXPECTED_R8_3_SLUGS].sort());
+    ).toEqual([...EXPECTED_R8_3_SLUGS, ...EXPECTED_R8_4_SLUGS].sort());
     expect(
       productionDataset.billContentTranslations.every(
         (t) =>
@@ -110,8 +133,8 @@ describe("bill-translations-data", () => {
   });
 
   it.each(
-    r8_3BillTranslationsWithBillSlug.map((t) => [t.bill_slug, t] as const)
-  )("%s: R8-3 の数値・構造・用語と Admin 上限を検査する", (_slug, t) => {
+    syncedBillTranslationsWithBillSlug.map((t) => [t.bill_slug, t] as const)
+  )("%s: 同期対象の数値・構造・用語と Admin 上限を検査する", (_slug, t) => {
     const source = findTranslationSourceSnapshot(
       t.bill_slug,
       t.difficulty_level
@@ -128,7 +151,7 @@ describe("bill-translations-data", () => {
     }
   });
 
-  it("ローカルシードは R8-3 だけに imported_snapshot を設定する", () => {
+  it("ローカルシードは同期対象の58行だけに imported_snapshot を設定する", () => {
     const slugs = [
       ...new Set(billTranslationsWithBillSlug.map((t) => t.bill_slug)),
     ];
@@ -145,7 +168,7 @@ describe("bill-translations-data", () => {
       expect(row.source_snapshot).toEqual(
         findTranslationSourceSnapshot(seed.bill_slug, seed.difficulty_level)
       );
-      if (r8_3BillTranslationsWithBillSlug.includes(seed)) {
+      if (!FROZEN_R8_2_SLUGS.includes(seed.bill_slug)) {
         expect(row.imported_snapshot).toEqual({
           title: seed.title,
           summary: seed.summary,
@@ -155,6 +178,7 @@ describe("bill-translations-data", () => {
         expect(row).not.toHaveProperty("imported_snapshot");
       }
     });
+    expect(rows.filter((row) => "imported_snapshot" in row)).toHaveLength(58);
   });
 
   it("reviewed の翻訳には確認日時と確認者がある", () => {

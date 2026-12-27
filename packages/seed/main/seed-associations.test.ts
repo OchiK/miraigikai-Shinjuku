@@ -133,7 +133,7 @@ describe("bills seed", () => {
     }
   );
 
-  it("R8-4の公開42件に1タグ・3解説を付け、準備中2件には付けない。翻訳は全件なし", () => {
+  it("R8-4の公開42件に1タグ・3解説を付け、準備中2件には付けない。英訳は区長提出36件だけ", () => {
     const tagRows = createBillsTags(insertedBills, insertedTags);
     const contents = createBillContents(insertedBills);
     const published = r8FourthSessionItems.filter(
@@ -150,11 +150,18 @@ describe("bills seed", () => {
         item.hasPublishableContent ? 3 : 0
       );
     }
+    // 議員提出第15〜20号は会議録で日本語を改稿するまで英訳しない。
     expect(
-      billTranslationsWithBillSlug.some((row) =>
-        row.bill_slug.startsWith("shinjuku-2026-r4-")
-      )
-    ).toBe(false);
+      billTranslationsWithBillSlug
+        .filter((row) => row.bill_slug.startsWith("shinjuku-2026-r4-"))
+        .map((row) => row.bill_slug)
+        .sort()
+    ).toEqual(
+      published
+        .filter((item) => item.itemType === "gian")
+        .map(buildR8_4ItemKey)
+        .sort()
+    );
   });
 
   it("件名が重複する承認案件も slug で一意に区別される", () => {

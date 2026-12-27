@@ -1,8 +1,10 @@
 import type { Database } from "@mirai-gikai/supabase";
 import { createBillContents } from "../main/bill-contents-data";
 import type { SeededBillRef } from "../main/bill-ref";
-import type { BillTranslationSeed } from "../main/bill-translations-data";
-import { r8_3BillTranslationsWithBillSlug } from "../main/bill-translations-r8-3-data";
+import {
+  type BillTranslationSeed,
+  syncedBillTranslationsWithBillSlug,
+} from "../main/bill-translations-data";
 import {
   classifyTranslations,
   reconcileTranslationWrites,
@@ -102,7 +104,7 @@ export interface ImportDataset {
 
 /** 本番に投入する一次資料層（リポジトリを唯一の正とみなす範囲） */
 export const productionDataset: ImportDataset = {
-  billContentTranslations: r8_3BillTranslationsWithBillSlug,
+  billContentTranslations: syncedBillTranslationsWithBillSlug,
   councilSessions,
   billSessionSlug: "r8-2",
   billSessionSlugByBillSlug,

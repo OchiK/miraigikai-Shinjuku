@@ -849,3 +849,136 @@ describe("translation terminology checks", () => {
     );
   });
 });
+
+describe("R8-4 の形式（H1なし・会派ごとの賛否行・棄権の注記）", () => {
+  const source = {
+    title: "題",
+    summary: "案です。",
+    content: `## どういう仕組みの話か
+
+令和９年度の案です。月数は3.35月から4.9月、5.0月、1.775月、1.725月、2.65月です。12月の手当です。
+
+## この議案のゆくえ
+
+原案可決されました。
+
+- 自民・参政クラブ: 賛成（○）
+- 新宿未来の会: 賛成（○）
+- 現役世代に優しい新宿: 反対（×）
+- 新宿区議会立憲フォーラム: 賛成（○）
+
+新宿未来の会の欄は賛成（○）で、「1人棄権」と注記されています。
+
+誰が棄権したかは、このPDFに載っていません。`,
+  };
+  const note =
+    'The entry for Shinjuku Mirai no Kai (新宿未来の会) is For (○), with the note "1 abstention" (1人棄権).';
+  const unknown = "This PDF does not say who abstained.";
+  const translated = {
+    title: "Title",
+    summary: "This is a bill.",
+    content: `## What this is about
+
+This is for fiscal 2027 (Reiwa 9). The months go from 3.35 to 4.9, 5.0, 1.775, 1.725 and 2.65. It is the December allowance.
+
+## What happened to this bill
+
+It was passed as originally proposed (原案可決).
+
+- LDP and Sanseito Club (自民・参政クラブ): For (○)
+- Shinjuku Mirai no Kai (新宿未来の会): For (○)
+- Shinjuku for the Working Generation (現役世代に優しい新宿): Against (×)
+- Rikken Forum, Shinjuku City Council (新宿区議会立憲フォーラム): For (○)
+
+${note}
+
+${unknown}`,
+  };
+  const ldp = "- LDP and Sanseito Club (自民・参政クラブ): For (○)\n";
+  const mirai = "- Shinjuku Mirai no Kai (新宿未来の会): For (○)\n";
+  const rows = "Position rows must match";
+
+  it("正しい訳を通す", () => {
+    expect(checkTranslation(source, translated)).toEqual([]);
+  });
+
+  it.each([
+    ["賛否の反転", "優しい新宿): Against (×)", "優しい新宿): For (○)", rows],
+    ["会派行の脱落", ldp, "", rows],
+    ["会派行の重複", ldp, ldp + ldp, rows],
+    ["会派行の順序", ldp + mirai, mirai + ldp, rows],
+    ["会派名の組違い", "Rikken Forum, Shinjuku City Council", "Update Shinjuku", rows],
+    ["棄権注記の脱落", note, "", "Abstention sentence"],
+    ["棄権者不明の脱落", unknown, "", "Abstention sentence"],
+    ["定型文以外の棄権の記述", unknown, `${unknown} Two members of Komeito abstained.`, "Unexpected abstention claim"],
+    ["3.35月の脱落", "from 3.35 to", "to", "Missing source number: 3.35"],
+    ["4.9月の変更", "4.9,", "4.8,", "Missing source number: 4.9"],
+    ["5.0月の脱落", " 5.0,", "", "Missing source number: 5.0"],
+    ["1.775月の脱落", " 1.775,", "", "Missing source number: 1.775"],
+    ["1.725月の変更", "1.725", "1.752", "Missing source number: 1.725"],
+    ["2.65月の脱落", " and 2.65", "", "Missing source number: 2.65"],
+    ["全角の年度の誤り", "fiscal 2027 (Reiwa 9)", "fiscal 2028 (Reiwa 10)", "Unmatched English number: 2028"],
+    ["下線形式のH1の追加", "## What this", "Title\n===\n\n## What this", "setext"],
+    ["下線形式のH2の追加", "## What this", "Title\n---\n\n## What this", "setext"],
+    ["月数の入れ替え", "3.35 to 4.9", "4.9 to 3.35", "Month counts"],
+    ["字下げしたH1の追加", "## What this", " # Title\n\n## What this", "must not add an H1"],
+    ["H1の追加", "## What this", "# Title\n## What this", "must not add an H1"],
+  ])("%s を検出する", (_name, from, to, problem) => {
+    const content = translated.content.replace(from, to);
+    expect(content).not.toBe(translated.content);
+    expect(
+      checkTranslation(source, { ...translated, content }).some((p) =>
+        p.includes(problem)
+      )
+    ).toBe(true);
+  });
+
+  it.each([note, unknown, "One member abstained."])(
+    "原文にない棄権の記述を検出する: %s",
+    (sentence) => {
+      expect(
+        checkTranslationTerminology("新宿未来の会", `Shinjuku Mirai no Kai (新宿未来の会) ${sentence}`)
+      ).toContain("Unexpected abstention claim");
+    }
+  );
+
+  it("改称前後の会派名を双方向で取り違えない", () => {
+    const oldName =
+      "Shinjuku for the Working Generation, Tax Cut Group (現役世代に優しい新宿・減税の会)";
+    const newName = "Shinjuku for the Working Generation (現役世代に優しい新宿)";
+    expect(checkTranslationGroups("現役世代に優しい新宿・減税の会", oldName)).toEqual([]);
+    expect(checkTranslationGroups("現役世代に優しい新宿", newName)).toEqual([]);
+    expect(checkTranslationGroups("現役世代に優しい新宿・減税の会", newName)).toHaveLength(2);
+    expect(checkTranslationGroups("現役世代に優しい新宿", oldName)).toHaveLength(2);
+  });
+
+  it.each([
+    ["金額", checkTranslationAmounts, "３３万円", "¥330,000", "¥33,000"],
+    ["時刻", checkTranslationTimes, "１８時", "6 p.m.", "8 p.m."],
+    [
+      "日付", checkTranslationDates, "令和９年４月１日",
+      "April 1, 2027", "April 1, 2028",
+    ],
+  ] as const)(
+    "全角数字の%sを半角と同じに照合する",
+    (_name, check, original, correct, wrong) => {
+      expect(check(original, correct)).toEqual([]);
+      expect(check(original, wrong)).not.toEqual([]);
+    }
+  );
+
+  it("繰り返される支給月数の1か所だけの誤りを検出する", () => {
+    const original = "4.9月から5.0月になります。令和8年度は5.0月です。";
+    const correct = "It changes from 4.9 to 5.0. For fiscal 2026, it is 5.0.";
+    expect(checkTranslationGeneralNumbers(original, correct)).toEqual([]);
+    expect(
+      checkTranslationGeneralNumbers(original, correct.replace("is 5.0", "is 4.9"))
+    ).toEqual(["Month counts must match the source values and order"]);
+  });
+
+  it("対応表にない会派の行を通さない", () => {
+    expect(
+      checkTranslationTerminology("- 未知の会: 賛成（○）", "- Unknown: For (○)")
+    ).toContain("Unmapped parliamentary group: 未知の会");
+  });
+});
