@@ -7,19 +7,24 @@ import {
 import { siteConfig } from "@/config/site.config";
 import { getLocale } from "@/features/i18n/server/loaders/get-locale";
 import { getFaqItems } from "@/features/legal/shared/faq-data";
+import { routes } from "@/lib/routes";
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
 
-  return locale === "en"
-    ? {
-        title: `Frequently Asked Questions | ${siteConfig.english.siteName}`,
-        description: `Frequently asked questions about ${siteConfig.english.siteName}.`,
-      }
-    : {
-        title: `よくあるご質問 | ${siteConfig.siteName}`,
-        description: `${siteConfig.siteName}に関するよくあるご質問`,
-      };
+  return {
+    title:
+      locale === "en"
+        ? `Frequently Asked Questions | ${siteConfig.english.siteName}`
+        : `よくあるご質問 | ${siteConfig.siteName}`,
+    description:
+      locale === "en"
+        ? `Frequently asked questions about ${siteConfig.english.siteName}.`
+        : `${siteConfig.siteName}に関するよくあるご質問`,
+    alternates: {
+      canonical: routes.faq(),
+    },
+  };
 }
 
 export default async function FaqPage() {

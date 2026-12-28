@@ -5,19 +5,24 @@ import { siteConfig } from "@/config/site.config";
 import { getLocale } from "@/features/i18n/server/loaders/get-locale";
 import { LegalDocumentContent } from "@/features/legal/server/components/legal-document-content";
 import { getTermsContent } from "@/features/legal/shared/terms-data";
+import { routes } from "@/lib/routes";
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
 
-  return locale === "en"
-    ? {
-        title: `Terms of Service | ${siteConfig.english.siteName}`,
-        description: `Terms of Service for ${siteConfig.english.siteName}.`,
-      }
-    : {
-        title: `利用規約 | ${siteConfig.siteName}`,
-        description: `${siteConfig.siteName}の利用規約`,
-      };
+  return {
+    title:
+      locale === "en"
+        ? `Terms of Service | ${siteConfig.english.siteName}`
+        : `利用規約 | ${siteConfig.siteName}`,
+    description:
+      locale === "en"
+        ? `Terms of Service for ${siteConfig.english.siteName}.`
+        : `${siteConfig.siteName}の利用規約`,
+    alternates: {
+      canonical: routes.terms(),
+    },
+  };
 }
 
 export default async function TermsPage() {

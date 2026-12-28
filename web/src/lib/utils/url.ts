@@ -14,10 +14,27 @@ export async function getOrigin(): Promise<string> {
   return buildOriginUrl(host, proto);
 }
 
+function parseHttpUrl(rawUrl: string | undefined): URL | null {
+  if (!rawUrl) return null;
+  try {
+    const parsed = new URL(rawUrl);
+    if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
+      return null;
+    }
+    return parsed;
+  } catch {
+    return null;
+  }
+}
+
+function isLocalhostHostname(hostname: string): boolean {
+  return hostname === "localhost" || hostname === "127.0.0.1";
+}
+
 /**
  * サイトの正規ベースURLを解決する。
- * NEXT_PUBLIC_WEB_URL が設定されていればそれを最優先し、
- * Vercelの各種環境変数をフォールバックとして使用する。
+ * NEXT_PUBLIC_WEB_URL が本番ドメインとして設定されていればそれを最優先し、
+ * 未設定・不正値または localhost の場合は Vercel の各種環境変数をフォールバックとして使用する。
  */
 export function resolveSiteUrl(options?: {
   webUrl?: string;
@@ -25,7 +42,8 @@ export function resolveSiteUrl(options?: {
   vercelUrl?: string;
 }): string {
   const webUrl = options?.webUrl ?? process.env.NEXT_PUBLIC_WEB_URL;
-  if (webUrl && webUrl !== "http://localhost:3000") {
+  const parsedWebUrl = parseHttpUrl(webUrl);
+  if (webUrl && parsedWebUrl && !isLocalhostHostname(parsedWebUrl.hostname)) {
     return webUrl.replace(/\/+$/, "");
   }
 
@@ -41,5 +59,8 @@ export function resolveSiteUrl(options?: {
     return `https://${vercelUrl.replace(/\/+$/, "")}`;
   }
 
-  return (webUrl || "http://localhost:3000").replace(/\/+$/, "");
+  return ((parsedWebUrl && webUrl) || "http://localhost:3000").replace(
+    /\/+$/,
+    ""
+  );
 }

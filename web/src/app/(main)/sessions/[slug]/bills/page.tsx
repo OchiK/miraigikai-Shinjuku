@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { Container } from "@/components/layouts/container";
@@ -9,13 +10,14 @@ import { getCouncilSessionBySlug } from "@/features/council-sessions/server/load
 import { getCurrentCouncilSession } from "@/features/council-sessions/server/loaders/get-current-council-session";
 import { isActiveSessionInSession } from "@/features/council-sessions/shared/utils/is-active-session-in-session";
 import { getLocale } from "@/features/i18n/server/loaders/get-locale";
+import { routes } from "@/lib/routes";
 import { getJapanTime } from "@/lib/utils/date";
 
 type Props = {
   params: Promise<{ slug: string }>;
 };
 
-export async function generateMetadata({ params }: Props) {
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const [session, locale] = await Promise.all([
     getCouncilSessionBySlug(slug),
@@ -40,6 +42,9 @@ export async function generateMetadata({ params }: Props) {
       locale === "en"
         ? `List of bills submitted during ${session.name} (${session.start_date}–${session.end_date}).`
         : `${session.name}（${session.start_date}〜${session.end_date}）に上程された議案の一覧です。`,
+    alternates: {
+      canonical: routes.sessionBills(session.slug ?? slug),
+    },
   };
 }
 

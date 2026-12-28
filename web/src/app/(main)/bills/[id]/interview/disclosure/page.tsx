@@ -4,6 +4,7 @@ import { getBillById } from "@/features/bills/server/loaders/get-bill-by-id";
 import { getInterviewConfig } from "@/features/interview-config/server/loaders/get-interview-config";
 import { loadDisclosureData } from "@/features/interview-config/server/loaders/load-disclosure-data";
 import { InterviewDisclosurePage } from "@/features/interview-config/server/components/interview-disclosure-page";
+import { routes } from "@/lib/routes";
 
 interface DisclosurePageProps {
   params: Promise<{
@@ -15,9 +16,12 @@ export async function generateMetadata({
   params,
 }: DisclosurePageProps): Promise<Metadata> {
   const { id } = await params;
-  const bill = await getBillById(id);
+  const [bill, interviewConfig] = await Promise.all([
+    getBillById(id),
+    getInterviewConfig(id),
+  ]);
 
-  if (!bill) {
+  if (!bill || !interviewConfig) {
     return {
       title: "議案が見つかりません",
     };
@@ -28,6 +32,9 @@ export async function generateMetadata({
   return {
     title: `AIインタビューに関する情報開示 - ${billName}`,
     description: `${billName}のAIインタビューにおける透明性および技術仕様に関する開示事項`,
+    alternates: {
+      canonical: routes.interviewDisclosure(bill.id),
+    },
   };
 }
 

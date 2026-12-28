@@ -9,8 +9,8 @@ import {
 } from "next/font/google";
 import NextTopLoader from "nextjs-toploader";
 import type { ReactNode } from "react";
-import { siteConfig } from "@/config/site.config";
-import { env } from "@/lib/env";
+import { buildRootMetadata } from "@/features/seo/shared/utils/root-metadata";
+import { resolveSiteUrl } from "@/lib/utils/url";
 
 const figtree = Figtree({
   variable: "--font-figtree",
@@ -40,58 +40,13 @@ const caprasimo = Caprasimo({
   weight: ["400"],
 });
 
-const isDev = process.env.NODE_ENV === "development";
-const isStaging = process.env.VERCEL_TARGET_ENV === "staging";
-const ogImage = {
-  url: "/ogp.jpg",
-  width: 1200,
-  height: 630,
-  alt: `${siteConfig.siteName}のOGPイメージ`,
-};
-
-export const metadata: Metadata = {
-  metadataBase: new URL(env.webUrl),
-  title: siteConfig.siteName,
-  description: siteConfig.siteDescription,
-  keywords: [...siteConfig.keywords],
-  verification: {
-    google: "ZWBAdiv-s3vO9lgW4elAD490nEeuwrwbYZvV9MrDOwY",
-  },
-  icons: {
-    icon: isDev
-      ? "/icons/pwa/icon_dev_192_v3.png"
-      : isStaging
-        ? "/icons/pwa/icon_staging_192.png"
-        : "/icons/pwa/icon_android_192.png",
-    apple: isStaging
-      ? "/icons/pwa/icon_staging_ios.png"
-      : "/icons/pwa/icon_ios.png",
-  },
-  manifest: "/manifest.json",
-  openGraph: {
-    title: siteConfig.siteName,
-    description: siteConfig.siteDescription,
-    images: [ogImage],
-    siteName: siteConfig.siteName,
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: siteConfig.siteName,
-    description: siteConfig.siteDescription,
-    images: [ogImage.url],
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
-  },
-};
+export function generateMetadata(): Metadata {
+  return buildRootMetadata({
+    siteUrl: resolveSiteUrl(),
+    nodeEnv: process.env.NODE_ENV,
+    vercelTargetEnv: process.env.VERCEL_TARGET_ENV,
+  });
+}
 
 export const viewport: Viewport = {
   width: "device-width",
