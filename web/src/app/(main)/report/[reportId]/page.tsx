@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { PublicReportPage } from "@/features/interview-report/server/components/public-report-page";
 import { getPublicReportById } from "@/features/interview-report/server/loaders/get-public-report-by-id";
-import { env } from "@/lib/env";
 import { routes } from "@/lib/routes";
+import { resolveSiteUrl } from "@/lib/utils/url";
 
 interface PublicReportRouteProps {
   params: Promise<{
@@ -36,7 +36,7 @@ export async function generateMetadata({
   const ogDescription = `${billName}に対するインタビューレポート`;
   const shareImageUrl = new URL(
     `/api/og/report?id=${reportId}`,
-    env.webUrl
+    resolveSiteUrl()
   ).toString();
 
   return {

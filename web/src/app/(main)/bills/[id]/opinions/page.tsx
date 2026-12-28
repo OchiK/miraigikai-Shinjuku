@@ -3,6 +3,7 @@ import { getBillById } from "@/features/bills/server/loaders/get-bill-by-id";
 import { PublicOpinionsPage } from "@/features/interview-report/server/components/public-opinions-page";
 import { parseSortOrder } from "@/features/interview-report/shared/utils/sort-order";
 import { parseStanceFilter } from "@/features/interview-report/shared/utils/stance-filter";
+import { routes } from "@/lib/routes";
 
 interface OpinionsPageProps {
   params: Promise<{
@@ -24,6 +25,13 @@ export async function generateMetadata({
   return {
     title: `当事者の意見 - ${title}`,
     description: `${title}に対する当事者の意見一覧`,
+    ...(bill
+      ? {
+          alternates: {
+            canonical: routes.billOpinions(bill.id),
+          },
+        }
+      : {}),
   };
 }
 

@@ -20,20 +20,25 @@ import { getLocale } from "@/features/i18n/server/loaders/get-locale";
 import { getUiMessages } from "@/features/i18n/shared/ui-messages";
 import { JsonLdScript } from "@/features/seo/server/components/json-ld-script";
 import { buildHomeJsonLd } from "@/features/seo/shared/utils/json-ld";
+import { routes } from "@/lib/routes";
 import { resolveSiteUrl } from "@/lib/utils/url";
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
 
-  return locale === "en"
-    ? {
-        title: `${siteConfig.english.siteName} | ${siteConfig.english.cityName}`,
-        description: siteConfig.english.siteDescription,
-      }
-    : {
-        title: siteConfig.siteName,
-        description: siteConfig.siteDescription,
-      };
+  return {
+    title:
+      locale === "en"
+        ? `${siteConfig.english.siteName} | ${siteConfig.english.cityName}`
+        : siteConfig.siteName,
+    description:
+      locale === "en"
+        ? siteConfig.english.siteDescription
+        : siteConfig.siteDescription,
+    alternates: {
+      canonical: routes.home(),
+    },
+  };
 }
 
 export default async function Home() {

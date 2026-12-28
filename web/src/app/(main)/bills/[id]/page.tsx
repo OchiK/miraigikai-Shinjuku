@@ -6,7 +6,6 @@ import { BillDetailLayout } from "@/features/bills/server/components/bill-detail
 import { getLocale } from "@/features/i18n/server/loaders/get-locale";
 import { getLocalizedBill } from "@/features/i18n/server/loaders/get-localized-bill";
 import { siteConfig } from "@/config/site.config";
-import { env } from "@/lib/env";
 import { routes } from "@/lib/routes";
 import { JsonLdScript } from "@/features/seo/server/components/json-ld-script";
 import { buildBillJsonLd } from "@/features/seo/shared/utils/json-ld";
@@ -43,7 +42,7 @@ export async function generateMetadata({
   const description =
     bill.bill_content?.summary ||
     (locale === "en" ? "Bill details" : "議案の詳細情報");
-  const defaultOgpUrl = new URL("/ogp.jpg", env.webUrl).toString();
+  const defaultOgpUrl = new URL("/ogp.jpg", resolveSiteUrl()).toString();
 
   // シェア用OGP画像（share_thumbnail_url > thumbnail_url > デフォルト）
   // ページ表示用のthumbnail_urlとは別に、SNSシェア用の画像を優先

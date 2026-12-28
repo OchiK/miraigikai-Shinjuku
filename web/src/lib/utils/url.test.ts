@@ -57,6 +57,42 @@ describe("resolveSiteUrl", () => {
     ).toBe("https://miraigikai-preview-123.vercel.app");
   });
 
+  it("should fall back to vercelProjectProductionUrl when webUrl is localhost with custom port or trailing slash", () => {
+    expect(
+      resolveSiteUrl({
+        webUrl: "http://localhost:3002/",
+        vercelProjectProductionUrl: "miraigikai-shinjuku-web.vercel.app",
+      })
+    ).toBe("https://miraigikai-shinjuku-web.vercel.app");
+  });
+
+  it("should preserve custom localhost port when Vercel env vars are not set", () => {
+    expect(
+      resolveSiteUrl({
+        webUrl: "http://localhost:3002/",
+        vercelProjectProductionUrl: "",
+        vercelUrl: "",
+      })
+    ).toBe("http://localhost:3002");
+  });
+
+  it("should fall back when webUrl is missing http/https scheme", () => {
+    expect(
+      resolveSiteUrl({
+        webUrl: "miraigikai-shinjuku-web.vercel.app",
+        vercelProjectProductionUrl: "miraigikai-shinjuku-web.vercel.app",
+      })
+    ).toBe("https://miraigikai-shinjuku-web.vercel.app");
+
+    expect(
+      resolveSiteUrl({
+        webUrl: "not-a-valid-url",
+        vercelProjectProductionUrl: "",
+        vercelUrl: "",
+      })
+    ).toBe("http://localhost:3000");
+  });
+
   it("should return localhost:3000 when no options or env vars are set", () => {
     expect(
       resolveSiteUrl({

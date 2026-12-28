@@ -5,7 +5,8 @@ import { InterviewLPPage } from "@/features/interview-config/client/components/i
 import { getInterviewConfig } from "@/features/interview-config/server/loaders/get-interview-config";
 import { getUserReportsByInterviewConfig } from "@/features/interview-report/server/loaders/get-user-reports-by-interview-config";
 import { getLatestInterviewSession } from "@/features/interview-session/server/loaders/get-latest-interview-session";
-import { env } from "@/lib/env";
+import { routes } from "@/lib/routes";
+import { resolveSiteUrl } from "@/lib/utils/url";
 
 export const dynamic = "force-dynamic";
 
@@ -19,9 +20,12 @@ export async function generateMetadata({
   params,
 }: InterviewPageProps): Promise<Metadata> {
   const { id } = await params;
-  const bill = await getBillById(id);
+  const [bill, interviewConfig] = await Promise.all([
+    getBillById(id),
+    getInterviewConfig(id),
+  ]);
 
-  if (!bill) {
+  if (!bill || !interviewConfig) {
     return {
       title: "議案が見つかりません",
     };
@@ -29,7 +33,7 @@ export async function generateMetadata({
 
   const billName = bill.bill_content?.title ?? bill.name;
   const description = `議案についてのAIインタビュー - ${billName}`;
-  const defaultOgpUrl = new URL("/ogp.jpg", env.webUrl).toString();
+  const defaultOgpUrl = new URL("/ogp.jpg", resolveSiteUrl()).toString();
   const shareImageUrl =
     bill.share_thumbnail_url || bill.thumbnail_url || defaultOgpUrl;
 
@@ -37,7 +41,7 @@ export async function generateMetadata({
     title: `AIインタビュー - ${billName}`,
     description: description,
     alternates: {
-      canonical: `/bills/${bill.id}/interview`,
+      canonical: routes.interviewLP(bill.id),
     },
     openGraph: {
       title: `AIインタビュー - ${billName}`,
