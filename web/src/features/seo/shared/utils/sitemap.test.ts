@@ -33,6 +33,7 @@ describe("サイトマップの生成", () => {
       "/councilors/member-1",
       "/sessions/r8-3/bills",
       "/budget",
+      "/budget/my-tax",
       "/faq",
       "/terms",
       "/privacy",

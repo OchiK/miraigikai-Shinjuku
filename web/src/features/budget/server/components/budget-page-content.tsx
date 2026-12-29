@@ -19,6 +19,7 @@ import {
 } from "../../shared/utils/format-budget";
 import { BudgetBreakdown } from "./budget-breakdown";
 import { BudgetFundingFlow } from "./budget-funding-flow";
+import { MyTaxEntryCard } from "./my-tax-entry-card";
 
 type Props = {
   bills: { id: string; name: string }[];
@@ -92,6 +93,7 @@ export function BudgetPageContent({ bills, locale }: Props) {
         </dl>
       </header>
 
+      <MyTaxEntryCard locale={locale} />
       <BudgetBreakdown kind="revenue" rows={REVENUE} locale={locale} />
       <BudgetBreakdown kind="spending" rows={EXPENDITURE} locale={locale} />
       <BudgetFundingFlow locale={locale} />

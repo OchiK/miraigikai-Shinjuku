@@ -16,6 +16,7 @@ describe("llms.txtの生成", () => {
       "/",
       "/councilors",
       "/budget",
+      "/budget/my-tax",
       "/faq",
       "/terms",
       "/privacy",

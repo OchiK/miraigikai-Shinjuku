@@ -48,6 +48,7 @@ export const routes = {
 
   // ── 予算 ──────────────────────────────────────────
   budget: () => "/budget" as const,
+  budgetMyTax: () => "/budget/my-tax" as const,
 
   // ── 多言語案内 ────────────────────────────────────
   guide: (locale: GuideLocale) => `/guide/${locale}` as const,
