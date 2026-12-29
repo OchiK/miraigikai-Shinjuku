@@ -1,10 +1,26 @@
 import { describe, expect, it } from "vitest";
-import { BUDGET_TOTALS, EXPENDITURE, REVENUE } from "./budget-data";
+import {
+  BUDGET_TOTALS,
+  EXPENDITURE,
+  RESIDENT_TAX_REVENUE,
+  REVENUE,
+} from "./budget-data";
 import { FUNDING_KEYS } from "./types";
+import { formatBudgetShare } from "./utils/format-budget";
 
 const sum = (values: number[]) => values.reduce((a, b) => a + b, 0);
 
 describe("令和8年度当初予算データ", () => {
+  it("一般財源総額に対する特別区民税の規模は44.6%", () => {
+    expect(
+      formatBudgetShare(
+        RESIDENT_TAX_REVENUE,
+        BUDGET_TOTALS.funding.general,
+        "ja"
+      )
+    ).toBe("44.6%");
+  });
+
   it.each([
     ["歳入", REVENUE, 21],
     ["歳出", EXPENDITURE, 13],

@@ -14,6 +14,9 @@ import type { BudgetCategory, ExpenditureCategory } from "./types";
  * - budget-messages.ts の年度・ページ番号・分類の数
  * - budget-page-content.tsx のラベル「BUDGET · 2026」
  * - i18n/shared/ui-messages.ts の home.budget、seo の llms-txt.ts
+ * - my-tax-categories.ts の日英解説と出典ページ、my-tax-messages.ts の出典案内
+ * - 歳出PDFのページ番号のずれ（EXPENDITURE_PAGE_OFFSETS）
+ * - 特別区民税の当初予算額と、税額通知・税額試算の公式ページ
  */
 export const BUDGET_SOURCES = {
   /** 予算書の公式ページ */
@@ -22,7 +25,22 @@ export const BUDGET_SOURCES = {
   details: "https://www.city.shinjuku.lg.jp/content/000448145.pdf",
   /** 各会計予算（第1号議案・第1表）。sha256: 9ac11f1ab49f57b15d62fe9366d827297a94800fd205e2116fe720c0395050b9 */
   budget: "https://www.city.shinjuku.lg.jp/content/000448144.pdf",
+  /** 歳出（款1〜5）。sha256: 39efc10fc8763d3d753ceacdcf74d86f5c12dc50d8824ec461a37ada5ffb5bf9 */
+  expenditureFirst: "https://www.city.shinjuku.lg.jp/content/000448146.pdf",
+  /** 歳出（款6〜13）。sha256: 1e09fca40b505b4a231531e9148c494de962d8b74a2d5a8bacf6f787eafc2c9d */
+  expenditureSecond: "https://www.city.shinjuku.lg.jp/content/000448147.pdf",
 } as const;
+
+/** 印刷ページ − この値 = PDFのページ。歳出PDFの出典リンクに使う */
+export const EXPENDITURE_PAGE_OFFSETS = {
+  expenditureFirst: 157,
+  expenditureSecond: 243,
+} as const;
+
+export const BUDGET_FISCAL_YEAR = { western: 2026, reiwa: 8, days: 365 };
+
+/** 特別区民税（当初予算額、千円）。予算説明書 p. 37 の現年課税分と滞納繰越分。 */
+export const RESIDENT_TAX_REVENUE = 54_943_041;
 
 /** 関連議案を探すための件名の先頭 */
 export const BUDGET_BILL_NAME_PREFIX = "令和8年度新宿区一般会計";

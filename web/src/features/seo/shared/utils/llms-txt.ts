@@ -24,6 +24,10 @@ export function buildLlmsTxt(
     link("ホーム", routes.home()),
     link("議員一覧", routes.councilors()),
     link("新宿区の予算（令和8年度当初予算）", routes.budget()),
+    link(
+      "わたしの税金（特別区民税の使い道を当初予算から試算）",
+      routes.budgetMyTax()
+    ),
     link("よくある質問", routes.faq()),
     "",
     "## 多言語の案内",
